@@ -238,82 +238,84 @@ export function ArticleDetailPage() {
           {/* Structured Content Sections */}
           <div className="space-y-10 mb-12">
             {article.content.sections.map((section, sIdx) => (
-              <section key={sIdx} className="space-y-4">
-                <h2 className="text-2xl font-serif text-gray-900 font-normal">
-                  {section.heading}
-                </h2>
-                <div className="space-y-3.5">
-                  {section.paragraphs.map((para, pIdx) => (
-                    <p key={pIdx} className="text-sm sm:text-base text-gray-700 font-light leading-relaxed">
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              </section>
+              <React.Fragment key={sIdx}>
+                <section className="space-y-4">
+                  <h2 className="text-2xl font-serif text-gray-900 font-normal">
+                    {section.heading}
+                  </h2>
+                  <div className="space-y-3.5">
+                    {section.paragraphs.map((para, pIdx) => (
+                      <p key={pIdx} className="text-sm sm:text-base text-gray-700 font-light leading-relaxed">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Contextual Simulator & Tenant Representation Banner between Point 1 and Point 2 */}
+                {article.id === 'quanto-custa-implantar-escritorio-corporativo-2027' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                      <div className="max-w-2xl">
+                        <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                          {language === 'en'
+                            ? 'Interactive Tool • São Paulo'
+                            : 'Ferramenta Gratuita • Simulação em 1 Minuto'}
+                        </span>
+                        <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                          {language === 'en'
+                            ? 'Run Your 2027 Office Budget in Our Cost Calculator'
+                            : 'Simule o Cenário da Sua Empresa na Calculadora de Custo de Escritório'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                          {language === 'en'
+                            ? 'Adjust headcount, hybrid ratio, BOMA efficiency, building class, submarket, fit-out standard, and rent-free months to estimate your 5-year TCO.'
+                            : 'Ajuste headcount, fator híbrido, eficiência BOMA, padrão do prédio, bairro de São Paulo, padrão de obra e meses de carência para estimar CapEx, OpEx e TCO em 5 anos.'}
+                        </p>
+                      </div>
+                      <Link
+                        to="/simulador-escritorio"
+                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {language === 'en'
+                          ? 'Open Office Cost Simulator'
+                          : 'Abrir Simulador de Escritório'}{' '}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
+                      <Link
+                        to="/servicos/tenant-representation"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Tenant Representation (Exclusive Occupier Advisory)'
+                          : 'Consultoria de Tenant Representation'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/alugar-escritorio-sao-paulo"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Rent Corporate Office in São Paulo'
+                          : 'Alugar Escritório em São Paulo'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/servicos/renegociacao-de-contratos-de-aluguel"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Commercial Lease Renegotiation'
+                          : 'Renegociação de Contrato de Aluguel'}
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
             ))}
           </div>
-
-          {/* Contextual Simulator & Tenant Representation Banner for 2027 Office Cost Article */}
-          {article.id === 'quanto-custa-implantar-escritorio-corporativo-2027' && (
-            <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 my-10 flex flex-col gap-5">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-                <div className="max-w-2xl">
-                  <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
-                    {language === 'en'
-                      ? 'Interactive Tool • São Paulo'
-                      : 'Ferramenta Gratuita • Simulação em 1 Minuto'}
-                  </span>
-                  <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
-                    {language === 'en'
-                      ? 'Run Your 2027 Office Budget in Our Cost Calculator'
-                      : 'Simule o Cenário da Sua Empresa na Calculadora de Custo de Escritório'}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-                    {language === 'en'
-                      ? 'Adjust headcount, hybrid ratio, BOMA efficiency, building class, submarket, fit-out standard, and rent-free months to estimate your 5-year TCO.'
-                      : 'Ajuste headcount, fator híbrido, eficiência BOMA, padrão do prédio, bairro de São Paulo, padrão de obra e meses de carência para estimar CapEx, OpEx e TCO em 5 anos.'}
-                  </p>
-                </div>
-                <Link
-                  to="/simulador-escritorio"
-                  className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-                >
-                  {language === 'en'
-                    ? 'Open Office Cost Simulator'
-                    : 'Abrir Simulador de Escritório'}{' '}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-              <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
-                <Link
-                  to="/servicos/tenant-representation"
-                  className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
-                >
-                  {language === 'en'
-                    ? 'Tenant Representation (Exclusive Occupier Advisory)'
-                    : 'Consultoria de Tenant Representation'}
-                </Link>
-                <span aria-hidden="true">·</span>
-                <Link
-                  to="/alugar-escritorio-sao-paulo"
-                  className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
-                >
-                  {language === 'en'
-                    ? 'Rent Corporate Office in São Paulo'
-                    : 'Alugar Escritório em São Paulo'}
-                </Link>
-                <span aria-hidden="true">·</span>
-                <Link
-                  to="/servicos/renegociacao-de-contratos-de-aluguel"
-                  className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
-                >
-                  {language === 'en'
-                    ? 'Commercial Lease Renegotiation'
-                    : 'Renegociação de Contrato de Aluguel'}
-                </Link>
-              </div>
-            </div>
-          )}
 
           {/* Contextual Service Link Banner */}
           {(article.id === 'como-funciona-sale-and-leaseback' ||

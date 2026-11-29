@@ -411,7 +411,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           summary:
             'Do custo de reforma por m² ao valor da laje corporativa em São Paulo: os números reais para montar o orçamento de 2027 sem surpresas de CapEx nem OpEx.',
           takeaways: [
-            'Área de Carpete x Área BOMA: o fit-out incide sobre a área útil (carpete), enquanto aluguel, condomínio e IPTU incidem sobre a área BOMA — com eficiência média de ~70%.',
+            'Área de Carpete x Área BOMA: o fit-out incide sobre a área útil (carpete), enquanto aluguel, condomínio e IPTU incidem sobre a área BOMA.',
             'Custo de reforma por m² de carpete em 2027: R$ 4.000/m² (Simples), R$ 5.500/m² (Médio) e a partir de R$ 7.000/m² (Alto Padrão).',
             'Na prática (80 pessoas, 80% híbrido, 823 m² BOMA em prédio Padrão A), a diferença entre Faria Lima (~R$ 3.306/pessoa/mês) e Berrini / Chucri Zaidan (~R$ 2.226/pessoa/mês) chega a R$ 1.080 por colaborador todos os meses.',
             'Negociar com 9 a 12 meses de antecedência usando LOIs simultâneas, test-fit prévio e comparativo ficar vs. mudar reduz drasticamente o TCO em 5 anos.',
@@ -441,10 +441,10 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
               {
                 heading: '3. Custo de reforma de escritório por m² em 2027 (CapEx de fit-out)',
                 paragraphs: [
-                  'O investimento inicial de implantação (fit-out) costuma responder por 20% a 35% do custo total de um contrato de 5 anos, dependendo da região escolhida. Em projetos partindo de core and shell ou com reforma abrangente (obra civil, ar-condicionado interno, elétrica, adequações de forro, piso, iluminação, infraestrutura de TI e mobiliário), os patamares referenciais por m² de área de carpete são:',
+                  'Em projetos partindo de core and shell ou com reforma abrangente (obra civil, ar-condicionado interno, elétrica, adequações de forro, piso, iluminação, infraestrutura de TI e mobiliário), os patamares referenciais por m² de área de carpete são:',
                   '• Padrão Simples — R$ 4.000/m²: obra funcional, mobiliário corporativo de entrada e infraestrutura básica de TI.',
                   '• Padrão Médio — R$ 5.500/m²: acústica reforçada, divisórias de vidro, mobiliário ergonômico e infraestrutura completa de TI.',
-                  '• Alto Padrão — a partir de R$ 7.000/m²: marcenaria sob medida, acabamentos diferenciados e mobiliário nacional de padrão mais elevado.',
+                  '• Alto Padrão — a partir de R$ 7.000/m²: marcenaria sob medida, acabamentos diferenciados e mobiliário nacional de padrão mais elevado. Para alto padrão, os valores podem subir muito dependendo da quantidade de marcenaria desejada, divisórias de vidro duplo e móveis importados.',
                   'Atenção: imóveis já prontos (plug-and-play) ou com aproveitamento de piso, forro, ar-condicionado e divisórias podem reduzir significativamente esse desembolso inicial — um ponto estratégico na etapa de busca de imóveis.',
                 ],
               },
@@ -468,7 +468,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
                 paragraphs: [
                   'Empresas que negociam um novo escritório com antecedência (idealmente de 9 a 12 meses antes do vencimento do contrato atual) conseguem capturar economias relevantes nas cinco frentes abaixo:',
                   '• Competição real via Cartas de Intenção (LOI) simultâneas: negociar apenas um prédio de cada vez entrega o poder de barganha ao locador. Colocar 2 ou 3 edifícios qualificados em concorrência direta melhora preço de aluguel, carência e flexibilidade de devolução.',
-                  '• Test-fit arquitetônico antes de assinar: validar o layout na planta real do prédio evita alugar 15% a 20% de área excedente por causa de pilares, formato irregular da laje ou baixa eficiência BOMA.',
+                  '• Test-fit arquitetônico antes de assinar: validar o layout na planta real do prédio evita alugar área excedente por causa de pilares, formato irregular da laje ou baixa eficiência BOMA.',
                   '• Aproveitamento de benfeitorias e verba de TI (Tenant Improvement): em mercados com oferta disponível, é possível negociar meses extras de carência para o período de obra ou desconto inicial que amortiza parte do fit-out.',
                   '• Cláusulas de proteção contratual: atenção ao indexador anual (IPCA vs. IGP-M), teto de multa rescisória proporcional, critérios de devolução do imóvel e proteção ao direito de renovação.',
                   '• Comparar “ficar e renegociar” vs. “mudar”: antes de gastar milhões em uma nova obra, vale simular se uma renegociação do contrato atual — apoiada por propostas reais de outros edifícios — não entrega um VPL (Valor Presente Líquido) melhor.',
@@ -1376,7 +1376,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           summary:
             'From fit-out costs per sqm to São Paulo corporate floorplate rents: realistic 2027 budgeting benchmarks to avoid CapEx and OpEx surprises.',
           takeaways: [
-            'Carpet Area vs. BOMA Area: fit-out applies to usable carpet area, while rent, condo fees, and property tax (IPTU) apply to BOMA area—typically averaging ~70% efficiency.',
+            'Carpet Area vs. BOMA Area: fit-out applies to usable carpet area, while rent, condo fees, and property tax (IPTU) apply to BOMA area.',
             '2027 fit-out CapEx benchmarks per carpet sqm: R$ 4,000/sqm (Simple), R$ 5,500/sqm (Mid-Range), and from R$ 7,000/sqm (High-End).',
             'In practice (80 people, 80% hybrid, 823 sqm BOMA in Class A towers), effective monthly cost shifts from ~R$ 3,306/person in Faria Lima to ~R$ 2,226/person in Berrini / Chucri Zaidan—a R$ 1,080 difference per employee every month.',
             'Starting 9 to 12 months ahead with concurrent LOIs, pre-lease test-fits, and stay-vs-move analysis materially lowers 5-year TCO.',
@@ -1406,10 +1406,10 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
               {
                 heading: '3. Corporate Office Fit-Out Cost per Sqm in 2027 (CapEx)',
                 paragraphs: [
-                  'Initial build-out CapEx typically accounts for 20% to 35% of 5-year Total Cost of Occupancy depending on submarket. For core-and-shell or full refurbishment projects (civil works, HVAC distribution, electrical, ceiling, flooring, lighting, IT infrastructure, and furniture), preliminary benchmarks per carpet sqm are:',
+                  'For core-and-shell or full refurbishment projects (civil works, HVAC distribution, electrical, ceiling, flooring, lighting, IT infrastructure, and furniture), preliminary benchmarks per carpet sqm are:',
                   '• Simple Standard — R$ 4,000/sqm: functional build-out, entry-level corporate furniture, and core IT cabling.',
                   '• Mid-Range Standard — R$ 5,500/sqm: upgraded acoustics, glass partitions, ergonomic furniture, and full IT infrastructure.',
-                  '• High-End Standard — from R$ 7,000/sqm: bespoke millwork, upgraded finishes, and higher-grade domestic furniture.',
+                  '• High-End Standard — from R$ 7,000/sqm: bespoke millwork, upgraded finishes, and higher-grade domestic furniture. For high-end projects, costs can rise significantly depending on custom millwork volume, double-glazed partitions, and imported furniture.',
                   'Tip: plug-and-play spaces or floors with reusable flooring, HVAC, ceilings, and partitions can substantially cut upfront CapEx.',
                 ],
               },
@@ -1433,7 +1433,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
                 paragraphs: [
                   'Companies that start 9 to 12 months ahead of lease expiration consistently capture savings across five fronts:',
                   '• Real competition via concurrent Letters of Intent (LOIs): negotiating with 2 or 3 shortlisted landlords in parallel improves rent, rent-free months, and exit flexibility.',
-                  '• Architectural test-fit prior to signing: validating layout on real floorplates avoids leasing 15% to 20% excess space caused by columns or low BOMA efficiency.',
+                  '• Architectural test-fit prior to signing: validating layout on real floorplates avoids leasing excess space caused by columns or low BOMA efficiency.',
                   '• Leveraging existing improvements and Tenant Improvement (TI) grace periods to offset upfront fit-out spend.',
                   '• Protective lease clauses covering inflation indexation (IPCA vs. IGP-M), proportional break penalties, handover standards, and renewal rights.',
                   '• Benchmarking “stay and renegotiate” vs. “relocate” on a Net Present Value (NPV) basis before committing millions to a new build-out.',
