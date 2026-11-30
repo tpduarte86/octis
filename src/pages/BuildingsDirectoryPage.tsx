@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowRight, MapPin, Building2, Search } from 'lucide-react';
+import { ChevronRight, ArrowRight, MapPin, Building2, Search, Calculator } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { buildingsData } from '../data/buildingsData';
@@ -71,11 +71,30 @@ export function BuildingsDirectoryPage() {
               : 'Corporate Office Buildings & Commercial Suites'}
           </h1>
 
-          <p className="text-base sm:text-lg text-gray-600 font-light max-w-3xl leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-600 font-light max-w-3xl leading-relaxed mb-7">
             {isPt
               ? 'Consulte fichas técnicas de empreendimentos corporativos nos principais eixos de São Paulo, com especificações prediais, localização e atendimento via Tenant Representation com test-fit gratuito.'
               : 'Browse technical profiles of corporate towers across São Paulo’s business districts, including building specs, locations, and exclusive Tenant Representation advisory.'}
           </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/simulador-escritorio"
+              data-button-navy="true"
+              style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff' }}
+              className="px-6 py-3 bg-[#0a1d37] hover:bg-[#122b4f] !text-white text-white font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Calculator className="w-4 h-4 text-[#c59b27]" />
+              {isPt ? 'Simular custo de implantação' : 'Simulate Fit-Out Cost'}
+            </Link>
+            <Link
+              to="/servicos/tenant-representation"
+              className="px-6 py-3 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              {isPt ? 'Tenant Representation & Test-Fit' : 'Tenant Representation & Test-Fit'}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -130,7 +130,7 @@ export function Development({
                         to="/edificios"
                         className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#0a1d37] transition-colors"
                       >
-                        {language === 'en' ? 'Browse 20 SP corporate buildings' : 'Ver 20 edifícios corporativos em SP'}
+                        {language === 'en' ? 'Browse 50 SP corporate buildings' : 'Ver 50 edifícios corporativos em SP'}
                       </Link>
                     </div>
                   )}

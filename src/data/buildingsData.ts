@@ -1,4 +1,6 @@
 import { importedBuildingsData } from './importedBuildingsData';
+import { importedBuildingsBatch2 } from './importedBuildingsBatch2';
+import { applyBuildingEnrichments } from './buildingEnrichments';
 
 export interface BuildingImage {
   src: string;
@@ -88,7 +90,7 @@ export interface BuildingDetail {
   schemaPriceHigh: number;
 }
 
-export const buildingsData: BuildingDetail[] = [
+export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
   {
     slug: 'torre-faria-lima',
     name: 'Edifício Torre Faria Lima',
@@ -1465,7 +1467,8 @@ export const buildingsData: BuildingDetail[] = [
     schemaPriceHigh: 142,
   },
   ...importedBuildingsData,
-];
+  ...importedBuildingsBatch2,
+]);
 
 export function getBuildingBySlug(slug: string): BuildingDetail | undefined {
   return buildingsData.find((b) => b.slug.toLowerCase() === slug.toLowerCase());

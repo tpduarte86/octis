@@ -100,7 +100,7 @@ export function Hero() {
                 to="/edificios"
                 className="font-medium text-[#0a1d37] underline decoration-gray-300 hover:decoration-[#c59b27] underline-offset-4 transition-colors"
               >
-                {language === 'en' ? '20 SP Buildings' : 'Edifícios em SP'}
+                {language === 'en' ? '50 SP Buildings' : 'Edifícios em SP'}
               </Link>
             </div>
           </div>

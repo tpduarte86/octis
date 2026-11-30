@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   ChevronDown,
   PhoneCall,
+  Calculator,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
@@ -342,12 +343,12 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="#solicitar-disponibilidade"
                   data-button-navy="true"
                   style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff' }}
-                  className="px-7 py-3.5 bg-[#0a1d37] hover:bg-[#122b4f] !text-white text-white font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  className="px-6 py-3.5 bg-[#0a1d37] hover:bg-[#122b4f] !text-white text-white font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   {isProfileOnly
                     ? isPt
@@ -360,10 +361,17 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                 </a>
                 <Link
                   to="/servicos/tenant-representation"
-                  className="px-6 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  className="px-5 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   <ShieldCheck className="w-4 h-4 text-[#c59b27]" />
                   {isPt ? 'Test-Fit Gratuito Octis' : 'Free Test-Fit Advisory'}
+                </Link>
+                <Link
+                  to="/simulador-escritorio"
+                  className="px-5 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Calculator className="w-4 h-4 text-[#c59b27]" />
+                  {isPt ? 'Simular custo de implantação' : 'Simulate Fit-Out Cost'}
                 </Link>
               </div>
             </div>
