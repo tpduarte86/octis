@@ -10,7 +10,6 @@ import {
   Lock,
   Mail,
   MapPin,
-  Octagon,
   PhoneCall,
   Printer,
   RotateCcw,
@@ -765,10 +764,16 @@ export function OfficeSimulatorPage() {
           {/* Print-only Octis Brand Top Bar */}
           <div className="hidden print:flex items-center justify-between gap-4 pb-3 mb-3 border-b-2 border-[#0a1d37]">
             <div className="flex items-center gap-2.5">
-              <Octagon className="w-7 h-7 text-[#0a1d37] shrink-0 stroke-[2.2]" />
+              <img
+                src="/logo-mark.png"
+                alt="Octis Real Estate"
+                width={28}
+                height={28}
+                className="w-7 h-7 object-contain shrink-0"
+              />
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold tracking-tight text-[#0a1d37] leading-none">
-                  OCTIS<span className="text-[#c59b27]">.</span>
+                  OCTIS
                 </span>
                 <span className="text-[8px] uppercase tracking-[0.25em] text-gray-500 font-sans font-semibold mt-0.5">
                   Real Estate

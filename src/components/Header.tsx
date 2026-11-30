@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Octagon, ChevronDown, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/content';
@@ -95,10 +95,17 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Brand Zone: CBRE-inspired authoritative wordmark */}
         <Link to="/" className="flex items-center gap-2.5 group" aria-label="Octis Real Estate - Home">
-          <Octagon className="w-7 h-7 text-[#0a1d37] transition-transform group-hover:scale-105 shrink-0 stroke-[2.2]" />
+          <img
+            src="/logo-mark.png"
+            alt=""
+            aria-hidden="true"
+            width={32}
+            height={32}
+            className="w-8 h-8 object-contain transition-transform group-hover:scale-105 shrink-0"
+          />
           <div className="flex flex-col">
             <span className="font-serif text-2xl font-bold tracking-tight text-[#0a1d37] leading-none">
-              OCTIS<span className="text-[#c59b27]">.</span>
+              OCTIS
             </span>
             <span className="text-[9px] uppercase tracking-[0.25em] text-gray-500 font-sans font-semibold mt-0.5">
               Real Estate

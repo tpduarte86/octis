@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Octagon, Mail, MapPin, PhoneCall } from 'lucide-react';
+import { Mail, MapPin, PhoneCall } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/content';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -30,10 +30,17 @@ export function Footer() {
           {/* Brand & Summary */}
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-5 inline-flex" aria-label="Octis Real Estate - Home">
-              <Octagon className="w-7 h-7 text-[#c59b27] stroke-[2.2]" />
+              <img
+                src="/logo-mark-light.png"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 object-contain shrink-0"
+              />
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold tracking-tight text-white leading-none">
-                  OCTIS<span className="text-[#c59b27]">.</span>
+                  OCTIS
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.25em] text-slate-400 font-sans font-semibold mt-0.5">
                   Real Estate

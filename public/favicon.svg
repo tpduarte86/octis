@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#0a1d37"/>
-  <polygon
-    points="182,78 330,78 434,182 434,330 330,434 182,434 78,330 78,182"
-    fill="none"
-    stroke="#ffffff"
-    stroke-width="34"
-    stroke-linejoin="round"
-  />
+  <rect width="512" height="512" rx="96" fill="#ffffff"/>
+  <g transform="translate(36 36) scale(0.859375)">
+    <path
+      d="M168 18 H344 Q356 18 365 27 L485 147 Q494 156 494 168 V344 Q494 356 485 365 L365 485 Q356 494 344 494 H168 Q156 494 147 485 L27 365 Q18 356 18 344 V168 Q18 156 27 147 L147 27 Q156 18 168 18 Z"
+      fill="#0a1d37"
+    />
+    <path
+      d="M132 174 H380 Q391 174 399 182 L471 251 Q476 256 471 261 L399 330 Q391 338 380 338 H132 Q121 338 113 330 L41 261 Q36 256 41 251 L113 182 Q121 174 132 174 Z"
+      fill="#ffffff"
+    />
+  </g>
 </svg>
