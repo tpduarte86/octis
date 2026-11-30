@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
   /* Azul Marinho & Dourado Champagne (CBRE Institutional Clean Palette) */
   --color-cbre-primary: #0a1d37;
   --color-cbre-primary-dark: #061224;
@@ -15,7 +16,7 @@
   --color-cbre-surface-alt: #f1f5f9;
   --color-cbre-border: #e2e8f0;
   --color-cbre-border-dark: #cbd5e1;
-  
+
   /* Brand mappings for compatibility */
   --color-brand-950: #061224;
   --color-brand-900: #0a1d37;
@@ -28,16 +29,58 @@
   --color-accent-dark: #996515;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111827;
+    font-family: var(--font-sans);
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1 {
+    letter-spacing: -0.032em;
+    line-height: 1.07;
+    text-wrap: balance;
+  }
+
+  h2 {
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  h3, h4 {
+    letter-spacing: -0.015em;
+    line-height: 1.24;
+  }
 }
 
-body {
-  background-color: #ffffff;
-  color: #111827;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+/* Swiss editorial display rhythm: crisp upright headings & tabular KPI figures */
+h1 .italic,
+h2 .italic {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.font-serif.text-3xl,
+.font-serif.text-4xl,
+.font-serif.text-5xl,
+.font-serif.text-6xl {
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Crisp CBRE-style hairline dividers */

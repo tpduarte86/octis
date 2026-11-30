@@ -341,9 +341,9 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
       residentialPortalDomain: 'prontoapto.com.br',
       items: [
         {
-          title: 'Residencial (Todos os Perfis)',
+          title: 'Desenvolvimento Residencial',
           scope: 'Do Econômico ao Alto Padrão',
-          description: 'Atendemos todo o segmento residencial. Isso inclui desde conjuntos habitacionais e empreendimentos econômicos até prédios de médio e alto padrão, condomínios de casas e loteamentos residenciais abertos ou fechados.',
+          description: 'Atendemos desenvolvedores e incorporadores na execução de empreendimentos residenciais dos diversos padrões.',
           types: ['Apartamentos econômicos e médio padrão', 'Edifícios residenciais de alto padrão', 'Condomínios de casas e vilas', 'Loteamentos residenciais urbanos'],
         },
         {
@@ -388,7 +388,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
       ],
     },
     blog: {
-      badge: 'Artigos & Discussões Reddit Brasil',
+      badge: 'Artigos & Insights de Mercado',
       title: 'Conteúdos sobre Imóveis, CRI e Capital Markets',
       subtitle: 'Informações diretas para proprietários, incorporadoras e investidores entenderem as melhores soluções do mercado.',
       filterAll: 'Todos',
@@ -1306,9 +1306,9 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
       residentialPortalDomain: 'prontoapto.com.br',
       items: [
         {
-          title: 'Residential (All Segments)',
+          title: 'Residential Development',
           scope: 'From Affordable to Ultra-Luxury',
-          description: 'We handle the entire residential spectrum: from affordable housing developments to mid-market and prime residential towers, gated home communities, and master-planned urban developments.',
+          description: 'We advise developers and homebuilders on executing residential projects across all segments and standards.',
           types: ['Affordable and middle-market apartments', 'Prime luxury residential towers', 'Gated communities and townhouse clusters', 'Master-planned urban subdivisions'],
         },
         {
@@ -1353,7 +1353,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
       ],
     },
     blog: {
-      badge: 'Articles & Reddit Community Insights',
+      badge: 'Articles & Market Insights',
       title: 'Real Estate, CRI & Capital Markets Insights',
       subtitle: 'Practical intelligence for property owners, developers, and institutional investors navigating the Brazilian market.',
       filterAll: 'All',
