@@ -7,6 +7,7 @@ import { lazy, Suspense, type ComponentType, type ComponentProps } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { ScrollToTop } from './components/ScrollToTop';
+import { PostHogPageView } from './components/PostHogPageView';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 
@@ -177,6 +178,7 @@ export function AppRoutes() {
   return (
     <LanguageProvider>
       <ScrollToTop />
+      <PostHogPageView />
       <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-[#0a1d37] selection:text-white flex flex-col justify-between">
         <Header />
         <main className="flex-grow">
