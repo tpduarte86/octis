@@ -96,9 +96,12 @@ export function Header() {
         {/* Brand Zone: CBRE-inspired authoritative wordmark */}
         <Link to="/" className="flex items-center gap-2.5 group" aria-label="Octis Real Estate - Home">
           <img
-            src="/logo-mark.png"
-            alt=""
-            aria-hidden="true"
+            src="/octis-real-estate-logo-mark.png"
+            alt={
+              language === 'en'
+                ? 'Octis Real Estate logo — Corporate Real Estate Advisory'
+                : 'Logo Octis Real Estate — Consultoria Imobiliária Corporativa'
+            }
             width={32}
             height={32}
             className="w-8 h-8 object-contain transition-transform group-hover:scale-105 shrink-0"

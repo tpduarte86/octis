@@ -34,7 +34,42 @@ interface ImportedBuildingSeed {
   faqs: BuildingFaq[];
 }
 
-function makeImages(slug: string, name: string, neighborhood: string, count: number): BuildingImage[] {
+function slugifySegment(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function makeImages(
+  slug: string,
+  name: string,
+  neighborhood: string,
+  grade: 'AAA' | 'AA' | 'A',
+  count: number
+): BuildingImage[] {
+  const nbSlug = slugifySegment(neighborhood);
+  const basePrefix = slug.includes(nbSlug) ? slug : `${slug}-${nbSlug}`;
+  const gradePt = grade === 'AAA' ? 'Triple A (AAA)' : grade === 'AA' ? 'Double A (AA)' : 'Classe A';
+  const gradeEn = grade === 'AAA' ? 'Triple-A (AAA)' : grade === 'AA' ? 'Double-A (AA)' : 'Class A';
+
+  const suffixes = [
+    'fachada-edificio-corporativo-sao-paulo',
+    'arquitetura-lajes-corporativas-sao-paulo',
+    'areas-comuns-escritorio-sao-paulo',
+  ];
+  const altsPt = [
+    `Fachada principal do edifício corporativo ${name} padrão ${gradePt} para locação de escritórios em ${neighborhood}, São Paulo`,
+    `Perspectiva arquitetônica e acessos corporativos do edifício ${name} com lajes comerciais em ${neighborhood}, São Paulo`,
+    `Áreas comuns, volumetria da torre e entorno empresarial do ${name} em ${neighborhood}, São Paulo`,
+  ];
+  const altsEn = [
+    `Main facade of ${name} ${gradeEn} corporate office tower for lease in ${neighborhood}, São Paulo`,
+    `Architectural perspective and corporate entrance of ${name} office building in ${neighborhood}, São Paulo`,
+    `Common areas, tower massing, and surrounding business district of ${name} in ${neighborhood}, São Paulo`,
+  ];
   const captionsPt = [
     `${name} — Fachada corporativa e implantação em ${neighborhood}`,
     `${name} — Perspectiva arquitetônica e acessos corporativos`,
@@ -47,13 +82,13 @@ function makeImages(slug: string, name: string, neighborhood: string, count: num
   ];
 
   return Array.from({ length: count }, (_, idx) => {
-    const n = `0${idx + 1}`;
+    const suffix = suffixes[idx] || `perspectiva-torre-corporativa-sao-paulo`;
     return {
-      src: `/images/edificios/${slug}/octis-${slug}-${n}.jpg`,
-      altPt: `${name} — foto ${idx + 1} do edifício corporativo em ${neighborhood}, São Paulo`,
-      altEn: `${name} — photo ${idx + 1} of corporate office tower in ${neighborhood}, São Paulo`,
-      captionPt: captionsPt[idx] || `${name} — Vista corporativa ${idx + 1}`,
-      captionEn: captionsEn[idx] || `${name} — Corporate view ${idx + 1}`,
+      src: `/images/edificios/${slug}/${basePrefix}-${suffix}.jpg`,
+      altPt: altsPt[idx] || `Vista corporativa do edifício ${name} em ${neighborhood}, São Paulo`,
+      altEn: altsEn[idx] || `Corporate view of ${name} office tower in ${neighborhood}, São Paulo`,
+      captionPt: captionsPt[idx] || `${name} — Vista corporativa em ${neighborhood}`,
+      captionEn: captionsEn[idx] || `${name} — Corporate view in ${neighborhood}`,
       category: 'photo' as const,
     };
   });
@@ -111,7 +146,7 @@ function buildEntry(seed: ImportedBuildingSeed): BuildingDetail {
     commercialRanges: [],
     commercialDisclaimerPt: '',
     commercialDisclaimerEn: '',
-    images: makeImages(seed.slug, seed.name, seed.neighborhood, seed.photoCount),
+    images: makeImages(seed.slug, seed.name, seed.neighborhood, seed.grade, seed.photoCount),
     faqs: seed.faqs,
     schemaPriceLow: 0,
     schemaPriceHigh: 0,

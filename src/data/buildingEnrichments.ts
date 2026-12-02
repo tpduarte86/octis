@@ -10,9 +10,9 @@ export interface BuildingEnrichment {
 export const buildingEnrichments: Record<string, BuildingEnrichment> = {
   'torre-faria-lima': {
     extraImage: {
-      src: '/images/edificios/torre-faria-lima/octis-torre-faria-lima-complementar.jpg',
-      altPt: 'Perspectiva complementar do Edifício Torre Faria Lima em Pinheiros, São Paulo',
-      altEn: 'Additional perspective of Torre Faria Lima corporate building in Pinheiros, São Paulo',
+      src: '/images/edificios/torre-faria-lima/torre-faria-lima-arquitetura-entorno-faria-lima-sao-paulo.jpg',
+      altPt: 'Fachada e entorno corporativo do Edifício Torre Faria Lima em Pinheiros, São Paulo',
+      altEn: 'Architectural elevation and exterior view of Torre Faria Lima corporate building in Pinheiros, São Paulo',
       captionPt: 'Torre Faria Lima — Registro complementar da arquitetura e entorno na Av. Brigadeiro Faria Lima',
       captionEn: 'Torre Faria Lima — Additional architectural and streetscape view on Av. Brigadeiro Faria Lima',
       category: 'photo',
@@ -43,9 +43,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'millenium-office-park': {
     extraImage: {
-      src: '/images/edificios/millenium-office-park/octis-millenium-office-park-complementar.jpg',
-      altPt: 'Vista complementar do complexo Millenium Office Park na Vila Olímpia',
-      altEn: 'Additional view of Millenium Office Park corporate complex in Vila Olímpia',
+      src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-complexo-corporativo-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo complexo Millenium Office Park na Vila Olímpia',
+      altEn: 'Corporate architecture and exterior view of Millenium Office Park corporate complex in Vila Olímpia',
       captionPt: 'Millenium Office Park — Registro complementar das áreas corporativas e infraestrutura do complexo',
       captionEn: 'Millenium Office Park — Additional view of corporate areas and complex infrastructure',
       category: 'photo',
@@ -76,9 +76,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'birmann-12': {
     extraImage: {
-      src: '/images/edificios/birmann-12/octis-birmann-12-complementar.jpg',
-      altPt: 'Vista complementar do Edifício Birmann 12 na Chácara Santo Antônio',
-      altEn: 'Additional view of Birmann 12 corporate building in Chácara Santo Antônio',
+      src: '/images/edificios/birmann-12/birmann-12-chacara-santo-antonio-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Edifício Birmann 12 na Chácara Santo Antônio',
+      altEn: 'Corporate architecture and exterior view of Birmann 12 corporate building in Chácara Santo Antônio',
       captionPt: 'Birmann 12 — Perspectiva complementar da torre e infraestrutura na Rua Alexandre Dumas',
       captionEn: 'Birmann 12 — Additional view of the tower and infrastructure on Rua Alexandre Dumas',
       category: 'photo',
@@ -109,9 +109,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'river-south-1492': {
     extraImage: {
-      src: '/images/edificios/river-south-1492/octis-river-south-1492-complementar.jpg',
-      altPt: 'Perspectiva complementar do Edifício River South no Butantã',
-      altEn: 'Additional perspective of River South corporate building in Butantã',
+      src: '/images/edificios/river-south-1492/river-south-butanta-torre-corporativa-perkins-will-sao-paulo.jpg',
+      altPt: 'Fachada e entorno corporativo do Edifício River South no Butantã',
+      altEn: 'Architectural elevation and exterior view of River South corporate building in Butantã',
       captionPt: 'River South — Vista complementar da torre projetada pela Perkins & Will',
       captionEn: 'River South — Additional view of the tower designed by Perkins & Will',
       category: 'photo',
@@ -140,9 +140,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'viva-torre-corporativa': {
     extraImage: {
-      src: '/images/edificios/viva-torre-corporativa/octis-viva-torre-corporativa-complementar.jpg',
-      altPt: 'Vista complementar do Viva Torre Corporativa na Av. Vereador José Diniz',
-      altEn: 'Additional view of Viva Torre Corporativa on Av. Vereador José Diniz',
+      src: '/images/edificios/viva-torre-corporativa/viva-torre-corporativa-santo-amaro-escritorio-aaa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Viva Torre Corporativa na Av. Vereador José Diniz',
+      altEn: 'Corporate architecture and exterior view of Viva Torre Corporativa on Av. Vereador José Diniz',
       captionPt: 'Viva Torre Corporativa — Perspectiva complementar do empreendimento Triple A em Santo Amaro',
       captionEn: 'Viva Torre Corporativa — Additional view of the Triple-A development in Santo Amaro',
       category: 'photo',
@@ -173,9 +173,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'jk-square': {
     extraImage: {
-      src: '/images/edificios/jk-square/octis-jk-square-04.jpg',
-      altPt: 'Vista complementar do edifício JK Square no Itaim Bibi',
-      altEn: 'Additional view of JK Square corporate tower in Itaim Bibi',
+      src: '/images/edificios/jk-square/jk-square-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício JK Square no Itaim Bibi',
+      altEn: 'Corporate architecture and exterior view of JK Square corporate tower in Itaim Bibi',
       captionPt: 'JK Square — Registro complementar das áreas comuns e implantação no Itaim Bibi',
       captionEn: 'JK Square — Additional view of common areas and site integration in Itaim Bibi',
       category: 'photo',
@@ -212,9 +212,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'o-parque-torre-orvalho': {
     extraImage: {
-      src: '/images/edificios/o-parque-torre-orvalho/octis-o-parque-torre-orvalho-04.jpg',
-      altPt: 'Vista complementar da Torre Orvalho no complexo O Parque em São Paulo',
-      altEn: 'Additional view of Torre Orvalho at O Parque complex in São Paulo',
+      src: '/images/edificios/o-parque-torre-orvalho/o-parque-torre-orvalho-jardim-das-acacias-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica da torre corporativa Torre Orvalho no complexo O Parque em São Paulo',
+      altEn: 'Corporate architecture and exterior view of Torre Orvalho at O Parque complex in São Paulo',
       captionPt: 'O Parque — Torre Orvalho — Registro complementar do parque privativo e torre corporativa',
       captionEn: 'O Parque — Torre Orvalho — Additional view of the private park and corporate tower',
       category: 'photo',
@@ -245,9 +245,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'rm-square': {
     extraImage: {
-      src: '/images/edificios/rm-square/octis-rm-square-04.jpg',
-      altPt: 'Vista complementar do edifício RM Square na Vila Cordeiro',
-      altEn: 'Additional view of RM Square corporate tower in Vila Cordeiro',
+      src: '/images/edificios/rm-square/rm-square-vila-cordeiro-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício RM Square na Vila Cordeiro',
+      altEn: 'Corporate architecture and exterior view of RM Square corporate tower in Vila Cordeiro',
       captionPt: 'RM Square — Perspectiva complementar do empreendimento corporativo na região Chucri Zaidan',
       captionEn: 'RM Square — Additional view of the corporate tower in the Chucri Zaidan district',
       category: 'photo',
@@ -278,9 +278,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'niw-reboucas': {
     extraImage: {
-      src: '/images/edificios/niw-reboucas/octis-niw-reboucas-04.jpg',
-      altPt: 'Vista complementar do edifício Niw Rebouças em Pinheiros',
-      altEn: 'Additional view of Niw Rebouças corporate tower in Pinheiros',
+      src: '/images/edificios/niw-reboucas/niw-reboucas-pinheiros-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Niw Rebouças em Pinheiros',
+      altEn: 'Corporate architecture and exterior view of Niw Rebouças corporate tower in Pinheiros',
       captionPt: 'Niw Rebouças — Registro complementar da arquitetura boutique na Av. Rebouças',
       captionEn: 'Niw Rebouças — Additional view of the boutique architecture on Av. Rebouças',
       category: 'photo',
@@ -311,9 +311,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   arquipeo: {
     extraImage: {
-      src: '/images/edificios/arquipeo/octis-arquipeo-04.jpg',
-      altPt: 'Vista complementar do campus corporativo Arquipeo na Vila Leopoldina',
-      altEn: 'Additional view of Arquipeo corporate campus in Vila Leopoldina',
+      src: '/images/edificios/arquipeo/arquipeo-vila-leopoldina-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo campus corporativo Arquipeo na Vila Leopoldina',
+      altEn: 'Corporate architecture and exterior view of Arquipeo corporate campus in Vila Leopoldina',
       captionPt: 'Arquipeo — Registro complementar do campus horizontal na Av. Mofarrej',
       captionEn: 'Arquipeo — Additional view of the horizontal corporate campus on Av. Mofarrej',
       category: 'photo',
@@ -342,9 +342,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'edificio-cyk': {
     extraImage: {
-      src: '/images/edificios/edificio-cyk/octis-edificio-cyk-04.jpg',
-      altPt: 'Vista complementar do Edifício CYK na Avenida Paulista',
-      altEn: 'Additional view of CYK corporate tower on Avenida Paulista',
+      src: '/images/edificios/edificio-cyk/edificio-cyk-bela-vista-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Edifício CYK na Avenida Paulista',
+      altEn: 'Corporate architecture and exterior view of CYK corporate tower on Avenida Paulista',
       captionPt: 'Edifício CYK — Perspectiva complementar do ícone corporativo na Av. Paulista, 901',
       captionEn: 'CYK Building — Additional view of the corporate landmark at Av. Paulista, 901',
       category: 'photo',
@@ -375,9 +375,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'eucaliptos-office': {
     extraImage: {
-      src: '/images/edificios/eucaliptos-office/octis-eucaliptos-office-04.jpg',
-      altPt: 'Vista complementar do edifício Eucaliptos Office em Moema',
-      altEn: 'Additional view of Eucaliptos Office building in Moema',
+      src: '/images/edificios/eucaliptos-office/eucaliptos-office-indianopolis-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Eucaliptos Office em Moema',
+      altEn: 'Corporate architecture and exterior view of Eucaliptos Office building in Moema',
       captionPt: 'Eucaliptos Office — Registro complementar da fachada e padrão corporativo em Moema',
       captionEn: 'Eucaliptos Office — Additional view of the facade and corporate standard in Moema',
       category: 'photo',
@@ -406,9 +406,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'dynamic-vila-olimpia': {
     extraImage: {
-      src: '/images/edificios/dynamic-vila-olimpia/octis-dynamic-vila-olimpia-04.jpg',
-      altPt: 'Vista complementar do edifício Dynamic Vila Olímpia em São Paulo',
-      altEn: 'Additional view of Dynamic Vila Olímpia corporate building in São Paulo',
+      src: '/images/edificios/dynamic-vila-olimpia/dynamic-vila-olimpia-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Dynamic Vila Olímpia em São Paulo',
+      altEn: 'Corporate architecture and exterior view of Dynamic Vila Olímpia corporate building in São Paulo',
       captionPt: 'Dynamic Vila Olímpia — Perspectiva complementar do projeto corporativo na Rua Quatá',
       captionEn: 'Dynamic Vila Olímpia — Additional architectural perspective on Rua Quatá',
       category: 'photo',
@@ -439,9 +439,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'inspira-pinheiros': {
     extraImage: {
-      src: '/images/edificios/inspira-pinheiros/octis-inspira-pinheiros-04.jpg',
-      altPt: 'Vista complementar do edifício Inspira Pinheiros em São Paulo',
-      altEn: 'Additional view of Inspira Pinheiros boutique corporate building in São Paulo',
+      src: '/images/edificios/inspira-pinheiros/inspira-pinheiros-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Inspira Pinheiros em São Paulo',
+      altEn: 'Corporate architecture and exterior view of Inspira Pinheiros boutique corporate building in São Paulo',
       captionPt: 'Inspira Pinheiros — Registro complementar da fachada com vegetação integrada em Pinheiros',
       captionEn: 'Inspira Pinheiros — Additional view of the green-integrated facade in Pinheiros',
       category: 'photo',
@@ -470,9 +470,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'inspira-itaim': {
     extraImage: {
-      src: '/images/edificios/inspira-itaim/octis-inspira-itaim-04.jpg',
-      altPt: 'Vista complementar do edifício Inspira Itaim na Av. Brigadeiro Luís Antônio',
-      altEn: 'Additional view of Inspira Itaim corporate building on Av. Brigadeiro Luís Antônio',
+      src: '/images/edificios/inspira-itaim/inspira-itaim-jardim-paulista-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Inspira Itaim na Av. Brigadeiro Luís Antônio',
+      altEn: 'Corporate architecture and exterior view of Inspira Itaim corporate building on Av. Brigadeiro Luís Antônio',
       captionPt: 'Inspira Itaim — Registro complementar da fachada verde e áreas privativas',
       captionEn: 'Inspira Itaim — Additional view of the living facade and corporate suites',
       category: 'photo',
@@ -503,9 +503,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'gabriel-1825': {
     extraImage: {
-      src: '/images/edificios/gabriel-1825/octis-gabriel-1825-04.jpg',
-      altPt: 'Vista complementar do empreendimento Gabriel 1825 nos Jardins',
-      altEn: 'Additional view of Gabriel 1825 corporate building in Jardins',
+      src: '/images/edificios/gabriel-1825/gabriel-1825-jardim-europa-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo empreendimento Gabriel 1825 nos Jardins',
+      altEn: 'Corporate architecture and exterior view of Gabriel 1825 corporate building in Jardins',
       captionPt: 'Gabriel 1825 — Registro complementar do complexo corporativo na Al. Gabriel Monteiro da Silva',
       captionEn: 'Gabriel 1825 — Additional view of the corporate complex on Al. Gabriel Monteiro da Silva',
       category: 'photo',
@@ -534,9 +534,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'inspira-pamplona': {
     extraImage: {
-      src: '/images/edificios/inspira-pamplona/octis-inspira-pamplona-04.jpg',
-      altPt: 'Vista complementar do edifício Inspira Pamplona na região da Paulista',
-      altEn: 'Additional view of Inspira Pamplona corporate building near Avenida Paulista',
+      src: '/images/edificios/inspira-pamplona/inspira-pamplona-jardim-paulista-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Inspira Pamplona na região da Paulista',
+      altEn: 'Corporate architecture and exterior view of Inspira Pamplona corporate building near Avenida Paulista',
       captionPt: 'Inspira Pamplona — Perspectiva complementar da torre assinada pela Triptyque na Rua Pamplona',
       captionEn: 'Inspira Pamplona — Additional view of the Triptyque-designed tower on Rua Pamplona',
       category: 'photo',
@@ -567,9 +567,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'alameda-santos-2477': {
     extraImage: {
-      src: '/images/edificios/alameda-santos-2477/octis-alameda-santos-2477-04.jpg',
-      altPt: 'Vista complementar do edifício Alameda Santos 2477 no Jardim Paulista',
-      altEn: 'Additional view of Alameda Santos 2477 corporate building in Jardim Paulista',
+      src: '/images/edificios/alameda-santos-2477/alameda-santos-2477-jardim-paulista-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Alameda Santos 2477 no Jardim Paulista',
+      altEn: 'Corporate architecture and exterior view of Alameda Santos 2477 corporate building in Jardim Paulista',
       captionPt: 'Alameda Santos 2477 — Registro complementar da fachada e áreas renovadas próximo à Paulista',
       captionEn: 'Alameda Santos 2477 — Additional view of the facade and upgraded areas near Paulista',
       category: 'photo',
@@ -592,9 +592,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'fl-office': {
     extraImage: {
-      src: '/images/edificios/fl-office/octis-fl-office-04.jpg',
-      altPt: 'Vista complementar do FL Office no complexo F.L 4300',
-      altEn: 'Additional view of FL Office inside the F.L 4300 complex',
+      src: '/images/edificios/fl-office/fl-office-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo FL Office no complexo F.L 4300',
+      altEn: 'Corporate architecture and exterior view of FL Office inside the F.L 4300 complex',
       captionPt: 'FL Office — Registro complementar dos espaços corporativos e terraços integrados ao complexo',
       captionEn: 'FL Office — Additional view of office spaces and integrated complex terraces',
       category: 'photo',
@@ -625,9 +625,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'passeio-paulista': {
     extraImage: {
-      src: '/images/edificios/passeio-paulista/octis-passeio-paulista-04.jpg',
-      altPt: 'Vista complementar do complexo Passeio Paulista na Rua da Consolação',
-      altEn: 'Additional view of Passeio Paulista corporate complex on Rua da Consolação',
+      src: '/images/edificios/passeio-paulista/passeio-paulista-consolacao-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo complexo Passeio Paulista na Rua da Consolação',
+      altEn: 'Corporate architecture and exterior view of Passeio Paulista corporate complex on Rua da Consolação',
       captionPt: 'Passeio Paulista — Perspectiva complementar da torre corporativa certificada LEED Gold e Fitwel',
       captionEn: 'Passeio Paulista — Additional view of the LEED Gold & Fitwel certified corporate tower',
       category: 'photo',
@@ -658,9 +658,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'birmann-32': {
     extraImage: {
-      src: '/images/edificios/birmann-32/octis-birmann-32-04.jpg',
-      altPt: 'Vista complementar do Birmann 32 na Avenida Brigadeiro Faria Lima',
-      altEn: 'Additional view of Birmann 32 tower on Avenida Brigadeiro Faria Lima',
+      src: '/images/edificios/birmann-32/birmann-32-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Birmann 32 na Avenida Brigadeiro Faria Lima',
+      altEn: 'Corporate architecture and exterior view of Birmann 32 tower on Avenida Brigadeiro Faria Lima',
       captionPt: 'Birmann 32 — Registro complementar do complexo multiuso, praça pública e Teatro B32',
       captionEn: 'Birmann 32 — Additional view of the mixed-use complex, public plaza, and B32 Theater',
       category: 'photo',
@@ -691,9 +691,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'berrini-500': {
     extraImage: {
-      src: '/images/edificios/berrini-500/octis-berrini-500-04.jpg',
-      altPt: 'Vista complementar do edifício Berrini 500 projetado por Ruy Ohtake',
-      altEn: 'Additional view of Berrini 500 building designed by Ruy Ohtake',
+      src: '/images/edificios/berrini-500/berrini-500-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Berrini 500 projetado por Ruy Ohtake',
+      altEn: 'Corporate architecture and exterior view of Berrini 500 building designed by Ruy Ohtake',
       captionPt: 'Berrini 500 — Perspectiva complementar após retrofit do edifício na Praça Prof. José Lannes',
       captionEn: 'Berrini 500 — Additional view of the retrofitted tower at Praça Prof. José Lannes',
       category: 'photo',
@@ -724,9 +724,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'ez-towers-torre-a': {
     extraImage: {
-      src: '/images/edificios/ez-towers-torre-a/octis-ez-towers-torre-a-04.jpg',
-      altPt: 'Vista complementar do EZ Towers Torre A na Chucri Zaidan',
-      altEn: 'Additional view of EZ Towers Tower A in Chucri Zaidan',
+      src: '/images/edificios/ez-towers-torre-a/ez-towers-torre-a-chacara-santo-antonio-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo EZ Towers Torre A na Chucri Zaidan',
+      altEn: 'Corporate architecture and exterior view of EZ Towers Tower A in Chucri Zaidan',
       captionPt: 'EZ Towers — Torre A — Registro complementar da arquitetura de Carlos Ott na Chucri Zaidan',
       captionEn: 'EZ Towers — Tower A — Additional view of Carlos Ott architecture in Chucri Zaidan',
       category: 'photo',
@@ -757,9 +757,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'santos-2101': {
     extraImage: {
-      src: '/images/edificios/santos-2101/octis-santos-2101-04.jpg',
-      altPt: 'Vista complementar do Edifício Jorge Salomão (Santos 2101) na Alameda Santos',
-      altEn: 'Additional view of Jorge Salomão Building (Santos 2101) on Alameda Santos',
+      src: '/images/edificios/santos-2101/santos-2101-jardim-paulista-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Edifício Jorge Salomão (Santos 2101) na Alameda Santos',
+      altEn: 'Corporate architecture and exterior view of Jorge Salomão Building (Santos 2101) on Alameda Santos',
       captionPt: 'Santos 2101 (Jorge Salomão) — Registro complementar do retrofit do marco modernista de Rino Levi',
       captionEn: 'Santos 2101 (Jorge Salomão) — Additional view of the retrofitted Rino Levi modernist landmark',
       category: 'photo',
@@ -790,9 +790,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'infinity-tower': {
     extraImage: {
-      src: '/images/edificios/infinity-tower/octis-infinity-tower-04.jpg',
-      altPt: 'Vista complementar do Infinity Tower no Itaim Bibi',
-      altEn: 'Additional view of Infinity Tower in Itaim Bibi',
+      src: '/images/edificios/infinity-tower/infinity-tower-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Infinity Tower no Itaim Bibi',
+      altEn: 'Corporate architecture and exterior view of Infinity Tower in Itaim Bibi',
       captionPt: 'Infinity Tower — Perspectiva complementar da torre Triple A na Rua Leopoldo Couto de Magalhães Jr.',
       captionEn: 'Infinity Tower — Additional view of the Triple-A tower on Rua Leopoldo Couto de Magalhães Jr.',
       category: 'photo',
@@ -823,9 +823,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'pinheiros-one': {
     extraImage: {
-      src: '/images/edificios/pinheiros-one/octis-pinheiros-one-04.jpg',
-      altPt: 'Vista complementar do edifício Pinheiros One em São Paulo',
-      altEn: 'Additional view of Pinheiros One corporate building in São Paulo',
+      src: '/images/edificios/pinheiros-one/pinheiros-one-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Pinheiros One em São Paulo',
+      altEn: 'Corporate architecture and exterior view of Pinheiros One corporate building in São Paulo',
       captionPt: 'Pinheiros One — Registro complementar da fachada com parede verde e áreas comuns',
       captionEn: 'Pinheiros One — Additional view of the green-wall facade and corporate common areas',
       category: 'photo',
@@ -856,9 +856,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'faria-lima-4440': {
     extraImage: {
-      src: '/images/edificios/faria-lima-4440/octis-faria-lima-4440-04.jpg',
-      altPt: 'Vista complementar do edifício Faria Lima 4.440 no Itaim Bibi',
-      altEn: 'Additional view of Faria Lima 4,440 corporate tower in Itaim Bibi',
+      src: '/images/edificios/faria-lima-4440/faria-lima-4440-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Faria Lima 4.440 no Itaim Bibi',
+      altEn: 'Corporate architecture and exterior view of Faria Lima 4,440 corporate tower in Itaim Bibi',
       captionPt: 'Faria Lima 4.440 — Perspectiva complementar da torre e praça de conexão com a Rua Elvira Ferraz',
       captionEn: 'Faria Lima 4,440 — Additional view of the tower and connecting plaza to Rua Elvira Ferraz',
       category: 'photo',
@@ -889,9 +889,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'eldorado-business-tower': {
     extraImage: {
-      src: '/images/edificios/eldorado-business-tower/octis-eldorado-business-tower-04.jpg',
-      altPt: 'Vista complementar do Eldorado Business Tower em Pinheiros',
-      altEn: 'Additional view of Eldorado Business Tower in Pinheiros',
+      src: '/images/edificios/eldorado-business-tower/eldorado-business-tower-pinheiros-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Eldorado Business Tower em Pinheiros',
+      altEn: 'Corporate architecture and exterior view of Eldorado Business Tower in Pinheiros',
       captionPt: 'Eldorado Business Tower — Perspectiva complementar da primeira torre LEED Platinum da América Latina',
       captionEn: 'Eldorado Business Tower — Additional view of Latin America’s first LEED Platinum tower',
       category: 'photo',
@@ -922,9 +922,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'vista-nacoes-unidas': {
     extraImage: {
-      src: '/images/edificios/vista-nacoes-unidas/octis-vista-nacoes-unidas-04.jpg',
-      altPt: 'Vista complementar do edifício Vista Nações Unidas no Brooklin / Berrini',
-      altEn: 'Additional view of Vista Nações Unidas corporate tower in Brooklin / Berrini',
+      src: '/images/edificios/vista-nacoes-unidas/vista-nacoes-unidas-berrini-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Vista Nações Unidas no Brooklin / Berrini',
+      altEn: 'Corporate architecture and exterior view of Vista Nações Unidas corporate tower in Brooklin / Berrini',
       captionPt: 'Vista Nações Unidas — Registro complementar do edifício na Rua Surubim, 550',
       captionEn: 'Vista Nações Unidas — Additional view of the tower at Rua Surubim, 550',
       category: 'photo',
@@ -947,9 +947,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'vila-olimpia-corporate': {
     extraImage: {
-      src: '/images/edificios/vila-olimpia-corporate/octis-vila-olimpia-corporate-03.jpg',
-      altPt: 'Vista complementar do complexo Vila Olímpia Corporate na Rua Fidêncio Ramos',
-      altEn: 'Additional view of Vila Olímpia Corporate complex on Rua Fidêncio Ramos',
+      src: '/images/edificios/vila-olimpia-corporate/vila-olimpia-corporate-areas-comuns-escritorio-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo complexo Vila Olímpia Corporate na Rua Fidêncio Ramos',
+      altEn: 'Corporate architecture and exterior view of Vila Olímpia Corporate complex on Rua Fidêncio Ramos',
       captionPt: 'Vila Olímpia Corporate — Registro complementar das torres e praça central na Vila Olímpia',
       captionEn: 'Vila Olímpia Corporate — Additional view of the twin towers and central plaza in Vila Olímpia',
       category: 'photo',
@@ -980,9 +980,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'haddock-santos': {
     extraImage: {
-      src: '/images/edificios/haddock-santos/octis-haddock-santos-04.jpg',
-      altPt: 'Vista complementar do edifício Haddock Santos na Alameda Santos',
-      altEn: 'Additional view of Haddock Santos corporate building on Alameda Santos',
+      src: '/images/edificios/haddock-santos/haddock-santos-cerqueira-cesar-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Haddock Santos na Alameda Santos',
+      altEn: 'Corporate architecture and exterior view of Haddock Santos corporate building on Alameda Santos',
       captionPt: 'Haddock Santos — Perspectiva complementar da fachada em pele de vidro na região da Paulista',
       captionEn: 'Haddock Santos — Additional view of the curtain-wall facade in the Paulista district',
       category: 'photo',
@@ -1013,9 +1013,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'quota-corporate': {
     extraImage: {
-      src: '/images/edificios/quota-corporate/octis-quota-corporate-04.jpg',
-      altPt: 'Vista complementar do edifício Quota Corporate no complexo Praça São Paulo',
-      altEn: 'Additional view of Quota Corporate tower inside Praça São Paulo complex',
+      src: '/images/edificios/quota-corporate/quota-corporate-chacara-santo-antonio-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Quota Corporate no complexo Praça São Paulo',
+      altEn: 'Corporate architecture and exterior view of Quota Corporate tower inside Praça São Paulo complex',
       captionPt: 'Quota Corporate — Registro complementar da torre inserida no complexo Praça São Paulo',
       captionEn: 'Quota Corporate — Additional view of the tower within the Praça São Paulo mixed-use complex',
       category: 'photo',
@@ -1046,9 +1046,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'sao-paulo-corporate-towers': {
     extraImage: {
-      src: '/images/edificios/sao-paulo-corporate-towers/octis-sao-paulo-corporate-towers-03.jpg',
-      altPt: 'Vista complementar do São Paulo Corporate Towers na Av. Juscelino Kubitschek',
-      altEn: 'Additional view of São Paulo Corporate Towers on Av. Juscelino Kubitschek',
+      src: '/images/edificios/sao-paulo-corporate-towers/sao-paulo-corporate-towers-itaim-bibi-areas-comuns-escritorio-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo São Paulo Corporate Towers na Av. Juscelino Kubitschek',
+      altEn: 'Corporate architecture and exterior view of São Paulo Corporate Towers on Av. Juscelino Kubitschek',
       captionPt: 'São Paulo Corporate Towers — Perspectiva complementar do complexo de torres troféu no Itaim Bibi',
       captionEn: 'São Paulo Corporate Towers — Additional view of the trophy twin-tower complex in Itaim Bibi',
       category: 'photo',
@@ -1079,9 +1079,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'veracruz-ii': {
     extraImage: {
-      src: '/images/edificios/veracruz-ii/octis-veracruz-ii-04.jpg',
-      altPt: 'Vista complementar do edifício Veracruz II na Nova Faria Lima',
-      altEn: 'Additional view of Veracruz II corporate tower on Nova Faria Lima',
+      src: '/images/edificios/veracruz-ii/veracruz-ii-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Veracruz II na Nova Faria Lima',
+      altEn: 'Corporate architecture and exterior view of Veracruz II corporate tower on Nova Faria Lima',
       captionPt: 'Veracruz II — Registro complementar da arquitetura LEED Platinum na Av. Faria Lima, 4285',
       captionEn: 'Veracruz II — Additional view of the LEED Platinum tower at Av. Faria Lima, 4285',
       category: 'photo',
@@ -1112,9 +1112,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'edificio-jma': {
     extraImage: {
-      src: '/images/edificios/edificio-jma/octis-edificio-jma-04.jpg',
-      altPt: 'Vista complementar do Edifício JMA Corporate Boutique em Pinheiros',
-      altEn: 'Additional view of JMA Corporate Boutique building in Pinheiros',
+      src: '/images/edificios/edificio-jma/edificio-jma-pinheiros-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Edifício JMA Corporate Boutique em Pinheiros',
+      altEn: 'Corporate architecture and exterior view of JMA Corporate Boutique building in Pinheiros',
       captionPt: 'Edifício JMA — Perspectiva complementar do corporativo boutique na Rua Henrique Monteiro',
       captionEn: 'JMA Building — Additional view of the boutique office tower on Rua Henrique Monteiro',
       category: 'photo',
@@ -1143,9 +1143,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'parque-da-cidade-torre-jequitiba': {
     extraImage: {
-      src: '/images/edificios/parque-da-cidade-torre-jequitiba/octis-parque-da-cidade-torre-jequitiba-04.jpg',
-      altPt: 'Vista complementar da Torre Jequitibá no complexo Parque da Cidade',
-      altEn: 'Additional view of Jequitibá Tower inside Parque da Cidade complex',
+      src: '/images/edificios/parque-da-cidade-torre-jequitiba/parque-da-cidade-torre-jequitiba-chacara-santo-antonio-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica da torre corporativa Torre Jequitibá no complexo Parque da Cidade',
+      altEn: 'Corporate architecture and exterior view of Jequitibá Tower inside Parque da Cidade complex',
       captionPt: 'Parque da Cidade — Torre Jequitibá — Registro complementar do complexo multiuso na Chucri Zaidan',
       captionEn: 'Parque da Cidade — Jequitibá Tower — Additional view of the Chucri Zaidan mixed-use complex',
       category: 'photo',
@@ -1176,9 +1176,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'faria-lima-square': {
     extraImage: {
-      src: '/images/edificios/faria-lima-square/octis-faria-lima-square-04.jpg',
-      altPt: 'Vista complementar do Faria Lima Square na Av. Brigadeiro Faria Lima, 3600',
-      altEn: 'Additional view of Faria Lima Square at Av. Brigadeiro Faria Lima, 3600',
+      src: '/images/edificios/faria-lima-square/faria-lima-square-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Faria Lima Square na Av. Brigadeiro Faria Lima, 3600',
+      altEn: 'Corporate architecture and exterior view of Faria Lima Square at Av. Brigadeiro Faria Lima, 3600',
       captionPt: 'Faria Lima Square — Perspectiva complementar da torre corporativa Triple A no Itaim Bibi',
       captionEn: 'Faria Lima Square — Additional view of the Triple-A corporate tower in Itaim Bibi',
       category: 'photo',
@@ -1209,9 +1209,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'edificio-riverside': {
     extraImage: {
-      src: '/images/edificios/edificio-riverside/octis-edificio-riverside-04.jpg',
-      altPt: 'Vista complementar do Edifício Riverside na Rua Hungria, 1240',
-      altEn: 'Additional view of Riverside corporate building at Rua Hungria, 1240',
+      src: '/images/edificios/edificio-riverside/edificio-riverside-pinheiros-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Edifício Riverside na Rua Hungria, 1240',
+      altEn: 'Corporate architecture and exterior view of Riverside corporate building at Rua Hungria, 1240',
       captionPt: 'Edifício Riverside — Registro complementar do empreendimento corporativo no Jardim Europa / Pinheiros',
       captionEn: 'Riverside Building — Additional view of the corporate building in Jardim Europa / Pinheiros',
       category: 'photo',
@@ -1234,9 +1234,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'wt-morumbi': {
     extraImage: {
-      src: '/images/edificios/wt-morumbi/octis-wt-morumbi-04.jpg',
-      altPt: 'Vista complementar do complexo WT Morumbi na Av. das Nações Unidas, 14261',
-      altEn: 'Additional view of WT Morumbi complex at Av. das Nações Unidas, 14261',
+      src: '/images/edificios/wt-morumbi/wt-morumbi-brooklin-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo complexo WT Morumbi na Av. das Nações Unidas, 14261',
+      altEn: 'Corporate architecture and exterior view of WT Morumbi complex at Av. das Nações Unidas, 14261',
       captionPt: 'WT Morumbi — Perspectiva complementar das duas alas Triple A no eixo Chucri Zaidan',
       captionEn: 'WT Morumbi — Additional view of the twin Triple-A wings on the Chucri Zaidan corridor',
       category: 'photo',
@@ -1267,9 +1267,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'time-corporate': {
     extraImage: {
-      src: '/images/edificios/time-corporate/octis-time-corporate-04.jpg',
-      altPt: 'Vista complementar do Time Corporate no bairro planejado Jardim das Perdizes',
-      altEn: 'Additional view of Time Corporate in the Jardim das Perdizes master-planned district',
+      src: '/images/edificios/time-corporate/time-corporate-jardim-das-perdizes-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Time Corporate no bairro planejado Jardim das Perdizes',
+      altEn: 'Corporate architecture and exterior view of Time Corporate in the Jardim das Perdizes master-planned district',
       captionPt: 'Time Corporate — Registro complementar da torre Triple A no Jardim das Perdizes',
       captionEn: 'Time Corporate — Additional view of the Triple-A tower in Jardim das Perdizes',
       category: 'photo',
@@ -1300,9 +1300,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'jeronimo-faria-lima': {
     extraImage: {
-      src: '/images/edificios/jeronimo-faria-lima/octis-jeronimo-faria-lima-04.jpg',
-      altPt: 'Vista complementar do edifício Jerônimo Faria Lima no Itaim Bibi',
-      altEn: 'Additional view of Jerônimo Faria Lima building in Itaim Bibi',
+      src: '/images/edificios/jeronimo-faria-lima/jeronimo-faria-lima-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Jerônimo Faria Lima no Itaim Bibi',
+      altEn: 'Corporate architecture and exterior view of Jerônimo Faria Lima building in Itaim Bibi',
       captionPt: 'Jerônimo Faria Lima — Perspectiva complementar da fachada ativa na Rua Jerônimo da Veiga',
       captionEn: 'Jerônimo Faria Lima — Additional view of the active-facade tower on Rua Jerônimo da Veiga',
       category: 'photo',
@@ -1331,9 +1331,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'plaza-iguatemi-business': {
     extraImage: {
-      src: '/images/edificios/plaza-iguatemi-business/octis-plaza-iguatemi-business-04.jpg',
-      altPt: 'Vista complementar do Plaza Iguatemi Business na Av. Brigadeiro Faria Lima, 2277',
-      altEn: 'Additional view of Plaza Iguatemi Business at Av. Brigadeiro Faria Lima, 2277',
+      src: '/images/edificios/plaza-iguatemi-business/plaza-iguatemi-business-pinheiros-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Plaza Iguatemi Business na Av. Brigadeiro Faria Lima, 2277',
+      altEn: 'Corporate architecture and exterior view of Plaza Iguatemi Business at Av. Brigadeiro Faria Lima, 2277',
       captionPt: 'Plaza Iguatemi Business — Registro complementar do edifício em frente ao Shopping Iguatemi',
       captionEn: 'Plaza Iguatemi Business — Additional view of the building across from Shopping Iguatemi',
       category: 'photo',
@@ -1362,9 +1362,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'torre-alpha-17007-nacoes': {
     extraImage: {
-      src: '/images/edificios/torre-alpha-17007-nacoes/octis-torre-alpha-17007-nacoes-04.jpg',
-      altPt: 'Vista complementar da Torre Alpha no complexo 17007 Nações',
-      altEn: 'Additional view of Alpha Tower at the 17007 Nações corporate complex',
+      src: '/images/edificios/torre-alpha-17007-nacoes/torre-alpha-17007-nacoes-santo-amaro-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica da torre corporativa Torre Alpha no complexo 17007 Nações',
+      altEn: 'Corporate architecture and exterior view of Alpha Tower at the 17007 Nações corporate complex',
       captionPt: 'Torre Alpha — 17007 Nações — Perspectiva complementar na Marginal Pinheiros',
       captionEn: 'Alpha Tower — 17007 Nações — Additional view along Marginal Pinheiros',
       category: 'photo',
@@ -1395,9 +1395,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'oscar-freire-office': {
     extraImage: {
-      src: '/images/edificios/oscar-freire-office/octis-oscar-freire-office-04.jpg',
-      altPt: 'Vista complementar do Oscar Freire Office na Av. Rebouças, 1111',
-      altEn: 'Additional view of Oscar Freire Office at Av. Rebouças, 1111',
+      src: '/images/edificios/oscar-freire-office/oscar-freire-office-cerqueira-cesar-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo Oscar Freire Office na Av. Rebouças, 1111',
+      altEn: 'Corporate architecture and exterior view of Oscar Freire Office at Av. Rebouças, 1111',
       captionPt: 'Oscar Freire Office — Registro complementar da torre boutique desenvolvida pela Tishman Speyer',
       captionEn: 'Oscar Freire Office — Additional view of the boutique tower developed by Tishman Speyer',
       category: 'photo',
@@ -1428,9 +1428,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'ceab-agua-branca-torre-new-york': {
     extraImage: {
-      src: '/images/edificios/ceab-agua-branca-torre-new-york/octis-ceab-agua-branca-torre-new-york-04.jpg',
-      altPt: 'Vista complementar da Torre New York no CEAB Água Branca',
-      altEn: 'Additional view of New York Tower at CEAB Água Branca',
+      src: '/images/edificios/ceab-agua-branca-torre-new-york/ceab-agua-branca-torre-new-york-barra-funda-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica da torre corporativa Torre New York no CEAB Água Branca',
+      altEn: 'Corporate architecture and exterior view of New York Tower at CEAB Água Branca',
       captionPt: 'CEAB Água Branca — Torre New York — Perspectiva complementar na Av. Francisco Matarazzo',
       captionEn: 'CEAB Água Branca — New York Tower — Additional view on Av. Francisco Matarazzo',
       category: 'photo',
@@ -1453,9 +1453,9 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
 
   'vista-faria-lima': {
     extraImage: {
-      src: '/images/edificios/vista-faria-lima/octis-vista-faria-lima-04.jpg',
-      altPt: 'Vista complementar do edifício Vista Faria Lima na Rua Professor Atílio Innocenti',
-      altEn: 'Additional view of Vista Faria Lima tower on Rua Professor Atílio Innocenti',
+      src: '/images/edificios/vista-faria-lima/vista-faria-lima-itaim-bibi-perspectiva-torre-corporativa-sao-paulo.jpg',
+      altPt: 'Perspectiva arquitetônica do escritório corporativo edifício Vista Faria Lima na Rua Professor Atílio Innocenti',
+      altEn: 'Corporate architecture and exterior view of Vista Faria Lima tower on Rua Professor Atílio Innocenti',
       captionPt: 'Vista Faria Lima — Registro complementar da torre assinada por Botti Rubin no Itaim Bibi',
       captionEn: 'Vista Faria Lima — Additional view of the Botti Rubin tower in Itaim Bibi',
       category: 'photo',

@@ -260,7 +260,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
       'Important notice: All commercial terms, asking rents, CAM fees, property taxes, and unit availability are indicative benchmarks subject to change without prior notice and must be formally confirmed with Octis upon inquiry.',
     images: [
       {
-        src: '/images/edificios/torre-faria-lima/fachada.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-pinheiros-fachada-ruy-ohtake-sao-paulo.jpg',
         altPt: 'Fachada icônica do Edifício Torre Faria Lima projetada por Ruy Ohtake em São Paulo',
         altEn: 'Iconic architectural facade of Torre Faria Lima designed by Ruy Ohtake in São Paulo',
         captionPt: 'Fachada emblemática na Av. Brigadeiro Faria Lima, 201 — projeto de Ruy Ohtake',
@@ -268,7 +268,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/foto-vista.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-vista-panoramica-faria-lima-pinheiros.jpg',
         altPt: 'Hall de entrada com pé-direito duplo e pele de vidro voltado para a Avenida Faria Lima',
         altEn: 'Double-height glass main lobby facing Avenida Faria Lima',
         captionPt: 'Lobby principal com pé-direito duplo e acesso pela Av. Brigadeiro Faria Lima',
@@ -276,7 +276,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/foto-02.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-laje-corporativa-open-space-sao-paulo.jpg',
         altPt: 'Recepção corporativa do Torre Faria Lima com catracas de controle e obra escultórica',
         altEn: 'Corporate lobby with access turnstiles and sculptural wall art at Torre Faria Lima',
         captionPt: 'Área interna de controle de acesso, piso em granito e integração artística',
@@ -284,7 +284,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/laje-panoramica.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-escritorio-panoramico-vao-livre.jpg',
         altPt: 'Laje corporativa curva livre de colunas com vista panorâmica de Pinheiros',
         altEn: 'Column-free curved corporate floorplate with panoramic city views',
         captionPt: 'Laje curva sem colunas internas — amplitude visual e flexibilidade total de layout',
@@ -292,7 +292,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/foto-03.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-conjunto-comercial-iluminacao-natural.jpg',
         altPt: 'Conjunto corporativo com carpete modular, forro acústico e luminárias instaladas',
         altEn: 'Corporate office suite with modular carpet, acoustic ceiling, and installed lighting',
         captionPt: 'Conjunto comercial pronto para implantação de estações de trabalho',
@@ -300,7 +300,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/foto-05.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-interior-escritorio-corporativo-pinheiros.jpg',
         altPt: 'Sala de reunião corporativa mobiliada no Edifício Torre Faria Lima',
         altEn: 'Furnished corporate boardroom at Torre Faria Lima',
         captionPt: 'Exemplo de unidade com divisórias e salas de reunião estruturadas',
@@ -308,7 +308,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/foto-01.jpg',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-perspectiva-torre-escritorios-faria-lima.jpg',
         altPt: 'Átrio de circulação integrado ao Complexo Cultural Tomie Ohtake',
         altEn: 'Circulation atrium connected to the Tomie Ohtake Cultural Complex',
         captionPt: 'Integração arquitetônica com o Complexo Cultural Tomie Ohtake',
@@ -316,7 +316,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/torre-faria-lima/planta-tipo.png',
+        src: '/images/edificios/torre-faria-lima/torre-faria-lima-planta-tipo-laje-corporativa-pinheiros.png',
         altPt: 'Planta esquemática do pavimento tipo do Edifício Torre Faria Lima dividida em dois salões',
         altEn: 'Typical floorplate schematic for Torre Faria Lima divided into two half-floor suites',
         captionPt: 'Planta tipo do pavimento — subdivisão simétrica em dois conjuntos de ~383 m²',
@@ -529,7 +529,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
       'Important notice: All commercial conditions, asking rents, CAM fees, property taxes, and availability shown here are indicative references, may change without prior notice, and must be formally confirmed with Octis at the time of inquiry or proposal.',
     images: [
       {
-        src: '/images/edificios/millenium-office-park/01-fachada-heliponto.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-fachada-heliponto.jpg',
         altPt: 'Fachada corporativa do Millenium Office Park com torres envidraçadas e heliponto suspenso na Vila Olímpia',
         altEn: 'Corporate facade of Millenium Office Park featuring glass towers and elevated helipad bridge in Vila Olímpia',
         captionPt: 'Complexo Millenium Office Park (Av. Chedid Jafet, 222) — torres em vidro e granito com heliponto',
@@ -537,7 +537,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/02-lobby-lounge.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-lobby-lounge.jpg',
         altPt: 'Lobby principal do Millenium Office Park com fachada envidraçada, piso em granito e lounge de espera',
         altEn: 'Main reception lobby of Millenium Office Park with floor-to-ceiling glass, granite floor, and waiting lounge',
         captionPt: 'Lobby principal envidraçado integrado ao paisagismo e área de espera executiva',
@@ -545,7 +545,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/03-laje-corporativa.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-laje-corporativa.jpg',
         altPt: 'Laje corporativa de 1.254 m² no Millenium Office Park com piso elevado e ampla iluminação perimetral',
         altEn: '1,254 sqm corporate floorplate at Millenium Office Park with raised access floor and wraparound windows',
         captionPt: 'Salão corporativo amplo com piso elevado instalado e infraestrutura aérea pronta para layout',
@@ -553,7 +553,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/04-auditorio.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-auditorio-corporativo.jpg',
         altPt: 'Auditório corporativo equipado com telão, sistema de som e assentos no Millenium Office Park',
         altEn: 'Equipped corporate auditorium with projection screen and seating at Millenium Office Park',
         captionPt: 'Auditório compartilhado do complexo pronto para convenções, treinamentos e palestras',
@@ -561,7 +561,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/05-acesso-jk-iguatemi.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-acesso-jk-iguatemi.jpg',
         altPt: 'Passagem exclusiva de pedestres conectando o Millenium Office Park ao Shopping JK Iguatemi',
         altEn: 'Private gated pedestrian walkway connecting Millenium Office Park directly to Shopping JK Iguatemi',
         captionPt: 'Acesso exclusivo de pedestres diretamente integrado ao Shopping JK Iguatemi',
@@ -569,7 +569,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/06-laje-canto-vidro.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-laje-canto-vidro.jpg',
         altPt: 'Trecho envidraçado em bay window na laje do Millenium Office Park com piso elevado',
         altEn: 'Corner bay-window section on the Millenium Office Park floorplate with raised access floor',
         captionPt: 'Fachada envidraçada em ângulo com abundante luz natural para salas executivas ou de reunião',
@@ -577,7 +577,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/07-recepcao-catracas.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-recepcao-catracas.jpg',
         altPt: 'Portaria e controle de acesso por catracas eletrônicas no saguão do Millenium Office Park',
         altEn: 'Reception desk and electronic security turnstiles at Millenium Office Park',
         captionPt: 'Controle de acesso informatizado com catracas eletrônicas e vigilância 24 horas',
@@ -585,7 +585,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/08-area-convivencia.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-area-convivencia.jpg',
         altPt: 'Área coberta de descompressão e convivência com mesas e mural artístico no Millenium Office Park',
         altEn: 'Covered outdoor decompression lounge with seating and mural art at Millenium Office Park',
         captionPt: 'Espaço de descompressão e convivência no térreo rodeado pelo jardim do empreendimento',
@@ -593,7 +593,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/09-hall-elevadores.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-hall-elevadores.jpg',
         altPt: 'Hall de elevadores do pavimento revestido em granito no Millenium Office Park',
         altEn: 'Granite-clad floor elevator lobby at Millenium Office Park',
         captionPt: 'Hall de elevadores do andar com acabamento em granito e acesso dedicado de serviço',
@@ -601,7 +601,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         category: 'photo',
       },
       {
-        src: '/images/edificios/millenium-office-park/10-laje-vao-aberto.jpg',
+        src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-laje-vao-aberto.jpg',
         altPt: 'Vista panorâmica do vão livre interno com piso elevado e caixilhos contínuos no Millenium Office Park',
         altEn: 'Wide interior span with raised flooring and continuous perimeter glazing at Millenium Office Park',
         captionPt: 'Vão aberto modular adequado para estações de trabalho de alta densidade ou sede regional',

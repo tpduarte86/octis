@@ -13,16 +13,19 @@ export function Hero() {
       {/* Background: Elegant Blurred Architectural Imagery + Clean Luminous Overlay */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
-          src="/images/hero-skyline.webp"
-          srcSet="/images/hero-skyline-mobile.webp 720w, /images/hero-skyline.webp 1280w"
+          src="/images/escritorios-corporativos-sao-paulo-skyline-octis.webp"
+          srcSet="/images/escritorios-corporativos-sao-paulo-skyline-octis-mobile.webp 720w, /images/escritorios-corporativos-sao-paulo-skyline-octis.webp 1280w"
           sizes="100vw"
           width={1280}
           height={853}
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          alt=""
-          aria-hidden="true"
+          alt={
+            language === 'en'
+              ? 'Prime corporate office towers skyline in São Paulo — Octis Real Estate advisory'
+              : 'Skyline de edifícios corporativos de alto padrão em São Paulo — Octis Real Estate'
+          }
           className="w-full h-full object-cover object-center scale-105 filter blur-[2px] md:blur-[3px] opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/55" />

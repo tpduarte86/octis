@@ -31,9 +31,12 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-5 inline-flex" aria-label="Octis Real Estate - Home">
               <img
-                src="/logo-mark-light.png"
-                alt=""
-                aria-hidden="true"
+                src="/octis-real-estate-logo-mark-branco.png"
+                alt={
+                  language === 'en'
+                    ? 'Octis Real Estate white logo — Corporate Real Estate Advisory'
+                    : 'Logo branco Octis Real Estate — Consultoria Imobiliária Corporativa'
+                }
                 width={32}
                 height={32}
                 className="w-8 h-8 object-contain shrink-0"

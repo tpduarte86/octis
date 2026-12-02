@@ -765,8 +765,8 @@ export function OfficeSimulatorPage() {
           <div className="hidden print:flex items-center justify-between gap-4 pb-3 mb-3 border-b-2 border-[#0a1d37]">
             <div className="flex items-center gap-2.5">
               <img
-                src="/logo-mark.png"
-                alt="Octis Real Estate"
+                src="/octis-real-estate-logo-mark.png"
+                alt="Logo Octis Real Estate — Simulador de Custo de Escritório Corporativo"
                 width={28}
                 height={28}
                 className="w-7 h-7 object-contain shrink-0"

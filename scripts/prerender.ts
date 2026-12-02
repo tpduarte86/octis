@@ -110,7 +110,7 @@ function applyHeadAndBody(
   // Inject high-priority LCP hero image preload strictly on the homepage
   if (routePath === '/') {
     const heroPreloadTag =
-      '<link rel="preload" as="image" href="/images/hero-skyline.webp" imagesrcset="/images/hero-skyline-mobile.webp 720w, /images/hero-skyline.webp 1280w" imagesizes="100vw" fetchpriority="high" type="image/webp" />';
+      '<link rel="preload" as="image" href="/images/escritorios-corporativos-sao-paulo-skyline-octis.webp" imagesrcset="/images/escritorios-corporativos-sao-paulo-skyline-octis-mobile.webp 720w, /images/escritorios-corporativos-sao-paulo-skyline-octis.webp 1280w" imagesizes="100vw" fetchpriority="high" type="image/webp" />';
     html = html.replace('</head>', `    ${heroPreloadTag}\n  </head>`);
   }
 

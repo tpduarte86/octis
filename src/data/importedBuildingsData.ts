@@ -102,7 +102,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/jk-square/octis-jk-square-01.jpg',
+        src: '/images/edificios/jk-square/jk-square-itaim-bibi-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada e perspectiva externa do edifício corporativo JK Square no Itaim Bibi',
         altEn: 'Exterior perspective of JK Square corporate tower in Itaim Bibi',
         captionPt: 'JK Square — Fachada e implantação na Rua Tenente Negrão, Itaim Bibi',
@@ -110,7 +110,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/jk-square/octis-jk-square-02.jpg',
+        src: '/images/edificios/jk-square/jk-square-itaim-bibi-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Áreas de acesso e paisagismo integrado do complexo JK Square em São Paulo',
         altEn: 'Access plaza and integrated landscaping at JK Square complex in São Paulo',
         captionPt: 'Integração do térreo com o complexo de uso misto e área externa',
@@ -118,7 +118,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/jk-square/octis-jk-square-03.jpg',
+        src: '/images/edificios/jk-square/jk-square-itaim-bibi-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Detalhe arquitetônico e volumetria da torre JK Square no Itaim Bibi',
         altEn: 'Architectural detail and massing of JK Square tower in Itaim Bibi',
         captionPt: 'Volumetria da torre com fachada envidraçada de alto desempenho',
@@ -239,7 +239,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/o-parque-torre-orvalho/octis-o-parque-torre-orvalho-01.jpg',
+        src: '/images/edificios/o-parque-torre-orvalho/o-parque-torre-orvalho-jardim-das-acacias-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Vista externa da Torre Orvalho no Complexo O Parque na Av. Roque Petroni Júnior',
         altEn: 'Exterior view of Torre Orvalho at O Parque Complex on Av. Roque Petroni Júnior',
         captionPt: 'Torre Orvalho — Fachada corporativa integrada ao Complexo O Parque',
@@ -247,7 +247,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/o-parque-torre-orvalho/octis-o-parque-torre-orvalho-02.jpg',
+        src: '/images/edificios/o-parque-torre-orvalho/o-parque-torre-orvalho-jardim-das-acacias-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Entorno arborizado e acesso da Torre Orvalho no Jardim das Acácias',
         altEn: 'Landscaped surroundings and entrance of Torre Orvalho in Jardim das Acácias',
         captionPt: 'Integração com áreas verdes e circulação externa do complexo',
@@ -255,7 +255,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/o-parque-torre-orvalho/octis-o-parque-torre-orvalho-03.jpg',
+        src: '/images/edificios/o-parque-torre-orvalho/o-parque-torre-orvalho-jardim-das-acacias-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Perspectiva arquitetônica das lajes e fachada de vidro da Torre Orvalho',
         altEn: 'Architectural perspective of glass facade and floorplates at Torre Orvalho',
         captionPt: 'Padrão Triple A com amplo aproveitamento de iluminação natural',
@@ -376,7 +376,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/rm-square/octis-rm-square-01.jpg',
+        src: '/images/edificios/rm-square/rm-square-vila-cordeiro-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício corporativo RM Square na Rua Pascoal Pais, Vila Cordeiro',
         altEn: 'Facade of RM Square corporate tower on Rua Pascoal Pais, Vila Cordeiro',
         captionPt: 'RM Square — Fachada contemporânea próxima à Av. Roberto Marinho',
@@ -384,7 +384,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/rm-square/octis-rm-square-02.jpg',
+        src: '/images/edificios/rm-square/rm-square-vila-cordeiro-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Térreo e áreas de convivência do edifício RM Square em São Paulo',
         altEn: 'Ground floor and common areas of RM Square in São Paulo',
         captionPt: 'Áreas de acesso, térreo com serviços e paisagismo',
@@ -392,7 +392,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/rm-square/octis-rm-square-03.jpg',
+        src: '/images/edificios/rm-square/rm-square-vila-cordeiro-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Perspectiva das lajes corporativas do RM Square na Vila Cordeiro',
         altEn: 'Perspective of RM Square corporate floorplates in Vila Cordeiro',
         captionPt: 'Padrão Triple A com certificação LEED e ampla oferta de vagas',
@@ -511,7 +511,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/vitrini-itaim-office/octis-vitrini-itaim-office-01.jpg',
+        src: '/images/edificios/vitrini-itaim-office/vitrini-itaim-office-itaim-bibi-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício Vitrini Itaim Office na Rua Itacema no Itaim Bibi',
         altEn: 'Facade of Vitrini Itaim Office on Rua Itacema in Itaim Bibi',
         captionPt: 'Vitrini Itaim Office — Fachada boutique na Rua Itacema, Itaim Bibi',
@@ -519,7 +519,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/vitrini-itaim-office/octis-vitrini-itaim-office-02.jpg',
+        src: '/images/edificios/vitrini-itaim-office/vitrini-itaim-office-itaim-bibi-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Detalhes arquitetônicos e acesso principal do Vitrini Itaim Office',
         altEn: 'Architectural details and main entrance of Vitrini Itaim Office',
         captionPt: 'Acesso principal e relação com o entorno urbano do Itaim Bibi',
@@ -527,7 +527,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/vitrini-itaim-office/octis-vitrini-itaim-office-03.jpg',
+        src: '/images/edificios/vitrini-itaim-office/vitrini-itaim-office-itaim-bibi-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Espaços internos e áreas comuns do Vitrini Itaim Office em São Paulo',
         altEn: 'Interior spaces and common areas of Vitrini Itaim Office in São Paulo',
         captionPt: 'Ambientes internos planejados para operações corporativas enxutas',
@@ -646,7 +646,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/niw-reboucas/octis-niw-reboucas-01.jpg',
+        src: '/images/edificios/niw-reboucas/niw-reboucas-pinheiros-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício Niw Rebouças na Avenida Rebouças em Pinheiros',
         altEn: 'Facade of Niw Rebouças on Avenida Rebouças in Pinheiros',
         captionPt: 'Niw Rebouças — Fachada contemporânea na Av. Rebouças, 2808',
@@ -654,7 +654,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/niw-reboucas/octis-niw-reboucas-02.jpg',
+        src: '/images/edificios/niw-reboucas/niw-reboucas-pinheiros-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Hall de entrada e paisagismo integrado do Niw Rebouças em São Paulo',
         altEn: 'Lobby and integrated greenery at Niw Rebouças in São Paulo',
         captionPt: 'Integração entre arquitetura corporativa, vidro e paisagismo',
@@ -662,7 +662,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/niw-reboucas/octis-niw-reboucas-03.jpg',
+        src: '/images/edificios/niw-reboucas/niw-reboucas-pinheiros-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Áreas de convivência e acabamento interno do Niw Rebouças',
         altEn: 'Common areas and interior finishes at Niw Rebouças',
         captionPt: 'Espaços comuns concebidos para bem-estar e permanência',
@@ -793,7 +793,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/arquipeo/octis-arquipeo-01.jpg',
+        src: '/images/edificios/arquipeo/arquipeo-vila-leopoldina-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Perspectiva externa do campus corporativo Arquipeo na Av. Mofarrej, Vila Leopoldina',
         altEn: 'Exterior view of Arquipeo corporate campus on Av. Mofarrej, Vila Leopoldina',
         captionPt: 'Arquipeo — Campus corporativo horizontal na Vila Leopoldina',
@@ -801,7 +801,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/arquipeo/octis-arquipeo-02.jpg',
+        src: '/images/edificios/arquipeo/arquipeo-vila-leopoldina-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Jardim central com Mata Atlântica e passarelas suspensas do Arquipeo',
         altEn: 'Central Atlantic Forest garden and suspended walkways at Arquipeo',
         captionPt: 'Jardim central nativo conectado por passarelas e varandas',
@@ -809,7 +809,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/arquipeo/octis-arquipeo-03.jpg',
+        src: '/images/edificios/arquipeo/arquipeo-vila-leopoldina-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Áreas internas e fachada ativa do empreendimento Arquipeo em São Paulo',
         altEn: 'Interiors and active street frontage of Arquipeo in São Paulo',
         captionPt: 'Infraestrutura com certificações LEED Gold e Fitwel e auditório para 255 pessoas',
@@ -930,7 +930,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/edificio-cyk/octis-edificio-cyk-01.jpg',
+        src: '/images/edificios/edificio-cyk/edificio-cyk-bela-vista-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada em pele de vidro e granito do Edifício CYK na Avenida Paulista, 901',
         altEn: 'Glass and granite facade of Edifício CYK at Avenida Paulista, 901',
         captionPt: 'Edifício CYK — Torre Triple A na Avenida Paulista, 901',
@@ -938,7 +938,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/edificio-cyk/octis-edificio-cyk-02.jpg',
+        src: '/images/edificios/edificio-cyk/edificio-cyk-bela-vista-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Lobby e acesso corporativo com controle facial do Edifício CYK',
         altEn: 'Lobby and facial-recognition access area at Edifício CYK',
         captionPt: 'Recepção institucional e hall com 11 elevadores e reconhecimento facial',
@@ -946,7 +946,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/edificio-cyk/octis-edificio-cyk-03.jpg',
+        src: '/images/edificios/edificio-cyk/edificio-cyk-bela-vista-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Detalhe externo e implantação do Edifício CYK na Bela Vista',
         altEn: 'Exterior view and street presence of Edifício CYK in Bela Vista',
         captionPt: 'Localização entre as estações Trianon-MASP e Brigadeiro do Metrô',
@@ -1077,7 +1077,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/eucaliptos-office/octis-eucaliptos-office-01.jpg',
+        src: '/images/edificios/eucaliptos-office/eucaliptos-office-indianopolis-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício Eucaliptos Office na Alameda dos Arapanés em Moema',
         altEn: 'Facade of Eucaliptos Office on Alameda dos Arapanés in Moema',
         captionPt: 'Eucaliptos Office — Fachada corporativa na Al. dos Arapanés, 1335',
@@ -1085,7 +1085,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/eucaliptos-office/octis-eucaliptos-office-02.jpg',
+        src: '/images/edificios/eucaliptos-office/eucaliptos-office-indianopolis-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Recepção e áreas comuns do Eucaliptos Office em Indianópolis',
         altEn: 'Lobby and common areas of Eucaliptos Office in Indianópolis',
         captionPt: 'Hall principal, acabamento das áreas comuns e apoio de conveniência',
@@ -1093,7 +1093,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/eucaliptos-office/octis-eucaliptos-office-03.jpg',
+        src: '/images/edificios/eucaliptos-office/eucaliptos-office-indianopolis-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Interior de pavimento corporativo no Eucaliptos Office em Moema',
         altEn: 'Interior office floorplate at Eucaliptos Office in Moema',
         captionPt: 'Pavimentos com piso elevado, forro modular, luminárias e VRF',
@@ -1212,7 +1212,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/dynamic-vila-olimpia/octis-dynamic-vila-olimpia-01.jpg',
+        src: '/images/edificios/dynamic-vila-olimpia/dynamic-vila-olimpia-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício Dynamic Vila Olímpia na Rua Quatá, 1055',
         altEn: 'Facade of Dynamic Vila Olímpia at Rua Quatá, 1055',
         captionPt: 'Dynamic Vila Olímpia — Fachada na Rua Quatá, 1055',
@@ -1220,7 +1220,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/dynamic-vila-olimpia/octis-dynamic-vila-olimpia-02.jpg',
+        src: '/images/edificios/dynamic-vila-olimpia/dynamic-vila-olimpia-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Área de convivência e rooftop do Dynamic Vila Olímpia em São Paulo',
         altEn: 'Rooftop and common lounge area at Dynamic Vila Olímpia in São Paulo',
         captionPt: 'Rooftop versátil e áreas de convivência para as equipes',
@@ -1228,7 +1228,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/dynamic-vila-olimpia/octis-dynamic-vila-olimpia-03.jpg',
+        src: '/images/edificios/dynamic-vila-olimpia/dynamic-vila-olimpia-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Perspectiva arquitetônica e implantação do Dynamic Vila Olímpia',
         altEn: 'Architectural perspective and site layout of Dynamic Vila Olímpia',
         captionPt: 'Implantação em terreno de 3.471 m² com 7 pavimentos de 1.303 m²',
@@ -1357,7 +1357,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/inspira-pinheiros/octis-inspira-pinheiros-01.jpg',
+        src: '/images/edificios/inspira-pinheiros/inspira-pinheiros-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada de esquina escalonada do edifício Inspira Pinheiros na Rua dos Pinheiros',
         altEn: 'Stepped corner facade of Inspira Pinheiros on Rua dos Pinheiros',
         captionPt: 'Inspira Pinheiros — Volumetria escalonada na esquina com a Rua Cunha Gago',
@@ -1365,7 +1365,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/inspira-pinheiros/octis-inspira-pinheiros-02.jpg',
+        src: '/images/edificios/inspira-pinheiros/inspira-pinheiros-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Térreo e fachada voltada à Rua dos Pinheiros no Inspira Pinheiros',
         altEn: 'Street frontage on Rua dos Pinheiros at Inspira Pinheiros',
         captionPt: 'Relação urbana com a Rua dos Pinheiros e arquitetura autoral',
@@ -1373,7 +1373,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/inspira-pinheiros/octis-inspira-pinheiros-03.jpg',
+        src: '/images/edificios/inspira-pinheiros/inspira-pinheiros-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Detalhe de varandas e iluminação natural do Inspira Pinheiros',
         altEn: 'Balcony details and daylight facade at Inspira Pinheiros',
         captionPt: '16 pavimentos entre 647 m² e 1.129 m² próximos à Faria Lima',
@@ -1495,7 +1495,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/jr-589/octis-jr-589-01.jpg',
+        src: '/images/edificios/jr-589/jr-589-itaim-bibi-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício corporativo JR 589 assinado pela Perkins & Will no Itaim Bibi',
         altEn: 'Facade of JR 589 corporate building by Perkins & Will in Itaim Bibi',
         captionPt: 'JR 589 — Projeto Perkins & Will a 250 m da Av. Faria Lima',
@@ -1503,7 +1503,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/jr-589/octis-jr-589-02.jpg',
+        src: '/images/edificios/jr-589/jr-589-itaim-bibi-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Praça central e duplo acesso do empreendimento JR 589 no Itaim Bibi',
         altEn: 'Central plaza and dual-access ground floor of JR 589 in Itaim Bibi',
         captionPt: 'Praça central conectando as duas ruas de acesso no térreo',
@@ -1511,7 +1511,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/jr-589/octis-jr-589-03.jpg',
+        src: '/images/edificios/jr-589/jr-589-itaim-bibi-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Detalhes da fachada envidraçada e pavimentos do JR 589 em São Paulo',
         altEn: 'Glazed facade and floorplate details of JR 589 in São Paulo',
         captionPt: '6 pavimentos de 790 a 916 m² com fachada de controle térmico e lumínico',
@@ -1640,7 +1640,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/inspira-itaim/octis-inspira-itaim-01.jpg',
+        src: '/images/edificios/inspira-itaim/inspira-itaim-jardim-paulista-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada viva com vegetação do edifício Inspira Itaim na Av. Brigadeiro Luís Antônio',
         altEn: 'Living vegetated facade of Inspira Itaim on Av. Brigadeiro Luís Antônio',
         captionPt: 'Inspira Itaim — Fachada viva e janelas panorâmicas na divisa Itaim / Jardins',
@@ -1648,7 +1648,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/inspira-itaim/octis-inspira-itaim-02.jpg',
+        src: '/images/edificios/inspira-itaim/inspira-itaim-jardim-paulista-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Terraços integrados e painéis de vidro do Inspira Itaim em São Paulo',
         altEn: 'Integrated terraces and glass curtain wall at Inspira Itaim in São Paulo',
         captionPt: 'Terraços acoplados aos pavimentos e integração com o verde',
@@ -1656,7 +1656,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/inspira-itaim/octis-inspira-itaim-03.jpg',
+        src: '/images/edificios/inspira-itaim/inspira-itaim-jardim-paulista-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Perspectiva externa da esquina do Inspira Itaim junto à Av. JK',
         altEn: 'Corner perspective of Inspira Itaim near Juscelino Kubitschek Avenue',
         captionPt: 'Edifício Triple A com 5.611 m² ao lado das avenidas JK e Santo Amaro',
@@ -1785,7 +1785,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/gabriel-1825/octis-gabriel-1825-01.jpg',
+        src: '/images/edificios/gabriel-1825/gabriel-1825-jardim-europa-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada com varandas em madeira e vegetação do Gabriel 1825 no Jardim Europa',
         altEn: 'Facade with timber balconies and greenery at Gabriel 1825 in Jardim Europa',
         captionPt: 'Gabriel 1825 — Fachada na Alameda Gabriel Monteiro da Silva, Jardim Europa',
@@ -1793,7 +1793,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/gabriel-1825/octis-gabriel-1825-02.jpg',
+        src: '/images/edificios/gabriel-1825/gabriel-1825-jardim-europa-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Praça central e bosque integrado do edifício Gabriel 1825 em São Paulo',
         altEn: 'Central plaza and integrated woodland at Gabriel 1825 in São Paulo',
         captionPt: 'Praça privativa e áreas verdes que integram os ambientes corporativos',
@@ -1801,7 +1801,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/gabriel-1825/octis-gabriel-1825-03.jpg',
+        src: '/images/edificios/gabriel-1825/gabriel-1825-jardim-europa-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Varandas amplas com acabamento amadeirado do Gabriel 1825',
         altEn: 'Wide wood-finished balconies of Gabriel 1825',
         captionPt: 'Varandas amplas em madeira, gerador 100% e infraestrutura para veículos elétricos',
@@ -1923,7 +1923,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/inspira-pamplona/octis-inspira-pamplona-01.jpg',
+        src: '/images/edificios/inspira-pamplona/inspira-pamplona-jardim-paulista-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício Inspira Pamplona projetado pela Triptyque no Jardim Paulista',
         altEn: 'Facade of Inspira Pamplona designed by Triptyque in Jardim Paulista',
         captionPt: 'Inspira Pamplona — Arquitetura Triptyque na esquina com a Alameda Santos',
@@ -1931,7 +1931,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/inspira-pamplona/octis-inspira-pamplona-02.jpg',
+        src: '/images/edificios/inspira-pamplona/inspira-pamplona-jardim-paulista-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Áreas de acesso e integração verde do Inspira Pamplona na Rua Pamplona',
         altEn: 'Entrance and greenery integration at Inspira Pamplona on Rua Pamplona',
         captionPt: 'Integração entre fachada, áreas verdes e convivência urbana nos Jardins',
@@ -1939,7 +1939,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/inspira-pamplona/octis-inspira-pamplona-03.jpg',
+        src: '/images/edificios/inspira-pamplona/inspira-pamplona-jardim-paulista-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Detalhes arquitetônicos das lajes corporativas do Inspira Pamplona',
         altEn: 'Architectural details of corporate floorplates at Inspira Pamplona',
         captionPt: 'Padrão Triple A com gerador 100%, ar-condicionado VRF e 10.210 m² totais',
@@ -2058,7 +2058,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     commercialDisclaimerEn: '',
     images: [
       {
-        src: '/images/edificios/alameda-santos-2477/octis-alameda-santos-2477-01.jpg',
+        src: '/images/edificios/alameda-santos-2477/alameda-santos-2477-jardim-paulista-fachada-edificio-corporativo-sao-paulo.jpg',
         altPt: 'Fachada do edifício corporativo Alameda Santos 2477 no Jardim Paulista',
         altEn: 'Facade of Alameda Santos 2477 corporate building in Jardim Paulista',
         captionPt: 'Alameda Santos 2477 — Fachada a uma quadra da Avenida Paulista',
@@ -2066,7 +2066,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/alameda-santos-2477/octis-alameda-santos-2477-02.jpg',
+        src: '/images/edificios/alameda-santos-2477/alameda-santos-2477-jardim-paulista-arquitetura-lajes-corporativas-sao-paulo.jpg',
         altPt: 'Lobby contemporâneo e recepção do Alameda Santos 2477 em São Paulo',
         altEn: 'Contemporary lobby and reception of Alameda Santos 2477 in São Paulo',
         captionPt: 'Lobby contemporâneo e área externa de acesso renovada',
@@ -2074,7 +2074,7 @@ export const importedBuildingsData: BuildingDetail[] = [
         category: 'photo',
       },
       {
-        src: '/images/edificios/alameda-santos-2477/octis-alameda-santos-2477-03.jpg',
+        src: '/images/edificios/alameda-santos-2477/alameda-santos-2477-jardim-paulista-areas-comuns-escritorio-sao-paulo.jpg',
         altPt: 'Vista das lajes iluminadas do edifício Alameda Santos 2477',
         altEn: 'View of sunlit floorplates at Alameda Santos 2477',
         captionPt: 'Pavimentos entre 561 m² e 617 m² com iluminação natural',
