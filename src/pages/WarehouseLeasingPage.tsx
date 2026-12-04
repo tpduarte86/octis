@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,14 +7,52 @@ import {
   ChevronRight,
   MapPin,
   PhoneCall,
+  Search,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
+import { marqLogisticsData } from '../data/marqLogisticsData';
+import { patriaLogisticsData } from '../data/patriaLogisticsData';
+
+const allLogisticsWarehouses = [...marqLogisticsData, ...patriaLogisticsData];
 
 export function WarehouseLeasingPage() {
   const { language } = useLanguage();
   const isPt = language === 'pt';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedState, setSelectedState] = useState<string>('ALL');
+  const [warehouseQuery, setWarehouseQuery] = useState<string>('');
+  const [showAllWarehouses, setShowAllWarehouses] = useState<boolean>(false);
+
+  const warehouseStates = useMemo(() => {
+    const order = ['SP', 'MG', 'RJ', 'PE', 'BA', 'PR', 'SC', 'GO'];
+    return Array.from(new Set<string>(allLogisticsWarehouses.map((w) => w.state))).sort((a, b) => {
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }, []);
+
+  const filteredWarehouses = useMemo(() => {
+    const q = warehouseQuery.trim().toLowerCase();
+    return allLogisticsWarehouses.filter((w) => {
+      if (selectedState !== 'ALL' && w.state !== selectedState) return false;
+      if (!q) return true;
+      return (
+        w.name.toLowerCase().includes(q) ||
+        w.city.toLowerCase().includes(q) ||
+        w.state.toLowerCase().includes(q) ||
+        w.address.toLowerCase().includes(q) ||
+        w.regionPt.toLowerCase().includes(q) ||
+        w.classificationPt.toLowerCase().includes(q)
+      );
+    });
+  }, [selectedState, warehouseQuery]);
+
+  const displayedWarehouses =
+    showAllWarehouses || selectedState !== 'ALL' || warehouseQuery.trim().length > 0
+      ? filteredWarehouses
+      : filteredWarehouses.slice(0, 12);
 
   const specs = isPt
     ? [
@@ -227,6 +265,195 @@ export function WarehouseLeasingPage() {
               {isPt ? 'Falar por WhatsApp' : 'Chat on WhatsApp'}
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Featured Logistics Warehouses — Brasil (MARQ & Pátria) */}
+      <section className="py-16 md:py-20 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
+                <span className="w-1.5 h-1.5 bg-[#c59b27]" />
+                {isPt
+                  ? `Portfólio Logístico · ${allLogisticsWarehouses.length} Ativos no Brasil`
+                  : `Logistics Portfolio · ${allLogisticsWarehouses.length} Facilities in Brazil`}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 mb-3 font-normal">
+                {isPt
+                  ? 'Galpões e Condomínios Logísticos em São Paulo e no Brasil'
+                  : 'Logistics Warehouses & Parks Across São Paulo & Brazil'}
+              </h2>
+              <p className="text-sm text-gray-600 font-light leading-relaxed">
+                {isPt
+                  ? 'Explore empreendimentos institucionais dos portfólios Pátria (HGLG11, LVBI11 e PATL11) e MARQ Brasil em 8 estados, com fichas técnicas completas e assessoria de Tenant Representation.'
+                  : 'Browse institutional logistics properties across the Pátria (HGLG11, LVBI11, PATL11) and MARQ Brazil portfolios in 8 states, with complete technical profiles and Tenant Representation advisory.'}
+              </p>
+            </div>
+
+            <div className="relative w-full lg:w-72 shrink-0">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={warehouseQuery}
+                onChange={(e) => setWarehouseQuery(e.target.value)}
+                placeholder={isPt ? 'Buscar galpão, cidade ou fundo...' : 'Search warehouse, city or fund...'}
+                aria-label={isPt ? 'Buscar galpão logístico' : 'Search logistics warehouse'}
+                className="w-full pl-10 pr-4 py-2 text-sm bg-[#f8fafc] border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#0a1d37]"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 mb-8">
+            <button
+              type="button"
+              onClick={() => setSelectedState('ALL')}
+              className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                selectedState === 'ALL'
+                  ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                  : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
+              }`}
+            >
+              {isPt ? `Todos (${allLogisticsWarehouses.length})` : `All (${allLogisticsWarehouses.length})`}
+            </button>
+            {warehouseStates.map((uf) => (
+              <button
+                key={uf}
+                type="button"
+                onClick={() => setSelectedState(uf)}
+                className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
+                  selectedState === uf
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
+                }`}
+              >
+                {uf} ({allLogisticsWarehouses.filter((w) => w.state === uf).length})
+              </button>
+            ))}
+          </div>
+
+          {displayedWarehouses.length === 0 ? (
+            <div className="p-10 bg-[#f8fafc] border border-gray-200 text-center">
+              <p className="text-sm text-gray-600 mb-4">
+                {isPt
+                  ? 'Nenhum galpão encontrado com esse filtro.'
+                  : 'No logistics facilities matched your filter.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedState('ALL');
+                  setWarehouseQuery('');
+                }}
+                className="px-5 py-2.5 bg-[#0a1d37] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer"
+              >
+                {isPt ? 'Limpar Filtros' : 'Reset Filters'}
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {displayedWarehouses.map((w) => {
+                  const cover = w.images[0];
+                  return (
+                    <article
+                      key={w.slug}
+                      className="bg-white border border-gray-200 hover:border-[#0a1d37] transition-colors flex flex-col justify-between"
+                    >
+                      <div>
+                        <Link
+                          to={`/edificios/${w.slug}`}
+                          className="block aspect-[16/10] bg-slate-100 overflow-hidden"
+                        >
+                          {cover && (
+                            <img
+                              src={cover.src}
+                              alt={isPt ? cover.altPt : cover.altEn}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
+                            />
+                          )}
+                        </Link>
+
+                        <div className="p-6">
+                          <div className="text-[11px] uppercase tracking-wider text-gray-500 font-medium mb-2">
+                            <span>{isPt ? w.regionPt : w.regionEn}</span>
+                          </div>
+
+                          <h3 className="text-xl sm:text-2xl font-serif text-gray-900 mb-2 font-normal">
+                            <Link
+                              to={`/edificios/${w.slug}`}
+                              className="hover:text-[#c59b27] transition-colors"
+                            >
+                              {w.name}
+                            </Link>
+                          </h3>
+
+                          <p className="text-xs text-gray-600 font-light flex items-start gap-1.5 mb-3">
+                            <MapPin className="w-3.5 h-3.5 text-[#c59b27] shrink-0 mt-0.5" />
+                            <span>
+                              {w.address} — {w.city}/{w.state}
+                            </span>
+                          </p>
+
+                          <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed mb-4">
+                            {isPt ? w.subtitlePt : w.subtitleEn}
+                          </p>
+
+                          <div className="pt-3 border-t border-gray-100 grid grid-cols-2 gap-3 text-xs tabular-nums">
+                            <div>
+                              <span className="text-gray-500 font-light block mb-0.5">
+                                {isPt ? 'Porte / Área:' : 'Area / Scale:'}
+                              </span>
+                              <span className="font-medium text-[#0a1d37]">
+                                {isPt ? w.areaRangeSummaryPt : w.areaRangeSummaryEn}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="text-gray-500 font-light block mb-0.5">
+                                {isPt ? 'Especificação:' : 'Spec:'}
+                              </span>
+                              <span className="font-medium text-[#0a1d37]">
+                                {isPt
+                                  ? w.profileMetricValuePt || w.classificationPt
+                                  : w.profileMetricValueEn || w.classificationEn}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="px-6 py-4 bg-[#f8fafc] border-t border-gray-200 flex items-center justify-between">
+                        <Link
+                          to={`/edificios/${w.slug}`}
+                          className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors inline-flex items-center gap-1.5"
+                        >
+                          {isPt ? 'Ver Ficha Técnica' : 'View Technical Profile'}
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {displayedWarehouses.length < filteredWarehouses.length && (
+                <div className="mt-10 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllWarehouses(true)}
+                    className="px-7 py-3.5 bg-[#0a1d37] hover:bg-[#122b4f] text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    {isPt
+                      ? `Mostrar todos os ${filteredWarehouses.length} galpões logísticos`
+                      : `Show all ${filteredWarehouses.length} logistics facilities`}
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
 

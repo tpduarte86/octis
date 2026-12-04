@@ -1,5 +1,7 @@
 import { importedBuildingsData } from './importedBuildingsData';
 import { importedBuildingsBatch2 } from './importedBuildingsBatch2';
+import { marqLogisticsData } from './marqLogisticsData';
+import { patriaLogisticsData } from './patriaLogisticsData';
 import { applyBuildingEnrichments } from './buildingEnrichments';
 
 export interface BuildingImage {
@@ -48,6 +50,7 @@ export interface BuildingFaq {
 export interface BuildingDetail {
   slug: string;
   name: string;
+  assetType?: 'office' | 'logistics';
   listingMode?: 'commercial' | 'profile';
   profileMetricLabelPt?: string;
   profileMetricLabelEn?: string;
@@ -1468,6 +1471,8 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
   },
   ...importedBuildingsData,
   ...importedBuildingsBatch2,
+  ...marqLogisticsData,
+  ...patriaLogisticsData,
 ]);
 
 export function getBuildingBySlug(slug: string): BuildingDetail | undefined {

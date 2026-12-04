@@ -8,39 +8,104 @@ import { buildingsData } from '../data/buildingsData';
 export function BuildingsDirectoryPage() {
   const { language } = useLanguage();
   const isPt = language === 'pt';
-  const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('ALL');
+  const [assetTypeFilter, setAssetTypeFilter] = useState<'ALL' | 'office' | 'logistics'>('ALL');
+  const [selectedLocation, setSelectedLocation] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const neighborhoods = useMemo(() => {
-    const unique = Array.from(new Set(buildingsData.map((b) => b.neighborhood))).sort((a, b) =>
-      a.localeCompare(b, 'pt-BR')
-    );
-    return unique;
-  }, []);
+  const officeCount = useMemo(
+    () => buildingsData.filter((b) => b.assetType !== 'logistics').length,
+    []
+  );
+  const logisticsCount = useMemo(
+    () => buildingsData.filter((b) => b.assetType === 'logistics').length,
+    []
+  );
+
+  const buildingsByType = useMemo(() => {
+    if (assetTypeFilter === 'ALL') return buildingsData;
+    if (assetTypeFilter === 'logistics') {
+      return buildingsData.filter((b) => b.assetType === 'logistics');
+    }
+    return buildingsData.filter((b) => b.assetType !== 'logistics');
+  }, [assetTypeFilter]);
+
+  const locationOptions = useMemo(() => {
+    if (assetTypeFilter === 'office') {
+      return Array.from(new Set<string>(buildingsByType.map((b) => b.neighborhood)))
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        .map((nb) => ({ key: nb, label: nb }));
+    }
+    if (assetTypeFilter === 'logistics') {
+      const stateOrder = ['SP', 'MG', 'RJ', 'PE', 'BA', 'PR', 'SC', 'GO'];
+      const present = Array.from(new Set<string>(buildingsByType.map((b) => b.state))).sort(
+        (a, b) => {
+          const ia = stateOrder.indexOf(a);
+          const ib = stateOrder.indexOf(b);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        }
+      );
+      return present.map((uf) => ({
+        key: uf,
+        label: `${uf} (${buildingsByType.filter((b) => b.state === uf).length})`,
+      }));
+    }
+    return [
+      { key: 'SP_CAPITAL', label: isPt ? 'São Paulo (Capital)' : 'São Paulo City' },
+      { key: 'SP_METRO_INT', label: isPt ? 'Grande SP & Interior SP' : 'Greater SP & Interior' },
+      { key: 'MG', label: 'Minas Gerais (MG)' },
+      { key: 'RJ', label: 'Rio de Janeiro (RJ)' },
+      { key: 'OUTROS', label: isPt ? 'Sul, Nordeste & Centro-Oeste' : 'South, Northeast & Midwest' },
+    ];
+  }, [assetTypeFilter, buildingsByType, isPt]);
 
   const filteredBuildings = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return buildingsData.filter((b) => {
-      const matchesNeighborhood =
-        selectedNeighborhood === 'ALL' || b.neighborhood === selectedNeighborhood;
-      if (!matchesNeighborhood) return false;
+    return buildingsByType.filter((b) => {
+      let matchesLocation = selectedLocation === 'ALL';
+      if (!matchesLocation) {
+        if (assetTypeFilter === 'office') {
+          matchesLocation = b.neighborhood === selectedLocation;
+        } else if (assetTypeFilter === 'logistics') {
+          matchesLocation = b.state === selectedLocation;
+        } else {
+          if (selectedLocation === 'SP_CAPITAL') {
+            matchesLocation = b.state === 'SP' && b.city === 'São Paulo';
+          } else if (selectedLocation === 'SP_METRO_INT') {
+            matchesLocation = b.state === 'SP' && b.city !== 'São Paulo';
+          } else if (selectedLocation === 'MG' || selectedLocation === 'RJ') {
+            matchesLocation = b.state === selectedLocation;
+          } else if (selectedLocation === 'OUTROS') {
+            matchesLocation = !['SP', 'MG', 'RJ'].includes(b.state);
+          }
+        }
+      }
+      if (!matchesLocation) return false;
       if (!q) return true;
       return (
         b.name.toLowerCase().includes(q) ||
         b.neighborhood.toLowerCase().includes(q) ||
+        b.city.toLowerCase().includes(q) ||
+        b.state.toLowerCase().includes(q) ||
         b.address.toLowerCase().includes(q) ||
-        b.regionPt.toLowerCase().includes(q)
+        b.regionPt.toLowerCase().includes(q) ||
+        b.regionEn.toLowerCase().includes(q) ||
+        b.classificationPt.toLowerCase().includes(q)
       );
     });
-  }, [selectedNeighborhood, searchQuery]);
+  }, [assetTypeFilter, buildingsByType, selectedLocation, searchQuery]);
+
+  const handleAssetTypeChange = (nextType: 'ALL' | 'office' | 'logistics') => {
+    setAssetTypeFilter(nextType);
+    setSelectedLocation('ALL');
+  };
 
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Edifícios Corporativos em São Paulo | Octis Real Estate"
-        titleEn="Corporate Buildings in São Paulo | Octis Real Estate"
-        descriptionPt="Diretório de edifícios corporativos em São Paulo com fichas técnicas, endereço, plantas e consultoria de Tenant Representation da Octis."
-        descriptionEn="Directory of corporate office buildings in São Paulo with technical specifications, locations, floorplates, and Tenant Representation advisory."
+        titlePt="Edifícios Corporativos e Galpões Logísticos no Brasil | Octis Real Estate"
+        titleEn="Corporate Buildings & Logistics Warehouses in Brazil | Octis Real Estate"
+        descriptionPt="Diretório de edifícios corporativos em São Paulo e galpões logísticos no Brasil (Pátria e MARQ) com fichas técnicas e consultoria Tenant Representation."
+        descriptionEn="Directory of corporate office buildings in São Paulo and logistics warehouses across Brazil (Pátria & MARQ) with technical profiles and Tenant Representation advisory."
         path="/edificios"
       />
 
@@ -67,14 +132,14 @@ export function BuildingsDirectoryPage() {
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-5 leading-tight max-w-4xl font-normal">
             {isPt
-              ? 'Edifícios Corporativos & Conjuntos Comerciais'
-              : 'Corporate Office Buildings & Commercial Suites'}
+              ? 'Edifícios Corporativos & Galpões Logísticos'
+              : 'Corporate Office Buildings & Logistics Warehouses'}
           </h1>
 
           <p className="text-base sm:text-lg text-gray-600 font-light max-w-3xl leading-relaxed mb-7">
             {isPt
-              ? 'Consulte fichas técnicas de empreendimentos corporativos nos principais eixos de São Paulo, com especificações prediais, localização e atendimento via Tenant Representation com test-fit gratuito.'
-              : 'Browse technical profiles of corporate towers across São Paulo’s business districts, including building specs, locations, and exclusive Tenant Representation advisory.'}
+              ? 'Consulte fichas técnicas de torres corporativas nos principais eixos de São Paulo e galpões logísticos Triple A na Grande SP, com especificações prediais, plantas e atendimento via Tenant Representation.'
+              : 'Browse technical profiles of corporate office towers across São Paulo and Triple-A logistics warehouses in Greater São Paulo, including building specs, siteplans, and exclusive Tenant Representation advisory.'}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -100,45 +165,85 @@ export function BuildingsDirectoryPage() {
 
       {/* Filter & Search Toolbar */}
       <section className="py-6 bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-4">
+          {/* Asset Type Filter Row + Search */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-gray-100">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleAssetTypeChange('ALL')}
+                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  assetTypeFilter === 'ALL'
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-[#0a1d37]'
+                }`}
+              >
+                {isPt ? `Todos os Ativos (${buildingsData.length})` : `All Assets (${buildingsData.length})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAssetTypeChange('office')}
+                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  assetTypeFilter === 'office'
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-[#0a1d37]'
+                }`}
+              >
+                {isPt ? `Escritórios Corporativos (${officeCount})` : `Corporate Offices (${officeCount})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAssetTypeChange('logistics')}
+                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  assetTypeFilter === 'logistics'
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-[#0a1d37]'
+                }`}
+              >
+                {isPt ? `Galpões Logísticos (${logisticsCount})` : `Logistics Warehouses (${logisticsCount})`}
+              </button>
+            </div>
+
+            <div className="relative w-full lg:w-72 shrink-0">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={isPt ? 'Buscar prédio, galpão ou cidade...' : 'Search building, warehouse or city...'}
+                aria-label={isPt ? 'Buscar empreendimento' : 'Search property'}
+                className="w-full pl-10 pr-4 py-2 text-sm bg-[#f8fafc] border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#0a1d37]"
+              />
+            </div>
+          </div>
+
+          {/* Neighborhood / State Filter Row */}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setSelectedNeighborhood('ALL')}
-              className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
-                selectedNeighborhood === 'ALL'
+              onClick={() => setSelectedLocation('ALL')}
+              className={`px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                selectedLocation === 'ALL'
                   ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                   : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
               }`}
             >
-              {isPt ? `Todos (${buildingsData.length})` : `All (${buildingsData.length})`}
+              {isPt ? `Todas as Regiões (${buildingsByType.length})` : `All Regions (${buildingsByType.length})`}
             </button>
-            {neighborhoods.map((nb) => (
+            {locationOptions.map((opt) => (
               <button
-                key={nb}
+                key={opt.key}
                 type="button"
-                onClick={() => setSelectedNeighborhood(nb)}
-                className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
-                  selectedNeighborhood === nb
+                onClick={() => setSelectedLocation(opt.key)}
+                className={`px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  selectedLocation === opt.key
                     ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                     : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
                 }`}
               >
-                {nb}
+                {opt.label}
               </button>
             ))}
-          </div>
-
-          <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={isPt ? 'Buscar prédio ou endereço...' : 'Search building or street...'}
-              aria-label={isPt ? 'Buscar edifício' : 'Search building'}
-              className="w-full pl-10 pr-4 py-2 text-sm bg-[#f8fafc] border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#0a1d37]"
-            />
           </div>
         </div>
       </section>
@@ -150,13 +255,14 @@ export function BuildingsDirectoryPage() {
             <div className="p-10 bg-[#f8fafc] border border-gray-200 text-center">
               <p className="text-sm text-gray-600 mb-4">
                 {isPt
-                  ? 'Nenhum edifício encontrado com esse filtro.'
-                  : 'No buildings matched your filter.'}
+                  ? 'Nenhum empreendimento encontrado com esse filtro.'
+                  : 'No properties matched your filter.'}
               </p>
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedNeighborhood('ALL');
+                  setAssetTypeFilter('ALL');
+                  setSelectedLocation('ALL');
                   setSearchQuery('');
                 }}
                 className="px-5 py-2.5 bg-[#0a1d37] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer"
@@ -169,6 +275,11 @@ export function BuildingsDirectoryPage() {
               {filteredBuildings.map((b) => {
                 const cover = b.images[0];
                 const isProfileOnly = b.listingMode === 'profile';
+                const isLogistics = b.assetType === 'logistics';
+                const formattedLocation =
+                  b.neighborhood.toLowerCase() === b.city.toLowerCase()
+                    ? `${b.address} — ${b.city}/${b.state}`
+                    : `${b.address} — ${b.neighborhood}, ${b.city}`;
                 return (
                   <article
                     key={b.slug}
@@ -196,6 +307,16 @@ export function BuildingsDirectoryPage() {
 
                       <div className="p-6">
                         <div className="text-[11px] uppercase tracking-wider text-gray-500 font-medium mb-2">
+                          {isLogistics && (
+                            <>
+                              <span className="text-[#0a1d37] font-semibold">
+                                {isPt ? 'Galpão Logístico' : 'Logistics'}
+                              </span>
+                              <span aria-hidden="true" className="mx-1.5 text-[#c59b27]">
+                                ·
+                              </span>
+                            </>
+                          )}
                           <span>{isPt ? b.regionPt : b.regionEn}</span>
                           <span aria-hidden="true" className="mx-1.5">
                             ·
@@ -216,9 +337,7 @@ export function BuildingsDirectoryPage() {
 
                         <p className="text-xs text-gray-600 font-light flex items-start gap-1.5 mb-4">
                           <MapPin className="w-3.5 h-3.5 text-[#c59b27] shrink-0 mt-0.5" />
-                          <span>
-                            {b.address} — {b.neighborhood}, {b.city}
-                          </span>
+                          <span>{formattedLocation}</span>
                         </p>
 
                         <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed mb-4">

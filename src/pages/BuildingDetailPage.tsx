@@ -10,6 +10,7 @@ import {
   CheckCircle,
   Maximize2,
   Car,
+  Truck,
   ShieldCheck,
   ChevronDown,
   PhoneCall,
@@ -42,6 +43,11 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
   }
 
   const isProfileOnly = building.listingMode === 'profile';
+  const isLogistics = building.assetType === 'logistics';
+  const formattedAddress =
+    building.neighborhood.toLowerCase() === building.city.toLowerCase()
+      ? `${building.address} — ${building.city}/${building.state}`
+      : `${building.address} — ${building.neighborhood}, ${building.city}/${building.state}`;
 
   const visibleImages =
     mediaTab === 'all'
@@ -89,13 +95,17 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
     );
 
     const body = encodeURIComponent(
-      isProfileOnly
+      isLogistics
         ? isPt
-          ? `Edifício de Interesse: ${building.name} (${building.address})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem de Interesse: ${suiteSize}\nPerfil de Espaço: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber a ficha técnica completa, plantas e agendar uma visita ao empreendimento.'}\n\n(Enviado pela página do edifício na Octis Real Estate)`
-          : `Building: ${building.name} (${building.address})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nWorkspace Profile: ${fitout}\n\nNotes:\n${message || 'Please send the full technical dossier, floorplans, and schedule a site visit.'}\n\n(Sent via Octis Real Estate building page)`
-        : isPt
-          ? `Edifício de Interesse: ${building.name} (${building.address})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem Pretendida: ${suiteSize}\nPreferência de Entrega: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber disponibilidade atualizada, plantas e agendar visita com estudo de test-fit.'}\n\n(Enviado pela página do edifício na Octis Real Estate)`
-          : `Building: ${building.name} (${building.address})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nDelivery Preference: ${fitout}\n\nNotes:\n${message || 'Please send updated suite availability, floorplans, and schedule a site tour.'}\n\n(Sent via Octis Real Estate building page)`
+          ? `Galpão de Interesse: ${building.name} (${building.address} — ${building.city}/${building.state})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem de Interesse: ${suiteSize}\nPerfil Operacional: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber a ficha técnica completa, planta de implantação e agendar visita ao galpão logístico.'}\n\n(Enviado pela página do empreendimento na Octis Real Estate)`
+          : `Logistics Facility: ${building.name} (${building.address} — ${building.city}/${building.state})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nOperational Profile: ${fitout}\n\nNotes:\n${message || 'Please send the complete technical dossier, siteplan, and schedule a facility tour.'}\n\n(Sent via Octis Real Estate property page)`
+        : isProfileOnly
+          ? isPt
+            ? `Edifício de Interesse: ${building.name} (${building.address})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem de Interesse: ${suiteSize}\nPerfil de Espaço: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber a ficha técnica completa, plantas e agendar uma visita ao empreendimento.'}\n\n(Enviado pela página do edifício na Octis Real Estate)`
+            : `Building: ${building.name} (${building.address})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nWorkspace Profile: ${fitout}\n\nNotes:\n${message || 'Please send the full technical dossier, floorplans, and schedule a site visit.'}\n\n(Sent via Octis Real Estate building page)`
+          : isPt
+            ? `Edifício de Interesse: ${building.name} (${building.address})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem Pretendida: ${suiteSize}\nPreferência de Entrega: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber disponibilidade atualizada, plantas e agendar visita com estudo de test-fit.'}\n\n(Enviado pela página do edifício na Octis Real Estate)`
+            : `Building: ${building.name} (${building.address})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nDelivery Preference: ${fitout}\n\nNotes:\n${message || 'Please send updated suite availability, floorplans, and schedule a site tour.'}\n\n(Sent via Octis Real Estate building page)`
     );
 
     window.location.href = `mailto:contato@octis.com.br?subject=${subject}&body=${body}`;
@@ -115,7 +125,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
         '@context': 'https://schema.org',
         '@graph': [
           {
-            '@type': 'OfficeBuilding',
+            '@type': isLogistics ? 'Place' : 'OfficeBuilding',
             '@id': `https://octis.com.br/edificios/${building.slug}#building`,
             name: building.name,
             description: isPt ? building.seoDescriptionPt : building.seoDescriptionEn,
@@ -156,8 +166,16 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: isPt ? 'Edifícios Corporativos' : 'Corporate Buildings',
-                item: 'https://octis.com.br/edificios',
+                name: isLogistics
+                  ? isPt
+                    ? 'Galpões Logísticos'
+                    : 'Logistics Warehouses'
+                  : isPt
+                    ? 'Edifícios Corporativos'
+                    : 'Corporate Buildings',
+                item: isLogistics
+                  ? 'https://octis.com.br/alugar-galpao-logistico'
+                  : 'https://octis.com.br/edificios',
               },
               {
                 '@type': 'ListItem',
@@ -268,8 +286,17 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
               {isPt ? 'Início' : 'Home'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <Link to="/edificios" className="hover:text-[#0a1d37] transition-colors">
-              {isPt ? 'Edifícios' : 'Buildings'}
+            <Link
+              to={isLogistics ? '/alugar-galpao-logistico' : '/edificios'}
+              className="hover:text-[#0a1d37] transition-colors"
+            >
+              {isLogistics
+                ? isPt
+                  ? 'Galpões Logísticos'
+                  : 'Logistics Warehouses'
+                : isPt
+                  ? 'Edifícios'
+                  : 'Buildings'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <span className="text-[#0a1d37] font-semibold">{building.name}</span>
@@ -299,22 +326,24 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
 
                 <div className="flex items-start gap-2 text-xs sm:text-sm text-gray-700 mb-6 pb-6 border-b border-gray-200">
                   <MapPin className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
-                  <span>
-                    {building.address} — {building.neighborhood}, {building.city}/{building.state}
-                  </span>
+                  <span>{formattedAddress}</span>
                 </div>
 
                 {/* Key Building Figures Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
                   <div className="p-4 bg-white border border-gray-200">
                     <span className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold block mb-1">
-                      {isProfileOnly
+                      {isLogistics
                         ? isPt
-                          ? 'Laje Tipo / Metragem'
-                          : 'Typical Floorplate'
-                        : isPt
-                          ? 'Metragem Disponível'
-                          : 'Available Suites'}
+                          ? 'Área Disponível'
+                          : 'Available Area'
+                        : isProfileOnly
+                          ? isPt
+                            ? 'Laje Tipo / Metragem'
+                            : 'Typical Floorplate'
+                          : isPt
+                            ? 'Metragem Disponível'
+                            : 'Available Suites'}
                     </span>
                     <span className="text-lg font-serif text-[#0a1d37] tabular-nums">
                       {isPt ? building.areaRangeSummaryPt : building.areaRangeSummaryEn}
@@ -364,15 +393,23 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                   className="px-5 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   <ShieldCheck className="w-4 h-4 text-[#c59b27]" />
-                  {isPt ? 'Test-Fit Gratuito Octis' : 'Free Test-Fit Advisory'}
+                  {isLogistics
+                    ? isPt
+                      ? 'Assessoria Tenant Rep Logística'
+                      : 'Logistics Tenant Rep Advisory'
+                    : isPt
+                      ? 'Test-Fit Gratuito Octis'
+                      : 'Free Test-Fit Advisory'}
                 </Link>
-                <Link
-                  to="/simulador-escritorio"
-                  className="px-5 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Calculator className="w-4 h-4 text-[#c59b27]" />
-                  {isPt ? 'Simular custo de implantação' : 'Simulate Fit-Out Cost'}
-                </Link>
+                {!isLogistics && (
+                  <Link
+                    to="/simulador-escritorio"
+                    className="px-5 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Calculator className="w-4 h-4 text-[#c59b27]" />
+                    {isPt ? 'Simular custo de implantação' : 'Simulate Fit-Out Cost'}
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -414,7 +451,13 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                             : 'text-gray-600 hover:text-gray-900 bg-gray-100'
                         }`}
                       >
-                        {isPt ? 'Planta Tipo' : 'Floorplan'}
+                        {isLogistics
+                          ? isPt
+                            ? 'Planta de Implantação'
+                            : 'Siteplan'
+                          : isPt
+                            ? 'Planta Tipo'
+                            : 'Floorplan'}
                       </button>
                     </div>
                     <span className="text-[11px] font-mono text-gray-500 tabular-nums">
@@ -550,7 +593,13 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             <div>
               <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
                 <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-                {isPt ? 'Visão Geral do Edifício' : 'Building Overview'}
+                {isLogistics
+                  ? isPt
+                    ? 'Visão Geral do Galpão'
+                    : 'Facility Overview'
+                  : isPt
+                    ? 'Visão Geral do Edifício'
+                    : 'Building Overview'}
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 mb-5 font-normal">
                 {isProfileOnly
@@ -605,16 +654,26 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             <div className="p-6 md:p-7 bg-[#f8fafc] border border-gray-200">
               <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
                 <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-                {isProfileOnly
+                {isLogistics
                   ? isPt
-                    ? 'Tipologias de Planta'
-                    : 'Floorplate Typologies'
-                  : isPt
-                    ? 'Tipologias de Locação'
-                    : 'Available Suite Configurations'}
+                    ? 'Módulos & Ocupação'
+                    : 'Modules & Occupancy'
+                  : isProfileOnly
+                    ? isPt
+                      ? 'Tipologias de Planta'
+                      : 'Floorplate Typologies'
+                    : isPt
+                      ? 'Tipologias de Locação'
+                      : 'Available Suite Configurations'}
               </div>
               <h3 className="text-xl font-serif text-gray-900 mb-4 font-normal">
-                {isPt ? 'Configurações de Conjuntos e Lajes' : 'Suite & Floorplate Options'}
+                {isLogistics
+                  ? isPt
+                    ? 'Configurações de Módulos e Docas'
+                    : 'Module & Dock Configurations'
+                  : isPt
+                    ? 'Configurações de Conjuntos e Lajes'
+                    : 'Suite & Floorplate Options'}
               </h3>
 
               <div className="space-y-4">
@@ -629,7 +688,11 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                         <span className="font-medium text-gray-900">{suite.area}</span>
                       </div>
                       <div className="flex items-center gap-1.5 tabular-nums">
-                        <Car className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />
+                        {isLogistics ? (
+                          <Truck className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />
+                        ) : (
+                          <Car className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />
+                        )}
                         <span className="font-medium text-gray-900">{suite.parking}</span>
                       </div>
                     </div>
@@ -705,12 +768,22 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                   {isPt ? 'Assessoria Técnica Octis' : 'Octis Technical Advisory'}
                 </div>
                 <h3 className="text-xl font-serif text-gray-900 mb-3 font-normal">
-                  {isPt ? 'Estudo de Ocupação e Plantas' : 'Occupancy Study & Floorplans'}
+                  {isLogistics
+                    ? isPt
+                      ? 'Estudo Operacional e Comparativo de Corredor'
+                      : 'Operational Study & Corridor Comparison'
+                    : isPt
+                      ? 'Estudo de Ocupação e Plantas'
+                      : 'Occupancy Study & Floorplans'}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed mb-5">
-                  {isPt
-                    ? `Nossa equipe prepara comparativos técnicos de edifícios em ${building.neighborhood}, verifica a aderência operacional do prédio ao perfil da sua empresa e produz estudo de layout (test-fit) gratuito.`
-                    : `Our team prepares technical building comparisons in ${building.neighborhood}, verifies operational fit for your company, and delivers a complimentary architectural test-fit study.`}
+                  {isLogistics
+                    ? isPt
+                      ? `Nossa equipe prepara comparativos técnicos de condomínios logísticos em ${building.city} e nos principais corredores da Grande SP, avalia aderência de docas, piso e sprinklers, e negocia aluguel e carência sem conflito de interesses.`
+                      : `Our team benchmarks logistics parks across ${building.city} and Greater São Paulo corridors, verifies dock, floor-load, and fire-safety fit, and negotiates lease terms strictly for the occupier.`
+                    : isPt
+                      ? `Nossa equipe prepara comparativos técnicos de edifícios em ${building.neighborhood}, verifica a aderência operacional do prédio ao perfil da sua empresa e produz estudo de layout (test-fit) gratuito.`
+                      : `Our team prepares technical building comparisons in ${building.neighborhood}, verifies operational fit for your company, and delivers a complimentary architectural test-fit study.`}
                 </p>
                 <a
                   href="#solicitar-disponibilidade"
@@ -765,37 +838,49 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
               <div className="p-4 bg-white border border-gray-200 flex items-start gap-3">
                 <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
                 <span>
-                  {isProfileOnly
+                  {isLogistics
                     ? isPt
-                      ? 'Estudo de layout (test-fit) gratuito na planta do pavimento para validar sua operação'
-                      : 'Complimentary architectural test-fit study on the floorplate to validate your layout'
-                    : isPt
-                      ? 'Test-fit gratuito na planta do conjunto antes de assinar proposta'
-                      : 'Free architectural test-fit study on candidate floorplates prior to signing'}
+                      ? 'Validação técnica de docas, resistência de piso, sprinklers ESFR J4 e zoneamento CNAE'
+                      : 'Technical verification of docks, slab load rating, ESFR J4 sprinklers, and industrial zoning'
+                    : isProfileOnly
+                      ? isPt
+                        ? 'Estudo de layout (test-fit) gratuito na planta do pavimento para validar sua operação'
+                        : 'Complimentary architectural test-fit study on the floorplate to validate your layout'
+                      : isPt
+                        ? 'Test-fit gratuito na planta do conjunto antes de assinar proposta'
+                        : 'Free architectural test-fit study on candidate floorplates prior to signing'}
                 </span>
               </div>
               <div className="p-4 bg-white border border-gray-200 flex items-start gap-3">
                 <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
                 <span>
-                  {isProfileOnly
+                  {isLogistics
                     ? isPt
-                      ? `Comparativo técnico entre edifícios corporativos em ${building.neighborhood} e arredores`
-                      : `Side-by-side technical comparison across corporate buildings in ${building.neighborhood}`
-                    : isPt
-                      ? `Negociação de carência de obra, prazo contratual e comparativos em ${building.neighborhood}`
-                      : `Data-backed negotiation of rent-free periods, fit-out terms, and ${building.neighborhood} comps`}
+                      ? `Comparativo de custo efetivo (aluguel, condomínio, IPTU e frete) em ${building.city} e Grande SP`
+                      : `Net effective cost benchmarking (rent, CAM, tax & freight) across ${building.city} and Greater SP`
+                    : isProfileOnly
+                      ? isPt
+                        ? `Comparativo técnico entre edifícios corporativos em ${building.neighborhood} e arredores`
+                        : `Side-by-side technical comparison across corporate buildings in ${building.neighborhood}`
+                      : isPt
+                        ? `Negociação de carência de obra, prazo contratual e comparativos em ${building.neighborhood}`
+                        : `Data-backed negotiation of rent-free periods, fit-out terms, and ${building.neighborhood} comps`}
                 </span>
               </div>
               <div className="p-4 bg-white border border-gray-200 flex items-start gap-3">
                 <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
                 <span>
-                  {isProfileOnly
+                  {isLogistics
                     ? isPt
-                      ? 'Visita técnica guiada com validação de infraestrutura predial, acessos e entorno'
-                      : 'Guided technical tour verifying building systems, transit access, and surroundings'
-                    : isPt
-                      ? 'Acesso atualizado aos conjuntos disponíveis, plantas e confirmação formal das condições'
-                      : 'Direct access to current suite availability, floorplans, and formal term confirmation'}
+                      ? 'Visita técnica guiada ao condomínio com avaliação de pátio de carretas e acessos rodoviários'
+                      : 'Guided park inspection reviewing truck courts, staging areas, and highway links'
+                    : isProfileOnly
+                      ? isPt
+                        ? 'Visita técnica guiada com validação de infraestrutura predial, acessos e entorno'
+                        : 'Guided technical tour verifying building systems, transit access, and surroundings'
+                      : isPt
+                        ? 'Acesso atualizado aos conjuntos disponíveis, plantas e confirmação formal das condições'
+                        : 'Direct access to current suite availability, floorplans, and formal term confirmation'}
                 </span>
               </div>
             </div>
@@ -937,14 +1022,22 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                     })}
                     <option
                       value={
-                        isPt
-                          ? 'Múltiplos andares / Demanda customizada'
-                          : 'Multiple floors / Custom requirement'
+                        isLogistics
+                          ? isPt
+                            ? 'Múltiplos módulos / Demanda sob medida'
+                            : 'Multiple modules / Custom requirement'
+                          : isPt
+                            ? 'Múltiplos andares / Demanda customizada'
+                            : 'Multiple floors / Custom requirement'
                       }
                     >
-                      {isPt
-                        ? 'Múltiplos andares / Demanda customizada'
-                        : 'Multiple floors / Custom requirement'}
+                      {isLogistics
+                        ? isPt
+                          ? 'Múltiplos módulos / Demanda sob medida'
+                          : 'Multiple modules / Custom requirement'
+                        : isPt
+                          ? 'Múltiplos andares / Demanda customizada'
+                          : 'Multiple floors / Custom requirement'}
                     </option>
                   </select>
                 </div>
@@ -953,28 +1046,48 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                     htmlFor="building-lead-fitout"
                     className="block text-xs uppercase tracking-wider text-gray-700 mb-1 font-semibold"
                   >
-                    {isProfileOnly
+                    {isLogistics
                       ? isPt
-                        ? 'Perfil de Layout'
-                        : 'Workspace Profile'
-                      : isPt
-                        ? 'Preferência de Entrega'
-                        : 'Delivery Preference'}
+                        ? 'Perfil Operacional'
+                        : 'Operational Profile'
+                      : isProfileOnly
+                        ? isPt
+                          ? 'Perfil de Layout'
+                          : 'Workspace Profile'
+                        : isPt
+                          ? 'Preferência de Entrega'
+                          : 'Delivery Preference'}
                   </label>
                   <select
                     id="building-lead-fitout"
                     name="fitout"
                     className="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37] focus:ring-1 focus:ring-[#0a1d37]"
                   >
-                    <option value="Indiferente / Avaliar ambas">
-                      {isPt ? 'Avaliar opções mobiliadas e open space' : 'Evaluate both furnished & open space'}
-                    </option>
-                    <option value="Conjunto mobiliado pronto">
-                      {isPt ? 'Conjunto pronto / mobiliado' : 'Turnkey furnished suite'}
-                    </option>
-                    <option value="Open space com test-fit">
-                      {isPt ? 'Open space (com estudo de test-fit gratuito)' : 'Open space (with free test-fit)'}
-                    </option>
+                    {isLogistics ? (
+                      <>
+                        <option value="Armazenagem e distribuição padrão">
+                          {isPt ? 'Armazenagem e distribuição padrão' : 'Standard warehousing & distribution'}
+                        </option>
+                        <option value="Cross-docking / last-mile">
+                          {isPt ? 'Cross-docking / e-commerce last-mile' : 'Cross-docking / last-mile e-commerce'}
+                        </option>
+                        <option value="Operação climatizada ou especial">
+                          {isPt ? 'Operação climatizada / requisitos especiais' : 'Climate-controlled / specialized storage'}
+                        </option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="Indiferente / Avaliar ambas">
+                          {isPt ? 'Avaliar opções mobiliadas e open space' : 'Evaluate both furnished & open space'}
+                        </option>
+                        <option value="Conjunto mobiliado pronto">
+                          {isPt ? 'Conjunto pronto / mobiliado' : 'Turnkey furnished suite'}
+                        </option>
+                        <option value="Open space com test-fit">
+                          {isPt ? 'Open space (com estudo de test-fit gratuito)' : 'Open space (with free test-fit)'}
+                        </option>
+                      </>
+                    )}
                   </select>
                 </div>
               </div>
@@ -991,9 +1104,13 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                   name="message"
                   rows={3}
                   placeholder={
-                    isPt
-                      ? 'Prazo desejado de mudança, número de estações de trabalho, salas de reunião...'
-                      : 'Target move-in timeline, workstation headcount, meeting room needs...'
+                    isLogistics
+                      ? isPt
+                        ? 'Prazo de entrada, quantidade de docas, carga de piso, necessidade de mezanino ou climatização...'
+                        : 'Target move-in date, dock count, floor load, mezzanine or climate-control requirements...'
+                      : isPt
+                        ? 'Prazo desejado de mudança, número de estações de trabalho, salas de reunião...'
+                        : 'Target move-in timeline, workstation headcount, meeting room needs...'
                   }
                   className="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#0a1d37] focus:ring-1 focus:ring-[#0a1d37] resize-none"
                 />
@@ -1068,30 +1185,55 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <span className="text-xs uppercase tracking-wider text-gray-500 font-semibold block mb-1">
-              {isPt ? 'Portfólio Corporativo & Tenant Rep' : 'Corporate Portfolio & Tenant Rep'}
+              {isLogistics
+                ? isPt
+                  ? 'Portfólio Logístico & Tenant Rep'
+                  : 'Logistics Portfolio & Tenant Rep'
+                : isPt
+                  ? 'Portfólio Corporativo & Tenant Rep'
+                  : 'Corporate Portfolio & Tenant Rep'}
             </span>
             <p className="text-sm text-gray-700 font-light">
-              {otherBuildings.length > 0
+              {isLogistics
                 ? isPt
-                  ? 'Explore outros edifícios corporativos mapeados pela Octis em São Paulo.'
-                  : 'Explore other corporate office buildings profiled by Octis in São Paulo.'
-                : isPt
-                  ? 'Buscando outras lajes corporativas na Faria Lima, Itaim, Paulista ou Berrini?'
-                  : 'Looking for additional floorplates in Faria Lima, Itaim, Paulista, or Berrini?'}
+                  ? 'Explore outros galpões logísticos Triple A e condomínios mapeados pela Octis na Grande São Paulo.'
+                  : 'Explore other Triple-A logistics warehouses and parks profiled by Octis across Greater São Paulo.'
+                : otherBuildings.length > 0
+                  ? isPt
+                    ? 'Explore outros edifícios corporativos mapeados pela Octis em São Paulo.'
+                    : 'Explore other corporate office buildings profiled by Octis in São Paulo.'
+                  : isPt
+                    ? 'Buscando outras lajes corporativas na Faria Lima, Itaim, Paulista ou Berrini?'
+                    : 'Looking for additional floorplates in Faria Lima, Itaim, Paulista, or Berrini?'}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              to="/simulador-escritorio"
-              className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
-            >
-              {isPt ? 'Calculadora de Custo e Reforma' : 'Office Cost Calculator'}
-            </Link>
+            {isLogistics ? (
+              <Link
+                to="/alugar-galpao-logistico"
+                className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Ver Galpões Logísticos' : 'View Logistics Warehouses'}
+              </Link>
+            ) : (
+              <Link
+                to="/simulador-escritorio"
+                className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Calculadora de Custo e Reforma' : 'Office Cost Calculator'}
+              </Link>
+            )}
             <Link
               to="/edificios"
               className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
             >
-              {isPt ? 'Ver Edifícios' : 'View Buildings'}
+              {isLogistics
+                ? isPt
+                  ? 'Diretório Completo'
+                  : 'Full Directory'
+                : isPt
+                  ? 'Ver Edifícios'
+                  : 'View Buildings'}
             </Link>
             <Link
               to="/servicos/tenant-representation"
