@@ -268,6 +268,40 @@ export function WarehouseLeasingPage() {
         </div>
       </section>
 
+      {/* Dedicated Regional Logistics Hub Links */}
+      <section className="py-8 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <span className="text-xs uppercase tracking-widest text-[#0a1d37] font-semibold">
+              {isPt ? 'Guias por Polo Logístico:' : 'Guides by Logistics Hub:'}
+            </span>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/alugar-galpao-cajamar"
+                className="px-4 py-2 bg-[#f8fafc] border border-gray-200 hover:border-[#0a1d37] text-xs font-semibold text-[#0a1d37] inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Galpões em Cajamar (SP)' : 'Cajamar Warehouses (SP)'}
+                <ArrowRight className="w-3.5 h-3.5 text-[#c59b27]" />
+              </Link>
+              <Link
+                to="/alugar-galpao-guarulhos"
+                className="px-4 py-2 bg-[#f8fafc] border border-gray-200 hover:border-[#0a1d37] text-xs font-semibold text-[#0a1d37] inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Galpões em Guarulhos (Dutra / GRU)' : 'Guarulhos Warehouses (GRU)'}
+                <ArrowRight className="w-3.5 h-3.5 text-[#c59b27]" />
+              </Link>
+              <Link
+                to="/alugar-galpao-extrema-mg"
+                className="px-4 py-2 bg-[#f8fafc] border border-gray-200 hover:border-[#0a1d37] text-xs font-semibold text-[#0a1d37] inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Galpões em Extrema (MG)' : 'Extrema Warehouses (MG)'}
+                <ArrowRight className="w-3.5 h-3.5 text-[#c59b27]" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Logistics Warehouses — Brasil (MARQ & Pátria) */}
       <section className="py-16 md:py-20 bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">

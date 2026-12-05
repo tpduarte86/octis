@@ -213,94 +213,140 @@ export function OfficeLeasingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-7 bg-[#f8fafc] border border-gray-200">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
-                <MapPin className="w-4 h-4 text-[#c59b27]" />
-                {isPt ? 'Faria Lima e Itaim Bibi' : 'Faria Lima & Itaim Bibi'}
+            <div className="p-7 bg-[#f8fafc] border border-gray-200 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
+                  <MapPin className="w-4 h-4 text-[#c59b27]" />
+                  {isPt ? 'Faria Lima e Itaim Bibi' : 'Faria Lima & Itaim Bibi'}
+                </div>
+                <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
+                  {isPt
+                    ? 'Eixo mais disputado por bancos, gestoras, tecnologia e escritórios de advocacia. A vacância baixa exige agilidade na visita e negociação firme de carência e benfeitorias.'
+                    : 'High-demand hub for banks, asset managers, tech, and law firms. Low vacancy calls for fast touring and disciplined negotiation on rent-free months and fit-out allowances.'}
+                </p>
+                <div className="flex flex-wrap gap-3 text-xs font-medium">
+                  <Link to="/edificios/birmann-32" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Birmann 32 (B32)
+                  </Link>
+                  <Link to="/edificios/torre-faria-lima" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Torre Faria Lima
+                  </Link>
+                  <Link to="/edificios/infinity-tower" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Infinity Tower
+                  </Link>
+                  <Link to="/edificios/condominio-sao-luiz" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Condomínio São Luiz
+                  </Link>
+                </div>
               </div>
-              <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
-                {isPt
-                  ? 'Eixo mais disputado por bancos, gestoras, tecnologia e escritórios de advocacia. A vacância baixa exige agilidade na visita e negociação firme de carência e benfeitorias.'
-                  : 'High-demand hub for banks, asset managers, tech, and law firms. Low vacancy calls for fast touring and disciplined negotiation on rent-free months and fit-out allowances.'}
-              </p>
-              <div className="flex flex-wrap gap-3 text-xs font-medium">
-                <Link to="/edificios/torre-faria-lima" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Torre Faria Lima
+              <div className="pt-3 border-t border-gray-200 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider">
+                <Link to="/alugar-escritorio-faria-lima" className="text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1">
+                  {isPt ? 'Ver guia Faria Lima' : 'Faria Lima hub'} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link to="/edificios/jk-square" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  JK Square
-                </Link>
-                <Link to="/edificios/jr-589" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  JR 589
-                </Link>
-              </div>
-            </div>
-
-            <div className="p-7 bg-[#f8fafc] border border-gray-200">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
-                <MapPin className="w-4 h-4 text-[#c59b27]" />
-                {isPt ? 'Vila Olímpia, Berrini e Chucri Zaidan' : 'Vila Olímpia, Berrini & Chucri Zaidan'}
-              </div>
-              <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
-                {isPt
-                  ? 'Concentra torres com lajes amplas acima de 1.000 m², boa proporção de vagas e ligação rápida com a Marginal Pinheiros, CPTM e Aeroporto de Congonhas.'
-                  : 'Known for large floorplates above 1,000 sqm, generous parking ratios, and quick connections to Marginal Pinheiros, commuter rail, and Congonhas Airport.'}
-              </p>
-              <div className="flex flex-wrap gap-3 text-xs font-medium">
-                <Link to="/edificios/millenium-office-park" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Millenium Office Park
-                </Link>
-                <Link to="/edificios/rm-square" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  RM Square
-                </Link>
-                <Link to="/edificios/o-parque-torre-orvalho" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  O Parque Torre Orvalho
+                <Link to="/alugar-escritorio-itaim-bibi" className="text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1">
+                  {isPt ? 'Ver guia Itaim Bibi & JK' : 'Itaim Bibi & JK hub'} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="p-7 bg-[#f8fafc] border border-gray-200">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
-                <MapPin className="w-4 h-4 text-[#c59b27]" />
-                {isPt ? 'Avenida Paulista, Jardins e Pinheiros' : 'Paulista Ave, Jardins & Pinheiros'}
+            <div className="p-7 bg-[#f8fafc] border border-gray-200 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
+                  <MapPin className="w-4 h-4 text-[#c59b27]" />
+                  {isPt ? 'Vila Olímpia, Berrini e Chucri Zaidan' : 'Vila Olímpia, Berrini & Chucri Zaidan'}
+                </div>
+                <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
+                  {isPt
+                    ? 'Concentra torres com lajes amplas acima de 1.000 m², boa proporção de vagas e ligação rápida com a Marginal Pinheiros, CPTM e Aeroporto de Congonhas.'
+                    : 'Known for large floorplates above 1,000 sqm, generous parking ratios, and quick connections to Marginal Pinheiros, commuter rail, and Congonhas Airport.'}
+                </p>
+                <div className="flex flex-wrap gap-3 text-xs font-medium">
+                  <Link to="/edificios/millenium-office-park" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Millennium Office Park
+                  </Link>
+                  <Link to="/edificios/rochavera-corporate-towers" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Rochaverá Corporate Towers
+                  </Link>
+                  <Link to="/edificios/wt-morumbi" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    WT Morumbi
+                  </Link>
+                  <Link to="/edificios/cenu-torre-norte" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    CENU Torre Norte
+                  </Link>
+                </div>
               </div>
-              <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
-                {isPt
-                  ? 'Acesso direto a várias linhas de metrô e mistura equilibrada entre torres Triple A e edifícios boutique de 250 m² a 1.300 m², muito procurados por equipes híbridas.'
-                  : 'Direct access to multiple subway lines with a balanced mix of Triple-A towers and 250–1,300 sqm boutique buildings favored by hybrid teams.'}
-              </p>
-              <div className="flex flex-wrap gap-3 text-xs font-medium">
-                <Link to="/edificios/edificio-cyk" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Edifício CYK
+              <div className="pt-3 border-t border-gray-200 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider">
+                <Link to="/alugar-escritorio-vila-olimpia" className="text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1">
+                  {isPt ? 'Ver guia Vila Olímpia' : 'Vila Olímpia hub'} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link to="/edificios/niw-reboucas" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Niw Rebouças
-                </Link>
-                <Link to="/edificios/alameda-santos-2477" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Alameda Santos 2477
+                <Link to="/alugar-escritorio-berrini-chucri-zaidan" className="text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1">
+                  {isPt ? 'Ver guia Berrini & Chucri Zaidan' : 'Berrini & Chucri Zaidan hub'} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="p-7 bg-[#f8fafc] border border-gray-200">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
-                <MapPin className="w-4 h-4 text-[#c59b27]" />
-                {isPt ? 'Chácara Santo Antônio, Santo Amaro e Butantã' : 'Chácara Santo Antônio, Santo Amaro & Butantã'}
+            <div className="p-7 bg-[#f8fafc] border border-gray-200 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
+                  <MapPin className="w-4 h-4 text-[#c59b27]" />
+                  {isPt ? 'Avenida Paulista, Jardins e Pinheiros' : 'Paulista Ave, Jardins & Pinheiros'}
+                </div>
+                <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
+                  {isPt
+                    ? 'Acesso direto a várias linhas de metrô e mistura equilibrada entre torres Triple A e edifícios boutique de 250 m² a 1.300 m², muito procurados por equipes híbridas.'
+                    : 'Direct access to multiple subway lines with a balanced mix of Triple-A towers and 250–1,300 sqm boutique buildings favored by hybrid teams.'}
+                </p>
+                <div className="flex flex-wrap gap-3 text-xs font-medium">
+                  <Link to="/edificios/edificio-cyk" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Edifício CYK
+                  </Link>
+                  <Link to="/edificios/santos-2101" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Alameda Santos 2101
+                  </Link>
+                  <Link to="/edificios/alameda-santos-2477" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Alameda Santos 2477
+                  </Link>
+                  <Link to="/edificios/birmann-21" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Birmann 21
+                  </Link>
+                </div>
               </div>
-              <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
-                {isPt
-                  ? 'Aluguel por m² mais baixo sem abrir mão de piso elevado, gerador total e lajes prontas ou mobiliadas. Boa alternativa para reduzir despesa mensal de ocupação.'
-                  : 'Lower rent per sqm while keeping raised floors, full backup generators, and ready-to-move or furnished suites—well suited to reducing monthly occupancy cost.'}
-              </p>
-              <div className="flex flex-wrap gap-3 text-xs font-medium">
-                <Link to="/edificios/birmann-12" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Edifício Birmann 12
+              <div className="pt-3 border-t border-gray-200 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider">
+                <Link to="/alugar-escritorio-paulista-jardins" className="text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1">
+                  {isPt ? 'Ver guia Av. Paulista & Jardins' : 'Paulista & Jardins hub'} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link to="/edificios/viva-torre-corporativa" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Viva Torre Corporativa
-                </Link>
-                <Link to="/edificios/river-south-1492" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
-                  Edifício River South
+              </div>
+            </div>
+
+            <div className="p-7 bg-[#f8fafc] border border-gray-200 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-2">
+                  <MapPin className="w-4 h-4 text-[#c59b27]" />
+                  {isPt ? 'Chácara Santo Antônio, Santo Amaro e Zona Oeste' : 'Chácara Santo Antônio, Santo Amaro & West Zone'}
+                </div>
+                <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
+                  {isPt
+                    ? 'Aluguel por m² mais baixo sem abrir mão de piso elevado, gerador total e lajes amplas ou mobiliadas. Boa alternativa para reduzir despesa mensal de ocupação.'
+                    : 'Lower rent per sqm while keeping raised floors, full backup generators, and ready-to-move or large suites—well suited to reducing monthly occupancy cost.'}
+                </p>
+                <div className="flex flex-wrap gap-3 text-xs font-medium">
+                  <Link to="/edificios/birmann-12" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Edifício Birmann 12
+                  </Link>
+                  <Link to="/edificios/cenesp" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    CENESP
+                  </Link>
+                  <Link to="/edificios/continental-tower-cidade-jardim" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Continental Tower
+                  </Link>
+                  <Link to="/edificios/villa-lobos-office-park" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Villa Lobos Office Park
+                  </Link>
+                </div>
+              </div>
+              <div className="pt-3 border-t border-gray-200 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider">
+                <Link to="/edificios" className="text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1">
+                  {isPt ? 'Explorar todos os edifícios de SP' : 'Browse all São Paulo buildings'} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>

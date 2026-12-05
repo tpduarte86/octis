@@ -27,6 +27,7 @@ import { BuildingsDirectoryPage } from './pages/BuildingsDirectoryPage';
 import { BuildingDetailPage } from './pages/BuildingDetailPage';
 import { OfficeLeasingPage } from './pages/OfficeLeasingPage';
 import { WarehouseLeasingPage } from './pages/WarehouseLeasingPage';
+import { CorridorHubPage } from './pages/CorridorHubPage';
 import { OfficeSimulatorPage } from './pages/OfficeSimulatorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -85,6 +86,14 @@ export function ServerAppRoutes() {
               <Route path="/alugar-galpao-logistico" element={<WarehouseLeasingPage />} />
               <Route path="/alugar-galpao" element={<Navigate to="/alugar-galpao-logistico" replace />} />
               <Route path="/galpao-logistico" element={<Navigate to="/alugar-galpao-logistico" replace />} />
+              <Route path="/alugar-escritorio-faria-lima" element={<CorridorHubPage slug="alugar-escritorio-faria-lima" />} />
+              <Route path="/alugar-escritorio-paulista-jardins" element={<CorridorHubPage slug="alugar-escritorio-paulista-jardins" />} />
+              <Route path="/alugar-escritorio-itaim-bibi" element={<CorridorHubPage slug="alugar-escritorio-itaim-bibi" />} />
+              <Route path="/alugar-escritorio-vila-olimpia" element={<CorridorHubPage slug="alugar-escritorio-vila-olimpia" />} />
+              <Route path="/alugar-escritorio-berrini-chucri-zaidan" element={<CorridorHubPage slug="alugar-escritorio-berrini-chucri-zaidan" />} />
+              <Route path="/alugar-galpao-cajamar" element={<CorridorHubPage slug="alugar-galpao-cajamar" />} />
+              <Route path="/alugar-galpao-guarulhos" element={<CorridorHubPage slug="alugar-galpao-guarulhos" />} />
+              <Route path="/alugar-galpao-extrema-mg" element={<CorridorHubPage slug="alugar-galpao-extrema-mg" />} />
               <Route path="/simulador-escritorio" element={<OfficeSimulatorPage />} />
               <Route path="/simulador" element={<Navigate to="/simulador-escritorio" replace />} />
               <Route path="/calculadora-escritorio" element={<Navigate to="/simulador-escritorio" replace />} />

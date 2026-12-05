@@ -1,5 +1,6 @@
 import { importedBuildingsData } from './importedBuildingsData';
 import { importedBuildingsBatch2 } from './importedBuildingsBatch2';
+import { sprint2BuildingsData } from './sprint2BuildingsData';
 import { marqLogisticsData } from './marqLogisticsData';
 import { patriaLogisticsData } from './patriaLogisticsData';
 import { applyBuildingEnrichments } from './buildingEnrichments';
@@ -1473,6 +1474,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
   },
   ...importedBuildingsData,
   ...importedBuildingsBatch2,
+  ...sprint2BuildingsData,
   ...marqLogisticsData,
   ...patriaLogisticsData,
 ]);

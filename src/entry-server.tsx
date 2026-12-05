@@ -4,6 +4,7 @@ import { ServerAppRoutes } from './ServerAppRoutes';
 import { HeadProvider, HeadCollector, CollectedHead } from './context/HeadContext';
 import { servicesData } from './data/servicesData';
 import { buildingsData } from './data/buildingsData';
+import { corridorsData } from './data/corridorsData';
 import { translations } from './translations/content';
 
 export interface PrerenderResult {
@@ -44,10 +45,13 @@ export function getStaticRoutes(): string[] {
     '/contato',
   ];
 
+  const corridorRoutes = corridorsData.map((c) => `/${c.slug}`);
   const serviceRoutes = servicesData.map((s) => `/servicos/${s.slug}`);
   const buildingRoutes = buildingsData.map((b) => `/edificios/${b.slug}`);
   const articleRoutes = translations.pt.blog.articles.map((a) => `/reddit/${a.id}`);
 
   // Deduplicate and preserve order
-  return Array.from(new Set([...baseRoutes, ...serviceRoutes, ...buildingRoutes, ...articleRoutes]));
+  return Array.from(
+    new Set([...baseRoutes, ...corridorRoutes, ...serviceRoutes, ...buildingRoutes, ...articleRoutes])
+  );
 }

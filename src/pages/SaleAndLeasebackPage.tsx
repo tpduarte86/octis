@@ -555,10 +555,10 @@ export function SaleAndLeasebackPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Sale & Leaseback no Brasil | Octis Real Estate"
-        titleEn="Corporate Sale & Leaseback in Brazil | Octis Real Estate"
-        descriptionPt="Venda seu escritório, fábrica ou galpão próprio e siga operando via Sale & Leaseback. Valuation, contrato atípico de 5 a 20 anos, opção de recompra e FIIs."
-        descriptionEn="Unlock capital from owned offices, plants, and warehouses via Sale & Leaseback in Brazil. Market valuation, 5 to 20-year atypical leases, and buyback options."
+        titlePt="Sale and Leaseback no Brasil: Estruture sua Operação | Octis"
+        titleEn="Corporate Sale and Leaseback in Brazil | Octis Real Estate"
+        descriptionPt="Libere capital com Sale and Leaseback em galpões, fábricas e escritórios próprios: valuation, contrato atípico (Art. 54-A) de 5 a 20 anos, FIIs e recompra."
+        descriptionEn="Unlock capital from owned offices, plants, and warehouses via Sale and Leaseback in Brazil: market valuation, 5 to 20-year atypical leases, FIIs & buyback."
         path="/servicos/sale-and-leaseback"
         schemaJson={schemaJson}
       />
