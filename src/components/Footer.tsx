@@ -120,6 +120,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/zona-alfandegada-industrial" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Bonded Industrial Zone (Free Zone)' : 'Zona Alfandegada Industrial (Free Zone)'}
+                </Link>
+              </li>
+              <li>
                 <Link to="/servicos/tenant-representation" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
                   Tenant Representation
                 </Link>

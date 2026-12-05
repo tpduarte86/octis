@@ -28,6 +28,12 @@ export function Contact() {
       setSelectedMandate('Sale & Leaseback');
     } else if (servico.includes('compra-e-venda')) {
       setSelectedMandate(language === 'en' ? 'Property Disposition' : 'Venda de Imóvel');
+    } else if (servico.includes('zona-alfandegada') || servico.includes('free-zone')) {
+      setSelectedMandate(
+        language === 'en'
+          ? 'Bonded Industrial Zone (Free Zone Model)'
+          : 'Área Industrial Alfandegada (Modelo Free Zone)'
+      );
     } else if (servico.includes('socios-investidores') || servico.includes('parcerias')) {
       setSelectedMandate(
         language === 'en' ? 'Real Estate Development & Land' : 'Desenvolvimento Imobiliário & Terrenos'

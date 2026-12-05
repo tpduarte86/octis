@@ -1140,6 +1140,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
       mandates: [
         { value: 'Emissão de CRI', label: 'Emissão de CRI (Financiamento de Obras e Loteamentos)' },
         { value: 'Locação Corporativa & Tenant Rep', label: 'Tenant Representation (Escritórios / Galpões)' },
+        { value: 'Área Industrial Alfandegada (Modelo Free Zone)', label: 'Área Industrial Alfandegada (Modelo Free Zone)' },
         { value: 'Renegociação de Contrato de Locação', label: 'Renegociação de Aluguel (Redução de Custos)' },
         { value: 'Sale & Leaseback', label: 'Sale & Leaseback (Venda com aluguel do mesmo imóvel)' },
         { value: 'Venda de Imóvel', label: 'Venda de Imóvel (Galpão, prédio, residencial ou terreno)' },
@@ -2111,6 +2112,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
       mandates: [
         { value: 'Emissão de CRI', label: 'CRI Issuance (Developers / Construction / Subdivisions)' },
         { value: 'Locação Corporativa & Tenant Rep', label: 'Tenant Representation (Offices / Logistics)' },
+        { value: 'Bonded Industrial Zone (Free Zone Model)', label: 'Bonded Industrial Zone (Free Zone Model)' },
         { value: 'Renegociação de Contrato de Locação', label: 'Lease Contract Renegotiation (Rent Review & Savings)' },
         { value: 'Sale & Leaseback', label: 'Sale & Leaseback (Sell and lease back the facility)' },
         { value: 'Venda de Imóvel', label: 'Property Disposition (Warehouse, building, land or residential)' },

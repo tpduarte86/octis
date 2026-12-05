@@ -123,6 +123,30 @@ export function ServicesPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+
+          <div className="mt-5 bg-white border border-gray-200 px-8 py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div className="max-w-3xl">
+              <span className="text-[11px] uppercase tracking-widest text-[#c59b27] font-semibold block mb-1">
+                {language === 'en'
+                  ? 'Industrial Expansion · Free Zone Model'
+                  : 'Expansão Fabril · Modelo Free Zone no Brasil'}
+              </span>
+              <p className="text-sm text-gray-700 font-light leading-relaxed">
+                {language === 'en'
+                  ? 'Looking to install a factory or assembly line in Brazil with import duty suspension and fractional nationalization near São Paulo, ports, and airports?'
+                  : 'Busca instalar sua fábrica ou linha de montagem em área industrial alfandegada com suspensão tributária na importação de insumos e nacionalização fracionada?'}
+              </p>
+            </div>
+            <Link
+              to="/zona-alfandegada-industrial"
+              className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              {language === 'en'
+                ? 'Bonded Industrial Zone'
+                : 'Zona Alfandegada Industrial'}{' '}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

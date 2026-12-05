@@ -29,5 +29,10 @@
 /servicos/vender-e-alugar          /servicos/sale-and-leaseback 301
 /servicos/parcerias-terrenos       /servicos/socios-investidores-e-parcerias 301
 
+# Bonded Industrial Zone Aliases
+/area-alfandegada-industrial       /zona-alfandegada-industrial 301
+/free-zone-industrial-brasil       /zona-alfandegada-industrial 301
+/entreposto-industrial             /zona-alfandegada-industrial 301
+
 # Single Page App Routing (SPA fallback)
 /*                                 /index.html 200

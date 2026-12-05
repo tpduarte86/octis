@@ -721,6 +721,22 @@ export function WarehouseLeasingPage() {
                   </>
                 )}
               </p>
+              <div className="mt-6 pt-5 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-sm text-gray-700 font-light">
+                  {isPt
+                    ? 'Planejando instalar fábrica ou linha de montagem com suspensão tributária na importação de insumos?'
+                    : 'Planning to set up a factory or assembly line in Brazil with import duty suspension?'}
+                </p>
+                <Link
+                  to="/zona-alfandegada-industrial"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                >
+                  {isPt
+                    ? 'Conhecer Zona Alfandegada Industrial (Modelo Free Zone)'
+                    : 'Explore Bonded Industrial Zone (Free Zone Model)'}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
