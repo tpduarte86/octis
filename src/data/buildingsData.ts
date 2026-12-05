@@ -50,6 +50,7 @@ export interface BuildingFaq {
 export interface BuildingDetail {
   slug: string;
   name: string;
+  alternateNames?: string[];
   assetType?: 'office' | 'logistics';
   listingMode?: 'commercial' | 'profile';
   profileMetricLabelPt?: string;
@@ -366,7 +367,8 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
   },
   {
     slug: 'millenium-office-park',
-    name: 'Millenium Office Park',
+    name: 'Millennium Office Park',
+    alternateNames: ['Millenium Office Park', 'Av. Chedid Jafet, 222'],
     subtitlePt: 'Complexo empresarial de alto padrão com lajes amplas, auditório, heliponto e acesso interno ao Shopping JK Iguatemi na Vila Olímpia',
     subtitleEn: 'High-standard corporate complex featuring expansive floorplates, auditorium, helipad, and direct internal access to JK Iguatemi Mall in Vila Olímpia',
     regionPt: 'Vila Olímpia · Eixo JK / Marginal Pinheiros',
@@ -382,17 +384,17 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     areaRangeSummaryEn: '627 sqm to 1,254 sqm',
     packageRangeSummaryPt: 'R$ 225 mil a R$ 270 mil/mês (laje ~1.254 m²)',
     packageRangeSummaryEn: 'R$ 225k – R$ 270k/month (floor ~1,254 sqm)',
-    seoTitlePt: 'Millenium Office Park (Vila Olímpia) | Octis Real Estate',
-    seoTitleEn: 'Millenium Office Park (Vila Olímpia) | Octis Real Estate',
-    seoDescriptionPt: 'Alugue lajes de 1.254 m² ou conjuntos de 627 m² no Millenium Office Park (Vila Olímpia). Acesso ao JK Iguatemi, heliponto e 32 vagas/andar.',
-    seoDescriptionEn: 'Lease 1,254 sqm floors or ~627 sqm suites at Millenium Office Park in Vila Olímpia. Direct JK Iguatemi walkway, helipad, and 32 stalls/floor.',
+    seoTitlePt: 'Millennium Office Park (Vila Olímpia): Aluguel de Lajes | Octis',
+    seoTitleEn: 'Millennium Office Park (Vila Olímpia): Office Leasing | Octis',
+    seoDescriptionPt: 'Alugue lajes de 1.254 m² ou conjuntos de 627 m² no Millennium Office Park (Av. Chedid Jafet, 222 — Vila Olímpia). Acesso ao JK Iguatemi e test-fit grátis.',
+    seoDescriptionEn: 'Lease 1,254 sqm floors or ~627 sqm suites at Millennium Office Park (Av. Chedid Jafet, 222 — Vila Olímpia). Direct JK Iguatemi link and free test-fit.',
     overviewPt: [
-      'Na Avenida Chedid Jafet, 222, em um dos pontos mais disputados da Vila Olímpia, o Millenium Office Park é um complexo corporativo consolidado, com fachada em vidro azul e granito e estrutura pensada para sedes de médias e grandes empresas.',
+      'Na Avenida Chedid Jafet, 222, em um dos pontos mais disputados da Vila Olímpia, o Millennium Office Park é um complexo corporativo consolidado, com fachada em vidro azul e granito e estrutura pensada para sedes de médias e grandes empresas.',
       'Cada pavimento tem cerca de 1.254,38 m² de área locável — podendo ser alugado inteiro ou dividido em dois conjuntos de ~627 m² — com piso elevado instalado, boa entrada de luz natural e 32 vagas vinculadas por andar (16 por meio conjunto), além de estacionamento rotativo no térreo com carregadores para veículos elétricos.',
       'No dia a dia, o destaque fica por conta da conveniência: passagem interna de pedestres ligada ao Shopping JK Iguatemi, restaurante no próprio complexo, auditório equipado, salas de treinamento, áreas externas ajardinadas e heliponto ligando as torres. Pela consultoria de Tenant Representation da Octis, sua empresa recebe test-fit gratuito e apoio direto na negociação da proposta.',
     ],
     overviewEn: [
-      'At Avenida Chedid Jafet, 222 in one of Vila Olímpia’s main corporate pockets, Millenium Office Park is an established business complex featuring reflective-glass and granite facades alongside full on-site corporate amenities.',
+      'At Avenida Chedid Jafet, 222 in one of Vila Olímpia’s main corporate pockets, Millennium Office Park is an established business complex featuring reflective-glass and granite facades alongside full on-site corporate amenities.',
       'Typical corporate floorplates deliver roughly 1,254.38 sqm of rentable area per level—fitting single-floor headquarters or ~627 sqm half-floor suites—complete with raised flooring, strong perimeter daylight, and 32 allocated spaces per floor (16 per half-suite), supplemented by 127 ground-level visitor/valet spaces and EV chargers.',
       'Day-to-day convenience is a clear draw: occupiers get a private pedestrian walkway straight to Shopping JK Iguatemi, an on-site restaurant, a fitted auditorium, training rooms, landscaped outdoor seating areas, and a rooftop helipad. Through Octis Real Estate’s Tenant Representation desk, prospective tenants receive a free architectural test-fit study and structured LOI negotiation.',
     ],
@@ -533,80 +535,80 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     images: [
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-fachada-heliponto.jpg',
-        altPt: 'Fachada corporativa do Millenium Office Park com torres envidraçadas e heliponto suspenso na Vila Olímpia',
-        altEn: 'Corporate facade of Millenium Office Park featuring glass towers and elevated helipad bridge in Vila Olímpia',
-        captionPt: 'Complexo Millenium Office Park (Av. Chedid Jafet, 222) — torres em vidro e granito com heliponto',
-        captionEn: 'Millenium Office Park complex (Av. Chedid Jafet, 222) — glass and granite towers with rooftop helipad',
+        altPt: 'Fachada corporativa do Millennium Office Park com torres envidraçadas e heliponto suspenso na Vila Olímpia',
+        altEn: 'Corporate facade of Millennium Office Park featuring glass towers and elevated helipad bridge in Vila Olímpia',
+        captionPt: 'Complexo Millennium Office Park (Av. Chedid Jafet, 222) — torres em vidro e granito com heliponto',
+        captionEn: 'Millennium Office Park complex (Av. Chedid Jafet, 222) — glass and granite towers with rooftop helipad',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-lobby-lounge.jpg',
-        altPt: 'Lobby principal do Millenium Office Park com fachada envidraçada, piso em granito e lounge de espera',
-        altEn: 'Main reception lobby of Millenium Office Park with floor-to-ceiling glass, granite floor, and waiting lounge',
+        altPt: 'Lobby principal do Millennium Office Park com fachada envidraçada, piso em granito e lounge de espera',
+        altEn: 'Main reception lobby of Millennium Office Park with floor-to-ceiling glass, granite floor, and waiting lounge',
         captionPt: 'Lobby principal envidraçado integrado ao paisagismo e área de espera executiva',
         captionEn: 'Glass-walled main lobby integrated with landscaping and executive seating lounge',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-laje-corporativa.jpg',
-        altPt: 'Laje corporativa de 1.254 m² no Millenium Office Park com piso elevado e ampla iluminação perimetral',
-        altEn: '1,254 sqm corporate floorplate at Millenium Office Park with raised access floor and wraparound windows',
+        altPt: 'Laje corporativa de 1.254 m² no Millennium Office Park com piso elevado e ampla iluminação perimetral',
+        altEn: '1,254 sqm corporate floorplate at Millennium Office Park with raised access floor and wraparound windows',
         captionPt: 'Salão corporativo amplo com piso elevado instalado e infraestrutura aérea pronta para layout',
         captionEn: 'Expansive corporate floorplate with raised flooring and overhead infrastructure ready for fit-out',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-auditorio-corporativo.jpg',
-        altPt: 'Auditório corporativo equipado com telão, sistema de som e assentos no Millenium Office Park',
-        altEn: 'Equipped corporate auditorium with projection screen and seating at Millenium Office Park',
+        altPt: 'Auditório corporativo equipado com telão, sistema de som e assentos no Millennium Office Park',
+        altEn: 'Equipped corporate auditorium with projection screen and seating at Millennium Office Park',
         captionPt: 'Auditório compartilhado do complexo pronto para convenções, treinamentos e palestras',
         captionEn: 'On-site corporate auditorium equipped for town halls, trainings, and company events',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-acesso-jk-iguatemi.jpg',
-        altPt: 'Passagem exclusiva de pedestres conectando o Millenium Office Park ao Shopping JK Iguatemi',
-        altEn: 'Private gated pedestrian walkway connecting Millenium Office Park directly to Shopping JK Iguatemi',
+        altPt: 'Passagem exclusiva de pedestres conectando o Millennium Office Park ao Shopping JK Iguatemi',
+        altEn: 'Private gated pedestrian walkway connecting Millennium Office Park directly to Shopping JK Iguatemi',
         captionPt: 'Acesso exclusivo de pedestres diretamente integrado ao Shopping JK Iguatemi',
         captionEn: 'Private gated pedestrian passage connecting directly to Shopping JK Iguatemi',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-laje-canto-vidro.jpg',
-        altPt: 'Trecho envidraçado em bay window na laje do Millenium Office Park com piso elevado',
-        altEn: 'Corner bay-window section on the Millenium Office Park floorplate with raised access floor',
+        altPt: 'Trecho envidraçado em bay window na laje do Millennium Office Park com piso elevado',
+        altEn: 'Corner bay-window section on the Millennium Office Park floorplate with raised access floor',
         captionPt: 'Fachada envidraçada em ângulo com abundante luz natural para salas executivas ou de reunião',
         captionEn: 'Glazed bay-window corner ideal for boardrooms or executive collaboration areas',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-recepcao-catracas.jpg',
-        altPt: 'Portaria e controle de acesso por catracas eletrônicas no saguão do Millenium Office Park',
-        altEn: 'Reception desk and electronic security turnstiles at Millenium Office Park',
+        altPt: 'Portaria e controle de acesso por catracas eletrônicas no saguão do Millennium Office Park',
+        altEn: 'Reception desk and electronic security turnstiles at Millennium Office Park',
         captionPt: 'Controle de acesso informatizado com catracas eletrônicas e vigilância 24 horas',
         captionEn: '24/7 security monitoring and automated access-control turnstiles',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-area-convivencia.jpg',
-        altPt: 'Área coberta de descompressão e convivência com mesas e mural artístico no Millenium Office Park',
-        altEn: 'Covered outdoor decompression lounge with seating and mural art at Millenium Office Park',
+        altPt: 'Área coberta de descompressão e convivência com mesas e mural artístico no Millennium Office Park',
+        altEn: 'Covered outdoor decompression lounge with seating and mural art at Millennium Office Park',
         captionPt: 'Espaço de descompressão e convivência no térreo rodeado pelo jardim do empreendimento',
         captionEn: 'Ground-level decompression and breakout lounge surrounded by gardens',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-hall-elevadores.jpg',
-        altPt: 'Hall de elevadores do pavimento revestido em granito no Millenium Office Park',
-        altEn: 'Granite-clad floor elevator lobby at Millenium Office Park',
+        altPt: 'Hall de elevadores do pavimento revestido em granito no Millennium Office Park',
+        altEn: 'Granite-clad floor elevator lobby at Millennium Office Park',
         captionPt: 'Hall de elevadores do andar com acabamento em granito e acesso dedicado de serviço',
         captionEn: 'Floor elevator lobby finished in granite with dedicated social and service banks',
         category: 'photo',
       },
       {
         src: '/images/edificios/millenium-office-park/millenium-office-park-vila-olimpia-laje-vao-aberto.jpg',
-        altPt: 'Vista panorâmica do vão livre interno com piso elevado e caixilhos contínuos no Millenium Office Park',
-        altEn: 'Wide interior span with raised flooring and continuous perimeter glazing at Millenium Office Park',
+        altPt: 'Vista panorâmica do vão livre interno com piso elevado e caixilhos contínuos no Millennium Office Park',
+        altEn: 'Wide interior span with raised flooring and continuous perimeter glazing at Millennium Office Park',
         captionPt: 'Vão aberto modular adequado para estações de trabalho de alta densidade ou sede regional',
         captionEn: 'Modular open floorplate suited for high-efficiency workstations or regional headquarters',
         category: 'photo',
@@ -614,16 +616,16 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     ],
     faqs: [
       {
-        questionPt: 'Onde fica o Millenium Office Park e como é o acesso ao Shopping JK Iguatemi?',
-        questionEn: 'Where is Millenium Office Park located and how does the JK Iguatemi connection work?',
+        questionPt: 'Onde fica o Millennium Office Park e como é o acesso ao Shopping JK Iguatemi?',
+        questionEn: 'Where is Millennium Office Park located and how does the JK Iguatemi connection work?',
         answerPt:
           'O empreendimento está na Avenida Chedid Jafet, 222, na Vila Olímpia (São Paulo), ao lado da Marginal Pinheiros e próximo à Estação Vila Olímpia. Os ocupantes possuem uma passagem exclusiva de pedestres com acesso direto ao Shopping JK Iguatemi.',
         answerEn:
-          'Millenium Office Park sits at Av. Chedid Jafet, 222 in Vila Olímpia, adjacent to Marginal Pinheiros and near Vila Olímpia Rail Station. Occupiers enjoy a dedicated private pedestrian walkway straight into Shopping JK Iguatemi.',
+          'Millennium Office Park sits at Av. Chedid Jafet, 222 in Vila Olímpia, adjacent to Marginal Pinheiros and near Vila Olímpia Rail Station. Occupiers enjoy a dedicated private pedestrian walkway straight into Shopping JK Iguatemi.',
       },
       {
         questionPt: 'Qual o tamanho das lajes e quantas vagas de garagem acompanham cada unidade?',
-        questionEn: 'What are the floorplate sizes and parking ratios at Millenium Office Park?',
+        questionEn: 'What are the floorplate sizes and parking ratios at Millennium Office Park?',
         answerPt:
           'Cada pavimento soma aproximadamente 1.254,38 m² de área locável com 32 vagas privativas de garagem — podendo ser ocupado como laje única ou dividido em dois conjuntos de ~627 m² (com 16 vagas cada). O complexo ainda dispõe de 127 vagas rotativas no térreo, manobrista e carregadores para carros elétricos.',
         answerEn:
@@ -633,7 +635,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
         questionPt: 'Quais amenidades corporativas existem dentro do próprio condomínio?',
         questionEn: 'What corporate amenities are available on-site at the complex?',
         answerPt:
-          'Além do acesso ao Shopping JK Iguatemi, o Millenium Office Park oferece auditório equipado, salas de treinamento, restaurante na área comum, espaços de descompressão, bicicletário com vestiários no subsolo, heliponto e segurança 24 horas.',
+          'Além do acesso ao Shopping JK Iguatemi, o Millennium Office Park oferece auditório equipado, salas de treinamento, restaurante na área comum, espaços de descompressão, bicicletário com vestiários no subsolo, heliponto e segurança 24 horas.',
         answerEn:
           'Alongside private pedestrian access to Shopping JK Iguatemi, the complex provides a fully equipped auditorium, training rooms, an on-site restaurant, outdoor decompression zones, underground bike racks and locker rooms, a helipad, and 24/7 security.',
       },

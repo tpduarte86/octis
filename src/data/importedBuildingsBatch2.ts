@@ -3,6 +3,7 @@ import type { BuildingDetail, BuildingImage, BuildingSpec, BuildingSuiteOption, 
 interface ImportedBuildingSeed {
   slug: string;
   name: string;
+  alternateNames?: string[];
   grade: 'AAA' | 'AA' | 'A';
   certificationPt?: string;
   certificationEn?: string;
@@ -110,6 +111,7 @@ function buildEntry(seed: ImportedBuildingSeed): BuildingDetail {
   return {
     slug: seed.slug,
     name: seed.name,
+    alternateNames: seed.alternateNames,
     listingMode: 'profile',
     profileMetricLabelPt: 'Porte do Empreendimento',
     profileMetricLabelEn: 'Building Scale',
@@ -367,7 +369,8 @@ const batch2Seeds: ImportedBuildingSeed[] = [
   // 3. Birmann 32 (AAA)
   {
     slug: 'birmann-32',
-    name: 'Birmann 32',
+    name: 'Birmann 32 (B32)',
+    alternateNames: ['B32', 'B-32', 'Edifício B32', 'Birmann 32', 'Av. Brigadeiro Faria Lima, 3732'],
     grade: 'AAA',
     certificationPt: 'LEED Platinum · Torre Ícone',
     certificationEn: 'LEED Platinum · Trophy Tower',
@@ -376,16 +379,16 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     postalCode: '04538-132',
     regionPt: 'Faria Lima · Itaim Bibi',
     regionEn: 'Faria Lima · Itaim Bibi',
-    subtitlePt: 'Torre Triple A de 30 pavimentos e 54.000 m² ABL com teatro e praça pública no coração da Faria Lima',
-    subtitleEn: '30-story, 54,000 sqm GLA Triple-A trophy tower featuring an auditorium and public plaza on Faria Lima',
+    subtitlePt: 'Torre Triple A (B32) de 30 pavimentos e 54.000 m² ABL com teatro e praça pública no coração da Faria Lima',
+    subtitleEn: '30-story, 54,000 sqm GLA Triple-A trophy tower (B32) featuring an auditorium and public plaza on Faria Lima',
     areaRangeSummaryPt: '1.950 m² a 2.100 m² por andar',
     areaRangeSummaryEn: '1,950 sqm to 2,100 sqm per floor',
     scaleSummaryPt: '30 pavimentos · 54.000 m² ABL',
     scaleSummaryEn: '30 floors · 54,000 sqm GLA',
-    seoTitlePt: 'Birmann 32 (Faria Lima, 3732) | Octis Real Estate',
-    seoTitleEn: 'Birmann 32 (Faria Lima, 3732) | Octis Real Estate',
-    seoDescriptionPt: 'Ficha técnica do Birmann 32 na Av. Faria Lima, 3732 (Itaim Bibi): torre Triple A com 30 andares, 54.000 m² ABL e lajes de ~2.000 m².',
-    seoDescriptionEn: 'Technical profile of Birmann 32 at Av. Faria Lima, 3732 (Itaim Bibi): 30-story Triple-A tower, 54,000 sqm GLA, ~2,000 sqm floorplates.',
+    seoTitlePt: 'B32 — Birmann 32 (Faria Lima, 3732): Lajes Triple A | Octis',
+    seoTitleEn: 'B32 — Birmann 32 (Faria Lima, 3732): Triple-A Tower | Octis',
+    seoDescriptionPt: 'B32 (Edifício Birmann 32) na Av. Brigadeiro Faria Lima, 3732 (Itaim Bibi): torre Triple A com 30 andares, lajes de ~2.000 m², teatro e ficha técnica.',
+    seoDescriptionEn: 'B32 (Birmann 32) at Av. Brigadeiro Faria Lima, 3732 (Itaim Bibi): 30-story Triple-A tower, 54,000 sqm GLA, ~2,000 sqm floorplates & leasing info.',
     overviewPt: [
       'O Birmann 32 (B32) é um dos edifícios corporativos Triple A mais emblemáticos da Avenida Brigadeiro Faria Lima, combinando 54.000 m² de área locável em 30 pavimentos de 125 metros de altura com uma praça pública ativa e teatro integrado.',
       'As lajes regulares de 1.950 m² a 2.100 m² contam com pé-direito livre de 2,75 m, fachada envidraçada de alta eficiência luminosa e sistemas prediais de última geração, incluindo sprinklers, automação avançada e elevadores de alta velocidade.',
@@ -683,6 +686,7 @@ const batch2Seeds: ImportedBuildingSeed[] = [
   {
     slug: 'santos-2101',
     name: 'Santos 2101 (Jorge Salomão)',
+    alternateNames: ['Alameda Santos, 2101', 'Alameda Santos 2101', 'Edifício Jorge Salomão', 'Edifício Santos 2101'],
     grade: 'A',
     certificationPt: 'Retrofit · LEED Silver',
     certificationEn: 'Retrofitted · LEED Silver',
@@ -697,10 +701,10 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     areaRangeSummaryEn: '558 sqm to 910 sqm per floor',
     scaleSummaryPt: '12 pavimentos · 10.557 m² ABL',
     scaleSummaryEn: '12 floors · 10,557 sqm GLA',
-    seoTitlePt: 'Santos 2101 (Alameda Santos) | Octis Real Estate',
-    seoTitleEn: 'Santos 2101 (Alameda Santos) | Octis Real Estate',
-    seoDescriptionPt: 'Ficha técnica do Edifício Santos 2101 na Alameda Santos, 2101 (Jardim Paulista): 12 andares, 10.557 m² ABL, lajes de 558 a 910 m² e LEED Silver.',
-    seoDescriptionEn: 'Technical profile of Santos 2101 at Alameda Santos, 2101 (Jardim Paulista): 12 floors, 10,557 sqm GLA, 558–910 sqm plates, LEED Silver.',
+    seoTitlePt: 'Alameda Santos 2101 (Ed. Jorge Salomão): Lajes SP | Octis',
+    seoTitleEn: 'Alameda Santos 2101 (Santos 2101): Class A Offices | Octis',
+    seoDescriptionPt: 'Edifício Santos 2101 na Alameda Santos, 2101 (Jardim Paulista): lajes Classe A de 558 a 910 m², LEED Silver e 1 quadra da Paulista. Consulte locação.',
+    seoDescriptionEn: 'Santos 2101 at Alameda Santos, 2101 (Jardim Paulista): Class A floors from 558 to 910 sqm, LEED Silver, one block off Paulista. View specs & leasing.',
     overviewPt: [
       'Situado na Alameda Santos, 2101, em paralelo à Avenida Paulista no Jardim Paulista, o Edifício Santos 2101 (Jorge Salomão) passou por um retrofit abrangente que preservou a racionalidade arquitetônica original e incorporou sistemas prediais contemporâneos.',
       'Com 10.557 m² de área locável distribuídos em 12 pavimentos de 558 m² a 910 m², o prédio conquistou certificação ambiental LEED Silver, unindo conforto térmico, eficiência energética e excelente acesso ao metrô.',
@@ -778,6 +782,7 @@ const batch2Seeds: ImportedBuildingSeed[] = [
   {
     slug: 'infinity-tower',
     name: 'Infinity Tower',
+    alternateNames: ['Edifício Infinity Tower', 'Infinity Tower Itaim Bibi', 'Rua Leopoldo Couto de Magalhães Jr., 700'],
     grade: 'AAA',
     certificationPt: 'Torre Troféu Itaim Bibi',
     certificationEn: 'Itaim Bibi Trophy Tower',
@@ -792,10 +797,10 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     areaRangeSummaryEn: '1,884 sqm to 2,019 sqm per floor',
     scaleSummaryPt: '18 pavimentos · 35.364 m² ABL',
     scaleSummaryEn: '18 floors · 35,364 sqm GLA',
-    seoTitlePt: 'Infinity Tower (Itaim Bibi) | Octis Real Estate',
-    seoTitleEn: 'Infinity Tower (Itaim Bibi) | Octis Real Estate',
-    seoDescriptionPt: 'Ficha técnica do Infinity Tower no Itaim Bibi (Rua Leopoldo Couto de Magalhães Jr., 700): Triple A, 18 andares de ~2.000 m² e 35.364 m² ABL.',
-    seoDescriptionEn: 'Technical profile of Infinity Tower in Itaim Bibi: Triple-A flagship tower with 18 floors of ~2,000 sqm and 35,364 sqm GLA.',
+    seoTitlePt: 'Infinity Tower (Itaim Bibi): Lajes Triple A e Ficha | Octis',
+    seoTitleEn: 'Infinity Tower (Itaim Bibi): Triple-A Office Floors | Octis',
+    seoDescriptionPt: 'Infinity Tower no Itaim Bibi (R. Leopoldo Couto de Magalhães Jr., 700): torre Triple A com lajes de ~2.000 m² e 35.364 m² ABL. Veja ficha e locação.',
+    seoDescriptionEn: 'Infinity Tower in Itaim Bibi (R. Leopoldo Couto de Magalhães Jr., 700): Triple-A flagship with ~2,000 sqm plates & 35,364 sqm GLA. View specs & leasing.',
     overviewPt: [
       'Um dos edifícios mais disputados do eixo Faria Lima / Juscelino Kubitschek, o Infinity Tower está posicionado na Rua Leopoldo Couto de Magalhães Júnior, 700, no miolo financeiro e tecnológico do Itaim Bibi.',
       'A torre Triple A soma 35.363,74 m² de área locável em 18 pavimentos amplos entre 1.884 m² e 2.019 m², reconhecidos pela fachada envidraçada contemporânea, excelente eficiência de planta e padrão institucional escolhido por líderes globais de tecnologia e finanças.',
@@ -1093,6 +1098,7 @@ const batch2Seeds: ImportedBuildingSeed[] = [
   {
     slug: 'eldorado-business-tower',
     name: 'Eldorado Business Tower',
+    alternateNames: ['Av. das Nações Unidas, 8501', 'Eldorado Business Tower Pinheiros'],
     grade: 'AAA',
     certificationPt: 'Classe A+ · Integrado ao Shopping Eldorado',
     certificationEn: 'Class A+ · Connected to Shopping Eldorado',
@@ -1107,10 +1113,10 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     areaRangeSummaryEn: '1,000 sqm to 2,031 sqm per floor',
     scaleSummaryPt: '32 pavimentos · Pé-direito 3,00 m',
     scaleSummaryEn: '32 floors · 3.00 m clear ceiling',
-    seoTitlePt: 'Eldorado Business Tower (Pinheiros) | Octis Real Estate',
-    seoTitleEn: 'Eldorado Business Tower (Pinheiros) | Octis Real Estate',
-    seoDescriptionPt: 'Conheça o Eldorado Business Tower na Av. das Nações Unidas, 8501 (Pinheiros): 32 andares Classe A+, pé-direito 3,00 m e integração ao Shopping Eldorado.',
-    seoDescriptionEn: 'Explore Eldorado Business Tower on Marginal Pinheiros: 32 Class A+ floors, 3.00 m clear ceilings, and direct Shopping Eldorado access.',
+    seoTitlePt: 'Eldorado Business Tower (Pinheiros): Lajes e Ficha | Octis',
+    seoTitleEn: 'Eldorado Business Tower (Pinheiros): Office Floors | Octis',
+    seoDescriptionPt: 'Eldorado Business Tower na Av. das Nações Unidas, 8501 (Pinheiros): 32 andares Classe A+, pé-direito 3 m e acesso ao Shopping Eldorado. Consulte locação.',
+    seoDescriptionEn: 'Eldorado Business Tower at Av. das Nações Unidas, 8501 (Pinheiros): 32 Class A+ floors, 3.00 m ceilings & Shopping Eldorado access. Inquire for leasing.',
     overviewPt: [
       'Integrado diretamente ao complexo do Shopping Eldorado na Avenida das Nações Unidas, 8501, o Eldorado Business Tower é uma das torres corporativas de maior destaque de Pinheiros e da Marginal Pinheiros.',
       'Com 32 pavimentos corporativos, lajes amplas de cerca de 2.031 m² e pé-direito livre diferenciado de 3,00 metros, o edifício combina especificações Classe A+ / Triple A com uma conveniência urbana incomparável: acesso interno a restaurantes, serviços, bancos, academia e estação Hebraica-Rebouças da CPTM.',
@@ -2318,6 +2324,7 @@ const batch2Seeds: ImportedBuildingSeed[] = [
   {
     slug: 'wt-morumbi',
     name: 'WT Morumbi',
+    alternateNames: ['WT Morumbi Brooklin', 'Av. das Nações Unidas, 14261', 'Edifício WT Morumbi'],
     grade: 'AAA',
     certificationPt: 'LEED · Passarelas Suspensas',
     certificationEn: 'LEED · Skybridge Architecture',
@@ -2332,10 +2339,10 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     areaRangeSummaryEn: '750 sqm to 1,850 sqm per floor',
     scaleSummaryPt: '31 pavimentos · 160 mil m² construídos',
     scaleSummaryEn: '31 floors · 160k sqm built complex',
-    seoTitlePt: 'WT Morumbi (Av. Nações Unidas, 14261) | Octis Real Estate',
-    seoTitleEn: 'WT Morumbi (Brooklin / Berrini) | Octis Real Estate',
-    seoDescriptionPt: 'Ficha técnica do WT Morumbi na Av. das Nações Unidas, 14261 (Brooklin): padrão Triple A com diretrizes LEED, 31 andares e lajes de 1.500 a 1.850 m².',
-    seoDescriptionEn: 'Technical profile of WT Morumbi on Marginal Pinheiros: Triple-A LEED-guided 31-story complex with 1,500–1,850 sqm floorplates.',
+    seoTitlePt: 'WT Morumbi (Av. Nações Unidas, 14261): Lajes AAA | Octis',
+    seoTitleEn: 'WT Morumbi (Av. Nações Unidas, 14261): Triple-A | Octis',
+    seoDescriptionPt: 'WT Morumbi na Av. das Nações Unidas, 14261 (Brooklin/Berrini): torre Triple A com 31 andares e lajes de 1.500 a 1.850 m². Veja ficha técnica e locação.',
+    seoDescriptionEn: 'WT Morumbi at Av. das Nações Unidas, 14261 (Brooklin/Berrini): 31-story Triple-A complex with 1,500–1,850 sqm plates. View technical specs & leasing.',
     overviewPt: [
       'Um dos marcos arquitetônicos mais reconhecidos da Marginal Pinheiros, o WT Morumbi soma cerca de 160.000 m² de área construída em padrão Triple A, distinguindo-se pelo grande vão central e pelas alas interligadas por passarelas suspensas.',
       'Projetado sob pré-requisitos de sustentabilidade LEED, o empreendimento conta com 31 pavimentos corporativos e lajes amplas entre 1.500 m² e 1.850 m², divisíveis em ao menos dois conjuntos por andar, abrigando grandes corporações nacionais e multinacionais.',

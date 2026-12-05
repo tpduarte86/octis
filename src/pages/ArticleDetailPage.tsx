@@ -10,18 +10,20 @@ const articleSeoMeta: Record<
   { titlePt: string; titleEn: string; descPt: string; descEn: string }
 > = {
   'quanto-custa-implantar-escritorio-corporativo-2027': {
-    titlePt: 'Quanto Custa um Escritório em 2027? | Octis Real Estate',
-    titleEn: 'Corporate Office Cost in Brazil (2027) | Octis Real Estate',
+    titlePt: 'Quanto Custa Reformar e Montar Escritório em SP? Guia m²',
+    titleEn: 'How Much Does an Office Fit-Out Cost in São Paulo? Guide',
     descPt:
-      'Do custo de reforma por m² ao aluguel da laje corporativa em São Paulo: entenda área BOMA, fit-out, TCO em 5 anos e simule o orçamento de 2027.',
+      'Guia de custos por m² para reformar e implantar escritório corporativo em SP: preços de obra/fit-out, mobiliário, área BOMA e aluguel para 2027.',
     descEn:
-      'From fit-out costs per sqm to São Paulo corporate rent: understand BOMA efficiency, hybrid sizing, 5-year TCO, and simulate your 2027 office budget.',
+      'Per-sqm guide to renovating and building out a corporate office in São Paulo: fit-out CapEx, furniture, BOMA efficiency, and 2027 rent benchmarks.',
   },
   'o-que-e-tenant-representation-guia-completo': {
-    titlePt: 'O que é Tenant Representation? Guia | Octis Real Estate',
-    titleEn: 'What Is Tenant Representation? | Octis Real Estate',
-    descPt: 'Entenda a representação exclusiva de inquilinos, as 4 fases do processo (da estratégia à LOI), test-fit gratuito e atuação em São Paulo e no Brasil.',
-    descEn: 'Learn how exclusive Tenant Representation works across 4 phases—from site search and TCO to competitive LOIs—for offices and warehouses in Brazil.',
+    titlePt: 'O que é Tenant Representation? Como Funciona e Fases | Octis',
+    titleEn: 'What Is Tenant Representation? How It Works & Phases | Octis',
+    descPt:
+      'Guia completo: entenda o que é Tenant Representation, como funciona a representação de ocupantes, quanto custa e as 4 fases até a assinatura da LOI.',
+    descEn:
+      'Complete guide to Tenant Representation: how exclusive occupier representation works, fee structure, and the 4 phases from brief to competitive LOIs.',
   },
   'aumento-abusivo-aluguel-comercial-escritorios-galpoes': {
     titlePt: 'Aumento Abusivo de Aluguel Comercial | Octis Real Estate',
@@ -313,6 +315,39 @@ export function ArticleDetailPage() {
                     </div>
                   </div>
                 )}
+                {/* Contextual Tenant Representation Advisory Banner between Section 1 and Section 2 */}
+                {article.id === 'o-que-e-tenant-representation-guia-completo' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                      <div className="max-w-2xl">
+                        <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                          {language === 'en'
+                            ? 'Exclusive Occupier Advisory • São Paulo & Brazil'
+                            : 'Assessoria Exclusiva ao Ocupante • SP e Brasil'}
+                        </span>
+                        <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                          {language === 'en'
+                            ? 'Looking to Hire a Tenant Representation Desk?'
+                            : 'Precisa Contratar uma Consultoria de Tenant Representation?'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                          {language === 'en'
+                            ? 'Explore our conflict-free occupier representation service for corporate offices and logistics warehouses, including complimentary test-fit, TCO modeling, and LOI negotiation.'
+                            : 'Conheça nossa consultoria de representação de ocupantes sem conflito de interesses para escritórios e galpões: test-fit gratuito, TCO em 5 anos e negociação via LOI.'}
+                        </p>
+                      </div>
+                      <Link
+                        to="/servicos/tenant-representation"
+                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {language === 'en'
+                          ? 'Tenant Representation Service'
+                          : 'Consultoria de Tenant Representation'}{' '}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
               </React.Fragment>
             ))}
           </div>
@@ -378,6 +413,8 @@ export function ArticleDetailPage() {
                 state={
                   article.id === 'como-funciona-sale-and-leaseback'
                     ? { servico: 'sale-and-leaseback' }
+                    : article.id === 'o-que-e-tenant-representation-guia-completo'
+                    ? { servico: 'tenant-representation' }
                     : undefined
                 }
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider transition-colors"
@@ -393,6 +430,15 @@ export function ArticleDetailPage() {
                   {language === 'en'
                     ? 'Sale & Leaseback Checklist & Terms'
                     : 'Ver Requisitos de Sale & Leaseback'}
+                </Link>
+              ) : article.id === 'o-que-e-tenant-representation-guia-completo' ? (
+                <Link
+                  to="/servicos/tenant-representation"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {language === 'en'
+                    ? 'Hire Tenant Representation Advisory'
+                    : 'Consultoria de Tenant Representation'}
                 </Link>
               ) : (
                 <Link

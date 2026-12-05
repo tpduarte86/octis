@@ -128,6 +128,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             '@type': isLogistics ? 'Place' : 'OfficeBuilding',
             '@id': `https://octis.com.br/edificios/${building.slug}#building`,
             name: building.name,
+            ...(building.alternateNames?.length ? { alternateName: building.alternateNames } : {}),
             description: isPt ? building.seoDescriptionPt : building.seoDescriptionEn,
             url: `https://octis.com.br/edificios/${building.slug}`,
             image: building.images
@@ -215,6 +216,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             about: {
               '@type': 'OfficeBuilding',
               name: building.name,
+              ...(building.alternateNames?.length ? { alternateName: building.alternateNames } : {}),
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: building.address,
