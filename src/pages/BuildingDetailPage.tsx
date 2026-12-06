@@ -4,6 +4,7 @@ import {
   ChevronRight,
   ChevronLeft,
   ArrowRight,
+  ArrowUpRight,
   MapPin,
   Building2,
   Check,
@@ -15,10 +16,14 @@ import {
   ChevronDown,
   PhoneCall,
   Calculator,
+  AlertCircle,
+  Loader2,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { getBuildingBySlug, buildingsData } from '../data/buildingsData';
+import { trackLeadEvent } from '../lib/analytics';
+import { submitLead } from '../lib/leadSubmission';
 
 interface BuildingDetailPageProps {
   slug?: string;
@@ -37,6 +42,9 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
   const [imgErrorMap, setImgErrorMap] = useState<Record<string, boolean>>({});
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
 
   if (!building) {
     return <Navigate to="/edificios" replace />;
@@ -48,6 +56,15 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
     building.neighborhood.toLowerCase() === building.city.toLowerCase()
       ? `${building.address} — ${building.city}/${building.state}`
       : `${building.address} — ${building.neighborhood}, ${building.city}/${building.state}`;
+
+  const defaultWhatsappMessage = isLogistics
+    ? isPt
+      ? `Olá, equipe Octis Real Estate! Vi o galpão logístico ${building.name} (${building.city}/${building.state}) no site e gostaria de receber a disponibilidade atualizada e ficha técnica.`
+      : `Hello Octis Real Estate! I saw the logistics park ${building.name} (${building.city}/${building.state}) on your website and would like updated availability and the technical dossier.`
+    : isPt
+      ? `Olá, equipe Octis Real Estate! Vi o edifício ${building.name} (${building.neighborhood}, ${building.city}) no site e gostaria de consultar disponibilidade, plantas e condições.`
+      : `Hello Octis Real Estate! I saw ${building.name} (${building.neighborhood}, ${building.city}) on your website and would like suite availability, floorplans, and leasing terms.`;
+  const buildingWhatsappUrl = `https://wa.me/5511995418189?text=${encodeURIComponent(defaultWhatsappMessage)}`;
 
   const visibleImages =
     mediaTab === 'all'
@@ -69,46 +86,107 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
     setSelectedImageIdx((prev) => (prev === visibleImages.length - 1 ? 0 : prev + 1));
   };
 
-  const handleLeadSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleLeadSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = (formData.get('name') as string)?.trim();
-    const company = (formData.get('company') as string)?.trim();
-    const email = (formData.get('email') as string)?.trim();
-    const phone = (formData.get('phone') as string)?.trim();
-    const suiteSize = (formData.get('suiteSize') as string)?.trim();
-    const fitout = (formData.get('fitout') as string)?.trim();
-    const message = (formData.get('message') as string)?.trim();
+    if (isSubmitting) return;
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = ((formData.get('name') as string) || '').trim();
+    const company = ((formData.get('company') as string) || '').trim();
+    const email = ((formData.get('email') as string) || '').trim().toLowerCase();
+    const phone = ((formData.get('phone') as string) || '').trim();
+    const suiteSize = ((formData.get('suiteSize') as string) || '').trim();
+    const fitout = ((formData.get('fitout') as string) || '').trim();
+    const message = ((formData.get('message') as string) || '').trim();
+    const botcheck = ((formData.get('botcheck') as string) || '').trim();
 
     if (!name || !email || !phone) return;
 
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
+    setSubmitted(false);
 
-    const subject = encodeURIComponent(
-      isProfileOnly
+    const subject = isProfileOnly
+      ? isPt
+        ? `[Informações ${building.name}] Consulta Corporativa — ${company || name}`
+        : `[Building Info ${building.name}] Corporate Inquiry — ${company || name}`
+      : isPt
+        ? `[Locação ${building.name}] Interesse em Conjuntos — ${company || name}`
+        : `[Leasing ${building.name}] Suite Inquiry — ${company || name}`;
+
+    const defaultNotes = isLogistics
+      ? isPt
+        ? 'Gostaria de receber a ficha técnica completa, planta de implantação e agendar visita ao galpão logístico.'
+        : 'Please send the complete technical dossier, siteplan, and schedule a facility tour.'
+      : isProfileOnly
         ? isPt
-          ? `[Informações ${building.name}] Consulta Corporativa — ${company || name}`
-          : `[Building Info ${building.name}] Corporate Inquiry — ${company || name}`
+          ? 'Gostaria de receber a ficha técnica completa, plantas e agendar uma visita ao empreendimento.'
+          : 'Please send the full technical dossier, floorplans, and schedule a site visit.'
         : isPt
-          ? `[Locação ${building.name}] Interesse em Conjuntos — ${company || name}`
-          : `[Leasing ${building.name}] Suite Inquiry — ${company || name}`
-    );
+          ? 'Gostaria de receber disponibilidade atualizada, plantas e agendar visita com estudo de test-fit.'
+          : 'Please send updated suite availability, floorplans, and schedule a site tour.';
 
-    const body = encodeURIComponent(
-      isLogistics
-        ? isPt
-          ? `Galpão de Interesse: ${building.name} (${building.address} — ${building.city}/${building.state})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem de Interesse: ${suiteSize}\nPerfil Operacional: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber a ficha técnica completa, planta de implantação e agendar visita ao galpão logístico.'}\n\n(Enviado pela página do empreendimento na Octis Real Estate)`
-          : `Logistics Facility: ${building.name} (${building.address} — ${building.city}/${building.state})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nOperational Profile: ${fitout}\n\nNotes:\n${message || 'Please send the complete technical dossier, siteplan, and schedule a facility tour.'}\n\n(Sent via Octis Real Estate property page)`
-        : isProfileOnly
-          ? isPt
-            ? `Edifício de Interesse: ${building.name} (${building.address})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem de Interesse: ${suiteSize}\nPerfil de Espaço: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber a ficha técnica completa, plantas e agendar uma visita ao empreendimento.'}\n\n(Enviado pela página do edifício na Octis Real Estate)`
-            : `Building: ${building.name} (${building.address})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nWorkspace Profile: ${fitout}\n\nNotes:\n${message || 'Please send the full technical dossier, floorplans, and schedule a site visit.'}\n\n(Sent via Octis Real Estate building page)`
-          : isPt
-            ? `Edifício de Interesse: ${building.name} (${building.address})\nNome: ${name}\nEmpresa: ${company || '-'}\nE-mail: ${email}\nTelefone/WhatsApp: ${phone}\nMetragem Pretendida: ${suiteSize}\nPreferência de Entrega: ${fitout}\n\nObservações:\n${message || 'Gostaria de receber disponibilidade atualizada, plantas e agendar visita com estudo de test-fit.'}\n\n(Enviado pela página do edifício na Octis Real Estate)`
-            : `Building: ${building.name} (${building.address})\nName: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nTarget Area: ${suiteSize}\nDelivery Preference: ${fitout}\n\nNotes:\n${message || 'Please send updated suite availability, floorplans, and schedule a site tour.'}\n\n(Sent via Octis Real Estate building page)`
-    );
+    const resolvedMessage = message || defaultNotes;
 
-    window.location.href = `mailto:contato@octis.com.br?subject=${subject}&body=${body}`;
+    const whatsappLeadText = isPt
+      ? `Olá, equipe Octis! Acabei de solicitar informações sobre o ${building.name} (${formattedAddress}).\nNome: ${name}${company ? ` (${company})` : ''}\nMetragem: ${suiteSize}\nPerfil: ${fitout}\n${message ? `Obs.: ${message}` : ''}`
+      : `Hello Octis team! I just requested information on ${building.name} (${formattedAddress}).\nName: ${name}${company ? ` (${company})` : ''}\nTarget Area: ${suiteSize}\nProfile: ${fitout}\n${message ? `Notes: ${message}` : ''}`;
+    setLastWhatsappUrl(`https://wa.me/5511995418189?text=${encodeURIComponent(whatsappLeadText)}`);
+
+    const result = await submitLead({
+      source: 'building_inquiry',
+      subject,
+      replyTo: email,
+      botcheck,
+      lead: {
+        name,
+        company,
+        email,
+        phone,
+      },
+      fields: {
+        Empreendimento: `${building.name} (${formattedAddress})`,
+        'Tipo de Ativo': isLogistics ? 'Galpão Logístico' : 'Edifício Corporativo',
+        Nome: name,
+        Empresa: company || '-',
+        'E-mail': email,
+        'Telefone / WhatsApp': phone,
+        'Metragem Pretendida': suiteSize || '-',
+        'Perfil / Entrega': fitout || '-',
+        Observações: resolvedMessage,
+      },
+      metadata: {
+        buildingSlug: building.slug,
+        buildingName: building.name,
+        assetType: isLogistics ? 'logistics' : 'office',
+        listingMode: building.listingMode || 'listing',
+        language,
+      },
+    });
+
+    setIsSubmitting(false);
+
+    if (result.ok) {
+      setSubmitted(true);
+      form.reset();
+      trackLeadEvent({
+        method: 'building_inquiry',
+        mandateType: isLogistics
+          ? 'Locação de Galpão Logístico'
+          : 'Locação Corporativa & Tenant Rep',
+        buildingSlug: building.slug,
+        buildingName: building.name,
+        assetType: isLogistics ? 'logistics' : 'office',
+        deliveryChannel: result.deliveryChannel,
+      });
+    } else {
+      setSubmitError(
+        isPt
+          ? 'Não foi possível enviar sua solicitação agora. Tente novamente ou fale diretamente pelo WhatsApp abaixo.'
+          : 'We could not send your request right now. Please try again or reach us directly on WhatsApp below.'
+      );
+    }
   };
 
   const overview = isPt ? building.overviewPt : building.overviewEn;
@@ -888,7 +966,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             </div>
 
             <a
-              href="https://wa.me/5511995418189"
+              href={buildingWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
@@ -920,17 +998,71 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             </p>
 
             {submitted && (
-              <div className="mb-6 p-4 bg-amber-50/80 border border-amber-200 text-amber-950 text-xs sm:text-sm flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-[#c59b27] shrink-0" />
-                <span>
-                  {isPt
-                    ? 'Solicitação preparada. Caso seu aplicativo de e-mail não abra automaticamente, envie para contato@octis.com.br.'
-                    : 'Your inquiry is ready. If your email client does not open automatically, please write to contato@octis.com.br.'}
-                </span>
+              <div
+                className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm space-y-2.5"
+                role="status"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                  <span>
+                    {isPt
+                      ? `Solicitação enviada com sucesso! Nossa equipe recebeu seu interesse no ${building.name} e retornará em breve.`
+                      : `Request sent successfully! Our advisory team received your inquiry for ${building.name} and will reply shortly.`}
+                  </span>
+                </div>
+                <a
+                  href={lastWhatsappUrl || buildingWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors pl-8"
+                >
+                  <PhoneCall className="w-3.5 h-3.5 text-[#c59b27]" />
+                  {isPt ? 'Prefere agilizar pelo WhatsApp?' : 'Prefer to fast-track on WhatsApp?'}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
+            {submitError && (
+              <div
+                className="mb-6 p-4 bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm space-y-2.5"
+                role="alert"
+              >
+                <div className="flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+                <div className="pl-8 flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider">
+                  <a
+                    href={lastWhatsappUrl || buildingWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#0a1d37] hover:text-[#c59b27]"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-[#c59b27]" />
+                    {isPt ? 'Enviar por WhatsApp' : 'Send via WhatsApp'}
+                  </a>
+                  <a
+                    href="mailto:contato@octis.com.br"
+                    className="text-gray-700 hover:text-[#0a1d37] underline underline-offset-2"
+                  >
+                    contato@octis.com.br
+                  </a>
+                </div>
               </div>
             )}
 
             <form className="space-y-4" onSubmit={handleLeadSubmit}>
+              {/* Honeypot anti-spam field */}
+              <input
+                type="text"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -1120,17 +1252,23 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
 
               <button
                 type="submit"
+                disabled={isSubmitting}
                 data-button-navy="true"
                 style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff' }}
-                className="w-full py-3.5 bg-[#0a1d37] hover:bg-[#122b4f] !text-white text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="w-full py-3.5 bg-[#0a1d37] hover:bg-[#122b4f] disabled:opacity-70 disabled:cursor-not-allowed !text-white text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
               >
-                {isProfileOnly
+                {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                {isSubmitting
                   ? isPt
-                    ? `Solicitar Informações sobre o ${building.name}`
-                    : `Request Information on ${building.name}`
-                  : isPt
-                    ? `Solicitar Disponibilidade no ${building.name}`
-                    : `Request Availability at ${building.name}`}
+                    ? 'Enviando...'
+                    : 'Sending...'
+                  : isProfileOnly
+                    ? isPt
+                      ? `Solicitar Informações sobre o ${building.name}`
+                      : `Request Information on ${building.name}`
+                    : isPt
+                      ? `Solicitar Disponibilidade no ${building.name}`
+                      : `Request Availability at ${building.name}`}
               </button>
             </form>
           </div>

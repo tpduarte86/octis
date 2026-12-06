@@ -47,3 +47,13 @@ export function capturePageView(url: string): void {
     client?.capture('$pageview', { $current_url: url });
   });
 }
+
+export function captureEvent(
+  eventName: string,
+  properties?: Record<string, unknown>
+): void {
+  if (typeof window === 'undefined') return;
+  void initPostHog().then((client) => {
+    client?.capture(eventName, properties);
+  });
+}

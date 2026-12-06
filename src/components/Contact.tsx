@@ -1,16 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Mail, ArrowUpRight, MapPin, Clock, CheckCircle, PhoneCall } from 'lucide-react';
+import {
+  Mail,
+  ArrowUpRight,
+  MapPin,
+  Clock,
+  CheckCircle,
+  PhoneCall,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/content';
 import { trackLeadEvent } from '../lib/analytics';
+import { submitLead } from '../lib/leadSubmission';
 
 export function Contact() {
   const { language } = useLanguage();
+  const isPt = language === 'pt';
   const location = useLocation();
   const t = translations[language].contact;
 
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string>('https://wa.me/5511995418189');
   const [selectedMandate, setSelectedMandate] = useState(t.mandates[0]?.value);
 
   // Sync pre-selected service from router state (clean canonical URL) or legacy query param
@@ -20,15 +34,15 @@ export function Contact() {
     if (!servico) return;
 
     if (servico.includes('cri')) {
-      setSelectedMandate(language === 'en' ? 'CRI Debt Issuance' : 'Emissão de CRI');
+      setSelectedMandate('Emissão de CRI');
     } else if (servico.includes('tenant-representation') || servico.includes('aluguel-comercial')) {
-      setSelectedMandate(language === 'en' ? 'Corporate Leasing & Tenant Rep' : 'Locação Corporativa & Tenant Rep');
+      setSelectedMandate('Locação Corporativa & Tenant Rep');
     } else if (servico.includes('renegociacao')) {
-      setSelectedMandate(language === 'en' ? 'Lease Renegotiation' : 'Renegociação de Contrato de Locação');
+      setSelectedMandate('Renegociação de Contrato de Locação');
     } else if (servico.includes('sale-and-leaseback') || servico.includes('sale-leaseback')) {
       setSelectedMandate('Sale & Leaseback');
     } else if (servico.includes('compra-e-venda')) {
-      setSelectedMandate(language === 'en' ? 'Property Disposition' : 'Venda de Imóvel');
+      setSelectedMandate('Venda de Imóvel');
     } else if (servico.includes('zona-alfandegada') || servico.includes('free-zone')) {
       setSelectedMandate(
         language === 'en'
@@ -36,45 +50,83 @@ export function Contact() {
           : 'Área Industrial Alfandegada (Modelo Free Zone)'
       );
     } else if (servico.includes('socios-investidores') || servico.includes('parcerias')) {
-      setSelectedMandate(
-        language === 'en' ? 'Real Estate Development & Land' : 'Desenvolvimento Imobiliário & Terrenos'
-      );
+      setSelectedMandate('Desenvolvimento Imobiliário & Terrenos');
     }
   }, [language, location.state, location.search]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get('name') as string;
-    const company = formData.get('company') as string;
-    const email = formData.get('email') as string;
-    const phone = formData.get('phone') as string;
-    const mandateType = formData.get('mandateType') as string;
-    const message = formData.get('message') as string;
-    
+    if (isSubmitting) return;
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = ((formData.get('name') as string) || '').trim();
+    const company = ((formData.get('company') as string) || '').trim();
+    const email = ((formData.get('email') as string) || '').trim().toLowerCase();
+    const phone = ((formData.get('phone') as string) || '').trim();
+    const mandateType = ((formData.get('mandateType') as string) || '').trim();
+    const message = ((formData.get('message') as string) || '').trim();
+    const botcheck = ((formData.get('botcheck') as string) || '').trim();
+
     if (!name || !email || !message) return;
 
-    setSubmitted(true);
-    trackLeadEvent({
-      method: 'contact_form',
-      mandateType: mandateType || 'General',
-    });
+    setIsSubmitting(true);
+    setSubmitError(null);
+    setSubmitted(false);
 
-    const subject = encodeURIComponent(
+    const subject =
       language === 'en'
         ? `[Website Inquiry] Interest: ${mandateType || 'General'} - ${company || name}`
-        : `[Contato Site] Interesse: ${mandateType || 'Geral'} - ${company || name}`
-    );
-    const body = encodeURIComponent(
-      language === 'en'
-        ? `Name: ${name}\nCompany/Name: ${company}\nEmail: ${email}\nPhone: ${phone}\nPrimary Interest: ${mandateType}\n\nMessage:\n${message}\n\n(Sent via official website of Octis Real Estate)`
-        : `Nome: ${name}\nEmpresa/Nome: ${company}\nEmail: ${email}\nTelefone: ${phone}\nInteresse Principal: ${mandateType}\n\nMensagem:\n${message}\n\n(Enviado pelo site oficial da Octis Real Estate)`
-    );
+        : `[Contato Site] Interesse: ${mandateType || 'Geral'} - ${company || name}`;
 
-    const mailtoUrl = `mailto:contato@octis.com.br?subject=${subject}&body=${body}`;
-    window.setTimeout(() => {
-      window.location.href = mailtoUrl;
-    }, 150);
+    const whatsappSummary =
+      language === 'en'
+        ? `Hello Octis Real Estate! My name is ${name}${company ? ` (${company})` : ''}. Interest: ${mandateType || 'General'}.\n\n${message}`
+        : `Olá, equipe Octis Real Estate! Meu nome é ${name}${company ? ` (${company})` : ''}. Interesse: ${mandateType || 'Geral'}.\n\n${message}`;
+    setLastWhatsappUrl(`https://wa.me/5511995418189?text=${encodeURIComponent(whatsappSummary)}`);
+
+    const result = await submitLead({
+      source: 'contact_form',
+      subject,
+      replyTo: email,
+      botcheck,
+      lead: {
+        name,
+        company,
+        email,
+        phone,
+      },
+      fields: {
+        Nome: name,
+        Empresa: company || '-',
+        'E-mail': email,
+        'Telefone / WhatsApp': phone || '-',
+        'Interesse Principal': mandateType || 'Geral',
+        Mensagem: message,
+      },
+      metadata: {
+        mandateType: mandateType || 'General',
+        language,
+      },
+    });
+
+    setIsSubmitting(false);
+
+    if (result.ok) {
+      setSubmitted(true);
+      form.reset();
+      trackLeadEvent({
+        method: 'contact_form',
+        mandateType: mandateType || 'General',
+        deliveryChannel: result.deliveryChannel,
+      });
+    } else {
+      setSubmitError(
+        isPt
+          ? 'Não foi possível enviar sua mensagem agora. Tente novamente ou fale diretamente pelo WhatsApp abaixo.'
+          : 'We could not send your message right now. Please try again or reach us directly on WhatsApp below.'
+      );
+    }
   };
 
   return (
@@ -159,13 +211,61 @@ export function Contact() {
           </p>
 
           {submitted && (
-            <div className="mb-6 p-4 bg-amber-50/80 border border-amber-200 text-amber-950 text-sm flex items-center gap-3">
-              <CheckCircle className="w-5 h-5 text-[#c59b27]" shrink-0 />
-              <span>{t.successNotice}</span>
+            <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm space-y-2.5" role="status">
+              <div className="flex items-start gap-3">
+                <CheckCircle className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                <span>{t.successNotice}</span>
+              </div>
+              <a
+                href={lastWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors pl-8"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-[#c59b27]" />
+                {isPt ? 'Prefere agilizar pelo WhatsApp?' : 'Prefer to fast-track on WhatsApp?'}
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+
+          {submitError && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-900 text-sm space-y-2.5" role="alert">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <span>{submitError}</span>
+              </div>
+              <div className="pl-8 flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider">
+                <a
+                  href={lastWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#0a1d37] hover:text-[#c59b27]"
+                >
+                  <PhoneCall className="w-3.5 h-3.5 text-[#c59b27]" />
+                  {isPt ? 'Enviar por WhatsApp' : 'Send via WhatsApp'}
+                </a>
+                <a
+                  href="mailto:contato@octis.com.br"
+                  className="text-gray-700 hover:text-[#0a1d37] underline underline-offset-2"
+                >
+                  contato@octis.com.br
+                </a>
+              </div>
             </div>
           )}
           
           <form className="space-y-4" onSubmit={handleSubmit}>
+            {/* Honeypot anti-spam field */}
+            <input
+              type="text"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs uppercase tracking-wider text-gray-700 mb-1 font-semibold" htmlFor="name">
@@ -259,11 +359,13 @@ export function Contact() {
 
             <button 
               type="submit"
+              disabled={isSubmitting}
               data-button-navy="true"
               style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff' }}
-              className="w-full bg-[#0a1d37] hover:bg-[#122b4f] !text-white text-white py-3.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+              className="w-full bg-[#0a1d37] hover:bg-[#122b4f] disabled:opacity-70 disabled:cursor-not-allowed !text-white text-white py-3.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              {t.submitBtn}
+              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              {isSubmitting ? (isPt ? 'Enviando...' : 'Sending...') : t.submitBtn}
             </button>
           </form>
         </div>

@@ -1,3 +1,5 @@
+import { captureEvent } from './posthog';
+
 export const GA_MEASUREMENT_ID = 'G-YP4FJP88RB';
 
 declare global {
@@ -18,41 +20,65 @@ function getGtag(): ((...args: unknown[]) => void) | null {
   return window.gtag;
 }
 
-export type LeadMethod = 'whatsapp' | 'email' | 'contact_form';
+export type LeadMethod =
+  | 'whatsapp'
+  | 'email'
+  | 'contact_form'
+  | 'building_inquiry'
+  | 'office_simulator';
 
 export interface LeadTrackingParams {
   method: LeadMethod;
   pagePath?: string;
   linkUrl?: string;
   mandateType?: string;
+  buildingSlug?: string;
+  buildingName?: string;
+  assetType?: 'office' | 'logistics';
+  deliveryChannel?: string;
 }
 
 /**
- * Fires the GA4 `qualify_lead` key event using sendBeacon transport so
- * outbound mobile handoffs (WhatsApp / mailto) are delivered reliably.
+ * Fires the `qualify_lead` conversion event to both GA4 (using sendBeacon
+ * transport for mobile handoff reliability) and PostHog.
  */
 export function trackLeadEvent({
   method,
   pagePath,
   linkUrl,
   mandateType,
+  buildingSlug,
+  buildingName,
+  assetType,
+  deliveryChannel,
 }: LeadTrackingParams): void {
-  const gtag = getGtag();
-  if (!gtag) return;
-
   const resolvedPath =
     pagePath || (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const pageTitle = typeof document !== 'undefined' ? document.title : '';
 
-  gtag('event', 'qualify_lead', {
-    send_to: GA_MEASUREMENT_ID,
-    transport_type: 'beacon',
+  const sharedParams: Record<string, string> = {
     method,
     lead_channel: method,
     page_path: resolvedPath,
-    page_title: typeof document !== 'undefined' ? document.title : '',
+    page_title: pageTitle,
     ...(linkUrl ? { link_url: linkUrl } : {}),
     ...(mandateType ? { mandate_type: mandateType } : {}),
-  });
+    ...(buildingSlug ? { building_slug: buildingSlug } : {}),
+    ...(buildingName ? { building_name: buildingName } : {}),
+    ...(assetType ? { asset_type: assetType } : {}),
+    ...(deliveryChannel ? { delivery_channel: deliveryChannel } : {}),
+  };
+
+  const gtag = getGtag();
+  if (gtag) {
+    gtag('event', 'qualify_lead', {
+      send_to: GA_MEASUREMENT_ID,
+      transport_type: 'beacon',
+      ...sharedParams,
+    });
+  }
+
+  captureEvent('qualify_lead', sharedParams);
 }
 
 /**

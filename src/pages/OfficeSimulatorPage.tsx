@@ -19,6 +19,8 @@ import {
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { buildingsData, type BuildingDetail } from '../data/buildingsData';
+import { trackLeadEvent } from '../lib/analytics';
+import { submitLead } from '../lib/leadSubmission';
 import {
   BUILDING_STANDARDS,
   DEFAULT_BOMA_EFFICIENCY_PCT,
@@ -53,9 +55,6 @@ import {
   type SimulationResult,
 } from '../data/officeSimulatorData';
 
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const DEFAULT_WEB3FORMS_PUBLIC_KEY = 'ba233828-7eb6-4308-89d2-daaa5f56ab08';
-const SERVER_LEAD_ENDPOINT = '/api/simulator-lead';
 const PEOPLE_PRESETS = [30, 80, 150, 300, 500];
 const HYBRID_PRESETS = [60, 70, 80, 100];
 const BOMA_EFFICIENCY_PRESETS = [65, 70, 75, 80, 100];
@@ -365,132 +364,45 @@ export function OfficeSimulatorPage() {
       emailFields['Custo Mensal Efetivo / Pessoa (B)'] = `${formatBRL(resultB.monthlyCostPerPerson, 'pt')}/mês`;
     }
 
-    const envVars =
-      (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-    const web3FormsKey = envVars.VITE_WEB3FORMS_ACCESS_KEY?.trim() || DEFAULT_WEB3FORMS_PUBLIC_KEY;
-    const webhookUrl = envVars.VITE_LEAD_WEBHOOK_URL?.trim();
+    const deliveryResult = await submitLead({
+      source: 'office_simulator',
+      subject: emailSubject,
+      replyTo: trimmedEmail,
+      lead: {
+        name: trimmedName,
+        company: trimmedCompany,
+        email: trimmedEmail,
+        phone: trimmedPhone,
+      },
+      fields: emailFields,
+      metadata: {
+        source: 'octis-office-cost-simulator',
+        scenarioA: {
+          region: regionA.namePt,
+          buildingStandard,
+          officeStandard,
+          fitoutStandard,
+          ...resultA,
+        },
+        scenarioB:
+          compareEnabled && resultB
+            ? {
+                region: regionB.namePt,
+                buildingStandard: buildingBStandard,
+                ...resultB,
+              }
+            : null,
+      },
+    });
 
-    const deliveryTasks: Promise<void>[] = [];
-
-    // 1. Primary direct delivery via Web3Forms (public client-side access key, FormData = zero CORS preflight)
-    if (web3FormsKey) {
-      const formData = new FormData();
-      formData.append('access_key', web3FormsKey);
-      formData.append('subject', emailSubject);
-      formData.append('from_name', `${trimmedName} (${trimmedCompany})`);
-      formData.append('name', trimmedName);
-      formData.append('email', trimmedEmail);
-      formData.append('replyto', trimmedEmail);
-      Object.entries(emailFields).forEach(([key, value]) => {
-        if (key !== 'Nome' && key !== 'E-mail Corporativo') {
-          formData.append(key, value);
-        }
+    if (deliveryResult.ok) {
+      trackLeadEvent({
+        method: 'office_simulator',
+        mandateType: `Simulador Escritório SP — ${regionA.namePt} (${buildingStandard})`,
+        assetType: 'office',
+        deliveryChannel: deliveryResult.deliveryChannel,
       });
-
-      deliveryTasks.push(
-        fetch(WEB3FORMS_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-          },
-          body: formData,
-        })
-          .then(async (res) => {
-            if (!res.ok) {
-              throw new Error(`Web3Forms HTTP ${res.status}`);
-            }
-          })
-          .catch(() => {
-            // Secondary fallback to Cloudflare Pages Function if configured
-            return fetch(SERVER_LEAD_ENDPOINT, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json',
-              },
-              body: JSON.stringify({
-                subject: emailSubject,
-                replyTo: trimmedEmail,
-                lead: {
-                  name: trimmedName,
-                  company: trimmedCompany,
-                  email: trimmedEmail,
-                  phone: trimmedPhone,
-                },
-                fields: emailFields,
-              }),
-            })
-              .then(() => undefined)
-              .catch(() => undefined);
-          })
-      );
-    } else {
-      // 2. Server-side Cloudflare Pages Function (/api/simulator-lead) using Resend, Web3Forms, or webhook
-      deliveryTasks.push(
-        fetch(SERVER_LEAD_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            subject: emailSubject,
-            replyTo: trimmedEmail,
-            lead: {
-              name: trimmedName,
-              company: trimmedCompany,
-              email: trimmedEmail,
-              phone: trimmedPhone,
-            },
-            fields: emailFields,
-          }),
-        })
-          .then(() => undefined)
-          .catch(() => undefined)
-      );
     }
-
-    // 3. Optional extra webhook capture (Formspree, Make, Zapier, n8n, Google Apps Script)
-    if (webhookUrl && webhookUrl.startsWith('https://')) {
-      deliveryTasks.push(
-        fetch(webhookUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            source: 'octis-office-cost-simulator',
-            subject: emailSubject,
-            email: trimmedEmail,
-            lead: unlockedLead,
-            fields: emailFields,
-            scenarioA: {
-              region: regionA.namePt,
-              buildingStandard,
-              officeStandard,
-              fitoutStandard,
-              ...resultA,
-            },
-            scenarioB:
-              compareEnabled && resultB
-                ? {
-                    region: regionB.namePt,
-                    buildingStandard: buildingBStandard,
-                    ...resultB,
-                  }
-                : null,
-          }),
-        })
-          .then(() => undefined)
-          .catch(() => undefined)
-      );
-    }
-
-    await Promise.race([
-      Promise.allSettled(deliveryTasks),
-      new Promise<void>((resolve) => window.setTimeout(resolve, 2500)),
-    ]);
 
     setLead(unlockedLead);
     setIsSubmitting(false);
