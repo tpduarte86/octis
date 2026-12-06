@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { capturePageView } from '../lib/posthog';
-import { trackGaPageView, trackLeadEvent } from '../lib/analytics';
+import { trackLeadEvent } from '../lib/analytics';
 
 export function PostHogPageView() {
   const location = useLocation();
   const lastTrackedUrl = useRef<string | null>(null);
-  const isFirstGaLoad = useRef(true);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -14,20 +13,6 @@ export function PostHogPageView() {
     if (lastTrackedUrl.current === currentUrl) return;
     lastTrackedUrl.current = currentUrl;
     capturePageView(currentUrl);
-
-    // GTM-MFLVBM43 already dispatches the initial page_view on document load.
-    // On subsequent SPA navigations, wait briefly so lazy chunks + SEOHead update document.title.
-    if (isFirstGaLoad.current) {
-      isFirstGaLoad.current = false;
-      return;
-    }
-
-    const pagePath = `${location.pathname}${location.search}`;
-    const timer = window.setTimeout(() => {
-      trackGaPageView(window.location.href, pagePath);
-    }, 200);
-
-    return () => window.clearTimeout(timer);
   }, [location.pathname, location.search, location.hash]);
 
   // Global delegated click tracking for WhatsApp and mailto links across all pages
