@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Mail, ArrowUpRight, MapPin, Clock, CheckCircle, PhoneCall } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/content';
+import { trackLeadEvent } from '../lib/analytics';
 
 export function Contact() {
   const { language } = useLanguage();
@@ -54,6 +55,10 @@ export function Contact() {
     if (!name || !email || !message) return;
 
     setSubmitted(true);
+    trackLeadEvent({
+      method: 'contact_form',
+      mandateType: mandateType || 'General',
+    });
 
     const subject = encodeURIComponent(
       language === 'en'
@@ -65,8 +70,11 @@ export function Contact() {
         ? `Name: ${name}\nCompany/Name: ${company}\nEmail: ${email}\nPhone: ${phone}\nPrimary Interest: ${mandateType}\n\nMessage:\n${message}\n\n(Sent via official website of Octis Real Estate)`
         : `Nome: ${name}\nEmpresa/Nome: ${company}\nEmail: ${email}\nTelefone: ${phone}\nInteresse Principal: ${mandateType}\n\nMensagem:\n${message}\n\n(Enviado pelo site oficial da Octis Real Estate)`
     );
-    
-    window.location.href = `mailto:contato@octis.com.br?subject=${subject}&body=${body}`;
+
+    const mailtoUrl = `mailto:contato@octis.com.br?subject=${subject}&body=${body}`;
+    window.setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, 150);
   };
 
   return (
