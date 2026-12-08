@@ -555,12 +555,12 @@ export const corridorsData: CorridorHub[] = [
     h1HighlightPt: 'Cajamar e Eixo Anhanguera–Bandeirantes',
     h1MainEn: 'Rent a Logistics Warehouse in',
     h1HighlightEn: 'Cajamar & Anhanguera–Bandeirantes',
-    seoTitlePt: 'Alugar Galpão Logístico em Cajamar (SP): Condomínios AAA | Octis',
-    seoTitleEn: 'Rent a Logistics Warehouse in Cajamar, SP | Octis Real Estate',
+    seoTitlePt: 'Alugar Galpão Logístico em Cajamar (SP) — Módulos AAA | Octis',
+    seoTitleEn: 'Rent a Logistics Warehouse in Cajamar, SP — Class AAA | Octis',
     seoDescriptionPt:
-      'Alugue galpão logístico e centro de distribuição em Cajamar (SP) na Rod. Anhanguera e Bandeirantes: DCC Cajamar, condomínios AAA, pé-direito 12 m e negociação via Tenant Rep.',
+      'Alugue galpão logístico em Cajamar (R$ 26–36/m², módulos de 1.500 a 50.000 m²) na Anhanguera e Bandeirantes. Condomínios AAA, pé-direito 12 m e Tenant Rep.',
     seoDescriptionEn:
-      'Lease Class-A logistics warehouses and fulfillment centers in Cajamar (São Paulo) on Anhanguera & Bandeirantes highways with occupier-only representation.',
+      'Lease Class-A logistics warehouses (1,500–50,000 sqm, R$ 26–36/sqm) in Cajamar on Anhanguera & Bandeirantes highways with occupier-only representation.',
     introPt:
       'Cajamar é o maior polo de centros de distribuição e e-commerce do Brasil, posicionado no raio de 30 km da capital paulista com saída direta para as rodovias Anhanguera (SP-330), Bandeirantes (SP-348) e Rodoanel Mário Covas. A Octis representa exclusivamente o ocupante na busca e negociação de módulos AAA e operações Built-to-Suit na região.',
     introEn:
@@ -650,12 +650,12 @@ export const corridorsData: CorridorHub[] = [
     h1HighlightPt: 'Guarulhos (Dutra, Fernão Dias e Aeroporto GRU)',
     h1MainEn: 'Rent a Logistics Warehouse in',
     h1HighlightEn: 'Guarulhos (Dutra, Fernão Dias & GRU Airport)',
-    seoTitlePt: 'Alugar Galpão Logístico em Guarulhos (SP): Dutra e GRU | Octis',
-    seoTitleEn: 'Rent a Logistics Warehouse in Guarulhos, SP | Octis Real Estate',
+    seoTitlePt: 'Alugar Galpão Logístico em Guarulhos (SP) — Dutra e GRU | Octis',
+    seoTitleEn: 'Rent a Logistics Warehouse in Guarulhos, SP — Dutra & GRU | Octis',
     seoDescriptionPt:
-      'Alugue galpão logístico e industrial em Guarulhos (SP) junto à Rod. Presidente Dutra, Fernão Dias, Ayrton Senna e Aeroporto Internacional GRU. Assessoria exclusiva ao ocupante.',
+      'Alugue galpão logístico AAA em Guarulhos (R$ 29–42/m², pé-direito 12 m) junto à Dutra, Fernão Dias e Aeroporto GRU. Consultoria gratuita ao inquilino.',
     seoDescriptionEn:
-      'Lease Class-A logistics and last-mile warehouses in Guarulhos (São Paulo) near Dutra, Fernão Dias, Ayrton Senna highways, and GRU International Airport.',
+      'Lease Class-A logistics and last-mile warehouses in Guarulhos (R$ 29–42/sqm, 12 m clear) near Dutra, Fernão Dias, and GRU Airport. Occupier-only advisory.',
     introPt:
       'Guarulhos é o hub estratégico para operações de carga aérea, última milha (last-mile) na Zona Norte/Leste de São Paulo e distribuição no eixo Rio–São Paulo (Rod. Presidente Dutra) e Minas Gerais (Rod. Fernão Dias). A Octis mapeia condomínios AAA e galpões prontos com assessoria exclusiva ao ocupante.',
     introEn:
@@ -743,12 +743,12 @@ export const corridorsData: CorridorHub[] = [
     h1HighlightPt: 'Extrema (MG) — Rodovia Fernão Dias',
     h1MainEn: 'Rent a Logistics Warehouse in',
     h1HighlightEn: 'Extrema (MG) — Fernão Dias Corridor',
-    seoTitlePt: 'Alugar Galpão Logístico em Extrema (MG): Condomínios AAA | Octis',
-    seoTitleEn: 'Rent a Logistics Warehouse in Extrema, MG | Octis Real Estate',
+    seoTitlePt: 'Alugar Galpão Logístico em Extrema (MG) — Módulos AAA | Octis',
+    seoTitleEn: 'Rent a Logistics Warehouse in Extrema, MG — Class AAA | Octis',
     seoDescriptionPt:
-      'Alugue galpão logístico em Extrema (MG) na Rod. Fernão Dias a ~100 km de São Paulo: condomínios AAA, eficiência tributária de ICMS e assessoria exclusiva ao ocupante.',
+      'Alugue galpão logístico em Extrema (MG) a ~100 km de SP (R$ 22–30/m²): condomínios AAA na Fernão Dias, benefício fiscal de ICMS e assessoria sem conflito.',
     seoDescriptionEn:
-      'Lease Class-A logistics warehouses in Extrema (Minas Gerais) on Fernão Dias Highway ~100 km from São Paulo: tax efficiency and occupier-only representation.',
+      'Lease Class-A logistics warehouses in Extrema (R$ 22–30/sqm) on Fernão Dias ~100 km from São Paulo with ICMS tax efficiency and occupier-only representation.',
     introPt:
       'Localizada na divisa de Minas Gerais com São Paulo, às margens da Rodovia Fernão Dias (BR-381) e a cerca de 100 km da capital paulista, Extrema consolidou-se como o principal polo de distribuição nacional para operações de e-commerce, importadores e indústria que combinam eficiência tributária (ICMS/MG) com entrega ágil para São Paulo e Sudeste.',
     introEn:
@@ -829,4 +829,69 @@ export const corridorsData: CorridorHub[] = [
 
 export function getCorridorBySlug(slug: string): CorridorHub | undefined {
   return corridorsData.find((c) => c.slug === slug);
+}
+
+const NEIGHBORHOOD_TO_CORRIDOR: Record<string, string> = {
+  'faria lima': 'alugar-escritorio-faria-lima',
+  pinheiros: 'alugar-escritorio-faria-lima',
+  'jardim paulistano': 'alugar-escritorio-faria-lima',
+  'butantã': 'alugar-escritorio-faria-lima',
+  'vila leopoldina': 'alugar-escritorio-faria-lima',
+  'itaim bibi': 'alugar-escritorio-itaim-bibi',
+  itaim: 'alugar-escritorio-itaim-bibi',
+  'vila olímpia': 'alugar-escritorio-vila-olimpia',
+  'vila olimpia': 'alugar-escritorio-vila-olimpia',
+  'bela vista': 'alugar-escritorio-paulista-jardins',
+  'jardim paulista': 'alugar-escritorio-paulista-jardins',
+  'jardim europa': 'alugar-escritorio-paulista-jardins',
+  'cerqueira césar': 'alugar-escritorio-paulista-jardins',
+  'cerqueira cesar': 'alugar-escritorio-paulista-jardins',
+  'consolação': 'alugar-escritorio-paulista-jardins',
+  paulista: 'alugar-escritorio-paulista-jardins',
+  jardins: 'alugar-escritorio-paulista-jardins',
+  berrini: 'alugar-escritorio-berrini-chucri-zaidan',
+  'cidade monções': 'alugar-escritorio-berrini-chucri-zaidan',
+  brooklin: 'alugar-escritorio-berrini-chucri-zaidan',
+  'vila cordeiro': 'alugar-escritorio-berrini-chucri-zaidan',
+  'jardim das acácias': 'alugar-escritorio-berrini-chucri-zaidan',
+  'chácara santo antônio': 'alugar-escritorio-berrini-chucri-zaidan',
+  'santo amaro': 'alugar-escritorio-berrini-chucri-zaidan',
+  'campo belo': 'alugar-escritorio-berrini-chucri-zaidan',
+  morumbi: 'alugar-escritorio-berrini-chucri-zaidan',
+  'cidade jardim': 'alugar-escritorio-berrini-chucri-zaidan',
+};
+
+export function getCorridorForBuilding(building: {
+  slug: string;
+  assetType?: 'office' | 'logistics';
+  neighborhood: string;
+  city: string;
+}): CorridorHub | undefined {
+  const category = building.assetType === 'logistics' ? 'logistics' : 'office';
+  const sameCategory = corridorsData.filter((c) => c.category === category);
+
+  // 1. Direct featured slug match
+  const bySlug = sameCategory.find((c) => c.featuredSlugs.includes(building.slug));
+  if (bySlug) return bySlug;
+
+  // 2. Direct matchNeighborhoods / matchCities match
+  const nbLower = building.neighborhood.trim().toLowerCase();
+  const cityLower = building.city.trim().toLowerCase();
+
+  const byAttr = sameCategory.find(
+    (c) =>
+      c.matchNeighborhoods?.some((n) => n.toLowerCase() === nbLower) ||
+      c.matchCities?.some((ct) => ct.toLowerCase() === cityLower)
+  );
+  if (byAttr) return byAttr;
+
+  // 3. Secondary neighborhood-to-corridor mapping for SP office towers
+  if (category === 'office') {
+    const mappedSlug = NEIGHBORHOOD_TO_CORRIDOR[nbLower];
+    if (mappedSlug) {
+      return sameCategory.find((c) => c.slug === mappedSlug);
+    }
+  }
+
+  return undefined;
 }

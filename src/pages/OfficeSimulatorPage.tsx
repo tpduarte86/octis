@@ -662,10 +662,10 @@ export function OfficeSimulatorPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900 print:pt-0 print:min-h-0">
       <SEOHead
-        titlePt="Simulador de Custo de Escritório SP (m², Obra e TCO) | Octis"
-        titleEn="São Paulo Office Cost Simulator (Rent, Fit-Out & TCO) | Octis"
-        descriptionPt="Calcule em 1 minuto quanto custa montar um escritório em SP: aluguel por m² (Faria Lima, Paulista, Berrini), custo de reforma/fit-out e TCO em 5 anos."
-        descriptionEn="Estimate corporate office costs in São Paulo in 1 minute: BOMA rent per sqm (Faria Lima, Paulista, Berrini), fit-out CapEx, and 5-year TCO."
+        titlePt="Simulador de Escritório SP: Calcule Aluguel, Obra e TCO | Octis"
+        titleEn="São Paulo Office Cost Calculator: Rent, Fit-Out & TCO | Octis"
+        descriptionPt="Calculadora online gratuita para dimensionar escritório em SP: metragem BOMA, aluguel por bairro (Faria Lima, Paulista, Berrini), obra turnkey e TCO em 5 anos."
+        descriptionEn="Free interactive São Paulo office cost calculator: size BOMA area, compare district rent (Faria Lima, Paulista, Berrini), turnkey fit-out CapEx & 5-year TCO."
         path="/simulador-escritorio"
         schemaJson={schemaJson}
       />

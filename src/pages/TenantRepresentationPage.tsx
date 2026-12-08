@@ -395,10 +395,10 @@ export function TenantRepresentationPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Consultoria de Tenant Representation em SP | Octis Real Estate"
-        titleEn="Tenant Representation Advisory in São Paulo | Octis Real Estate"
-        descriptionPt="Contrate Tenant Representation e representação de ocupantes sem conflito de interesses em SP e Brasil: test-fit gratuito, TCO e negociação via LOI."
-        descriptionEn="Hire exclusive Tenant Representation in Brazil for offices and warehouses: conflict-free negotiation, complimentary test-fit, LOIs, and TCO analysis."
+        titlePt="Contratar Tenant Representation em SP — Escritórios e Galpões | Octis"
+        titleEn="Hire Tenant Representation in São Paulo & Brazil | Octis"
+        descriptionPt="Consultoria exclusiva de Tenant Representation em SP e Brasil: buscamos lajes e galpões sem conflito com proprietários, com test-fit gratuito, TCO e LOI."
+        descriptionEn="Hire exclusive Tenant Representation in Brazil for offices and warehouses: conflict-free negotiation, complimentary test-fit, LOIs, and 5-year TCO analysis."
         path="/servicos/tenant-representation"
         schemaJson={schemaJson}
       />

@@ -118,10 +118,10 @@ export function OfficeLeasingPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Alugar Escritório e Imóvel Corporativo SP | Octis Real Estate"
-        titleEn="Rent Office Space in São Paulo | Octis Real Estate"
-        descriptionPt="Quer alugar escritório ou imóvel corporativo em São Paulo? Veja regiões, lajes prontas, test-fit gratuito e negociação sem conflito de interesses."
-        descriptionEn="Looking to rent an office or corporate building in São Paulo? Compare submarkets, floorplates, free test-fits, and conflict-free lease advisory."
+        titlePt="Alugar Escritório em São Paulo — Lajes Prontas e AAA | Octis"
+        titleEn="Rent Office Space in São Paulo — Class A & AAA | Octis"
+        descriptionPt="Alugue lajes corporativas e conjuntos prontos na Faria Lima, Itaim, Vila Olímpia, Paulista e Berrini. Comparativo de m², test-fit gratuito e Tenant Rep."
+        descriptionEn="Lease corporate floorplates and turnkey suites in Faria Lima, Itaim, Vila Olímpia, Paulista & Berrini with sqm comps, free test-fits, and conflict-free Tenant Rep."
         path="/alugar-escritorio-sao-paulo"
         schemaJson={schemaJson}
       />

@@ -54,9 +54,9 @@ export const servicesData: ServiceDetail[] = [
     titleEn: 'Real Estate Funding & Receivables Monetization (CRI)',
     shortTitlePt: 'Funding & Emissão de CRI',
     shortTitleEn: 'CRI Funding & Debt',
-    seoTitlePt: 'Funding Imobiliário e CRI | Octis Real Estate',
-    seoTitleEn: 'CRI Debt Funding & Receivables | Octis Real Estate',
-    seoDescriptionPt: 'Conectamos incorporadoras e proprietários a securitizadoras para financiar obras e antecipar recebíveis de aluguel ou vendas via CRI.',
+    seoTitlePt: 'CRI Imobiliário: Emissão de CRI para Obras e Recebíveis | Octis',
+    seoTitleEn: 'Real Estate CRI Funding & Receivables Securitization | Octis',
+    seoDescriptionPt: 'Estruture CRI imobiliário via securitizadoras para financiar obras, loteamentos ou antecipar recebíveis de aluguel. Assessoria completa em todo o Brasil.',
     seoDescriptionEn: 'Connect property owners and developers directly to securitization firms for CRI construction debt and rental receivables monetization in Brazil.',
     heroLeadPt:
       'A Octis Real Estate não é uma securitizadora emissora: conectamos incorporadoras, loteadoras e proprietários diretamente às principais securitizadoras e fundos imobiliários do Brasil. Estruturamos operações de Certificados de Recebíveis Imobiliários (CRI) tanto para financiar obras residenciais, galpões e loteamentos quanto para proprietários de imóveis prontos com contratos de aluguel em andamento gerarem caixa imediato antecipando recebíveis futuros.',

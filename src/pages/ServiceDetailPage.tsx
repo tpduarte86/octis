@@ -475,6 +475,24 @@ export function ServiceDetailPage({ slug: propSlug }: ServiceDetailPageProps) {
               {isPt ? 'Conversar via WhatsApp' : 'Contact via WhatsApp'}
             </a>
           </div>
+          {service.slug === 'compra-e-venda-de-imoveis' && (
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-300">
+              <span>{isPt ? 'Prefere levantar capital sem vender o ativo?' : 'Prefer to raise capital without divesting?'}</span>
+              <Link
+                to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
+                className="text-[#c59b27] hover:text-white font-semibold underline underline-offset-4 transition-colors"
+              >
+                {isPt ? 'Emissão de CRI Imobiliário' : 'Real Estate CRI Debt Issuance'}
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                to="/servicos/sale-and-leaseback"
+                className="text-[#c59b27] hover:text-white font-semibold underline underline-offset-4 transition-colors"
+              >
+                Sale &amp; Leaseback
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

@@ -10,12 +10,12 @@ const articleSeoMeta: Record<
   { titlePt: string; titleEn: string; descPt: string; descEn: string }
 > = {
   'quanto-custa-implantar-escritorio-corporativo-2027': {
-    titlePt: 'Quanto Custa Reformar e Montar Escritório em SP? Guia m²',
-    titleEn: 'How Much Does an Office Fit-Out Cost in São Paulo? Guide',
+    titlePt: 'Preço de Reforma de Escritório por m² em SP (Guia 2027) | Octis',
+    titleEn: 'Office Renovation & Fit-Out Cost per sqm in SP (2027 Guide)',
     descPt:
-      'Guia de custos por m² para reformar e implantar escritório corporativo em SP: preços de obra/fit-out, mobiliário, área BOMA e aluguel para 2027.',
+      'Quanto custa reformar e implantar escritório corporativo em SP (100 m² a 1.000 m²): tabela de preço por m² de obra, mobiliário, TI e aluguel para 2027.',
     descEn:
-      'Per-sqm guide to renovating and building out a corporate office in São Paulo: fit-out CapEx, furniture, BOMA efficiency, and 2027 rent benchmarks.',
+      'Per-sqm pricing table for corporate office fit-out and renovation in São Paulo (100–1,000 sqm): civil works, furniture, IT, BOMA efficiency & 2027 benchmarks.',
   },
   'o-que-e-tenant-representation-guia-completo': {
     titlePt: 'O que é Tenant Representation? Como Funciona e Fases | Octis',

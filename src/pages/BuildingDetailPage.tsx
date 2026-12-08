@@ -22,6 +22,7 @@ import {
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { getBuildingBySlug, buildingsData } from '../data/buildingsData';
+import { getCorridorForBuilding } from '../data/corridorsData';
 import { trackLeadEvent } from '../lib/analytics';
 import { submitLead } from '../lib/leadSubmission';
 
@@ -197,6 +198,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
   const hasFloorplans = building.images.some((img) => img.category === 'floorplan');
 
   const otherBuildings = buildingsData.filter((b) => b.slug !== building.slug);
+  const matchedCorridor = getCorridorForBuilding(building);
 
   const schemaJson = isProfileOnly
     ? {
@@ -1320,48 +1322,83 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
         </div>
       </section>
 
-      {/* Footer Strip: Directory & Related Buildings */}
+      {/* Footer Strip: Corridor Hub Reverse-Interlinking & Directory */}
       <section className="py-12 bg-[#f8fafc]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
             <span className="text-xs uppercase tracking-wider text-gray-500 font-semibold block mb-1">
-              {isLogistics
+              {matchedCorridor
                 ? isPt
-                  ? 'Portfólio Logístico & Tenant Rep'
-                  : 'Logistics Portfolio & Tenant Rep'
-                : isPt
-                  ? 'Portfólio Corporativo & Tenant Rep'
-                  : 'Corporate Portfolio & Tenant Rep'}
+                  ? `Corredor ${matchedCorridor.namePt} • Tenant Representation`
+                  : `${matchedCorridor.nameEn} Corridor • Tenant Representation`
+                : isLogistics
+                  ? isPt
+                    ? 'Portfólio Logístico & Tenant Rep'
+                    : 'Logistics Portfolio & Tenant Rep'
+                  : isPt
+                    ? 'Portfólio Corporativo & Tenant Rep'
+                    : 'Corporate Portfolio & Tenant Rep'}
             </span>
             <p className="text-sm text-gray-700 font-light">
-              {isLogistics
-                ? isPt
-                  ? 'Explore outros galpões logísticos Triple A e condomínios mapeados pela Octis na Grande São Paulo.'
-                  : 'Explore other Triple-A logistics warehouses and parks profiled by Octis across Greater São Paulo.'
-                : otherBuildings.length > 0
+              {matchedCorridor
+                ? isLogistics
                   ? isPt
-                    ? 'Explore outros edifícios corporativos mapeados pela Octis em São Paulo.'
-                    : 'Explore other corporate office buildings profiled by Octis in São Paulo.'
+                    ? `Compare outros condomínios logísticos disponíveis no ${matchedCorridor.namePt} ou veja todo o portfólio de galpões AAA.`
+                    : `Compare other Class-A logistics parks in ${matchedCorridor.nameEn} or explore our full warehouse portfolio.`
                   : isPt
-                    ? 'Buscando outras lajes corporativas na Faria Lima, Itaim, Paulista ou Berrini?'
-                    : 'Looking for additional floorplates in Faria Lima, Itaim, Paulista, or Berrini?'}
+                    ? `Compare outras lajes corporativas para alugar em ${matchedCorridor.namePt} ou simule o custo total de ocupação em São Paulo.`
+                    : `Compare other corporate floorplates for lease in ${matchedCorridor.nameEn} or estimate 5-year office TCO in São Paulo.`
+                : isLogistics
+                  ? isPt
+                    ? 'Explore outros galpões logísticos Triple A e condomínios mapeados pela Octis na Grande São Paulo e Brasil.'
+                    : 'Explore other Triple-A logistics warehouses and parks profiled by Octis across Greater São Paulo and Brazil.'
+                  : otherBuildings.length > 0
+                    ? isPt
+                      ? 'Explore outros edifícios corporativos para alugar em São Paulo mapeados pela Octis.'
+                      : 'Explore other corporate office buildings for lease in São Paulo profiled by Octis.'
+                    : isPt
+                      ? 'Buscando outras lajes corporativas na Faria Lima, Itaim, Paulista ou Berrini?'
+                      : 'Looking for additional floorplates in Faria Lima, Itaim, Paulista, or Berrini?'}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
+            {matchedCorridor && (
+              <Link
+                to={`/${matchedCorridor.slug}`}
+                className="px-5 py-2.5 bg-white border border-[#0a1d37] text-[#0a1d37] hover:bg-[#0a1d37] hover:text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isLogistics
+                  ? isPt
+                    ? `Alugar Galpão — ${matchedCorridor.namePt}`
+                    : `Warehouses in ${matchedCorridor.nameEn}`
+                  : isPt
+                    ? `Alugar Escritório — ${matchedCorridor.namePt}`
+                    : `Offices in ${matchedCorridor.nameEn}`}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
             {isLogistics ? (
               <Link
                 to="/alugar-galpao-logistico"
                 className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
               >
-                {isPt ? 'Ver Galpões Logísticos' : 'View Logistics Warehouses'}
+                {isPt ? 'Alugar Galpão Logístico' : 'Rent Logistics Warehouse'}
               </Link>
             ) : (
-              <Link
-                to="/simulador-escritorio"
-                className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
-              >
-                {isPt ? 'Calculadora de Custo e Reforma' : 'Office Cost Calculator'}
-              </Link>
+              <>
+                <Link
+                  to="/alugar-escritorio-sao-paulo"
+                  className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                >
+                  {isPt ? 'Alugar Escritório em São Paulo' : 'Rent Office in São Paulo'}
+                </Link>
+                <Link
+                  to="/simulador-escritorio"
+                  className="px-5 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                >
+                  {isPt ? 'Simulador de Escritório SP' : 'Office Cost Calculator'}
+                </Link>
+              </>
             )}
             <Link
               to="/edificios"

@@ -195,10 +195,10 @@ export function WarehouseLeasingPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Alugar Galpão Logístico em SP e Brasil | Octis Real Estate"
-        titleEn="Rent a Logistics Warehouse in Brazil | Octis Real Estate"
-        descriptionPt="Precisa alugar galpão logístico ou industrial? Consultoria em Cajamar, Guarulhos, Barueri, Extrema e todo o Brasil, sem conflito de interesses."
-        descriptionEn="Looking to rent a logistics or industrial warehouse in Brazil? Occupier advisory across Cajamar, Guarulhos, Barueri, Extrema, and major corridors."
+        titlePt="Alugar Galpão Logístico em SP e Brasil — Módulos AAA | Octis"
+        titleEn="Rent a Logistics Warehouse in Brazil — Class AAA | Octis"
+        descriptionPt="Alugue galpão logístico (1.500 a 50.000 m²) em Cajamar, Guarulhos, Barueri, Jundiaí e Extrema. Condomínios AAA, pé-direito 12 m e assessoria sem conflito."
+        descriptionEn="Lease Class-A logistics warehouses (1,500–50,000 sqm) in Cajamar, Guarulhos, Barueri, Jundiaí & Extrema with 12 m clear height and occupier-only advisory."
         path="/alugar-galpao-logistico"
         schemaJson={schemaJson}
       />

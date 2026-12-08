@@ -33,7 +33,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '1,500 sqm to 1,900 sqm per floor',
     packageRangeSummaryPt: '4 torres Triple A · Lajes modulares até 1.900 m²',
     packageRangeSummaryEn: '4 Triple-A towers · Up to 1,900 sqm plates',
-    seoTitlePt: 'Rochaverá Corporate Towers (Chucri Zaidan): Lajes AAA | Octis',
+    seoTitlePt: 'Rochaverá Corporate Towers — Alugar Lajes Triple A | Octis',
     seoTitleEn: 'Rochaverá Corporate Towers (Chucri Zaidan): Triple-A | Octis',
     seoDescriptionPt:
       'Rochaverá Corporate Towers na Av. das Nações Unidas, 14171 (Chucri Zaidan/Morumbi): 4 torres Triple A LEED Platinum, lajes de 1.500 a 1.900 m² e CPTM Morumbi.',
@@ -171,7 +171,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '620 sqm to 1,392 sqm per floor',
     packageRangeSummaryPt: '26 pavimentos · Heliponto · Gerador 100%',
     packageRangeSummaryEn: '26 floors · Helipad · 100% Generator',
-    seoTitlePt: 'Birmann 21 (Pinheiros, 7221): Lajes e Ficha Técnica | Octis',
+    seoTitlePt: 'Birmann 21 (Pinheiros, 7221) — Alugar Lajes e Plantas | Octis',
     seoTitleEn: 'Birmann 21 (Pinheiros, 7221): Corporate Floors | Octis',
     seoDescriptionPt:
       'Edifício Birmann 21 na Av. Dra. Ruth Cardoso / Nações Unidas, 7221 (Pinheiros): 26 andares (620 a 1.392 m²), LEED, heliponto, gerador 100% e anexo ao Metrô Pinheiros.',
@@ -309,7 +309,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '500 sqm to 3,073 sqm per floor',
     packageRangeSummaryPt: '233 mil m² de terreno · Lajes de 3.073 m²',
     packageRangeSummaryEn: '233k sqm land · 3,073 sqm floorplates',
-    seoTitlePt: 'CENESP (Centro Empresarial de São Paulo): Lajes | Octis',
+    seoTitlePt: 'CENESP (Santo Amaro) — Alugar Salas e Lajes em SP | Octis',
     seoTitleEn: 'CENESP (Centro Empresarial de São Paulo): Offices | Octis',
     seoDescriptionPt:
       'CENESP — Centro Empresarial de São Paulo (Av. Maria Coelho Aguiar, 215): lajes open space de até 3.073 m², 410 mil m² construídos, áreas verdes e shuttle ao metrô.',
@@ -447,7 +447,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '800 sqm to 945 sqm per floor',
     packageRangeSummaryPt: '4 torres de 15 andares · Terreno 15.000 m²',
     packageRangeSummaryEn: '4 towers (15 floors) · 15,000 sqm site',
-    seoTitlePt: 'Condomínio Edifício São Luiz (Av. JK, 1830): Lajes | Octis',
+    seoTitlePt: 'Edifício São Luiz (Av. JK, 1830) — Alugar Lajes | Octis',
     seoTitleEn: 'Condomínio Edifício São Luiz (JK Ave, 1830): Offices | Octis',
     seoDescriptionPt:
       'Condomínio Edifício São Luiz na Av. Juscelino Kubitschek, 1830 (Itaim Bibi): 4 torres, lajes de 800 a 945 m², jardins Burle Marx, heliponto e gerador 100%.',
@@ -576,7 +576,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '500 sqm to 2,000 sqm per floor',
     packageRangeSummaryPt: '61.855 m² ABL (Torre Norte) · Hotel Hilton integrado',
     packageRangeSummaryEn: '61,855 sqm GLA (North Tower) · Integrated Hilton',
-    seoTitlePt: 'CENU Torre Norte (Av. Nações Unidas, 12901): Lajes | Octis',
+    seoTitlePt: 'CENU Torre Norte (Berrini) — Alugar Lajes Triple A | Octis',
     seoTitleEn: 'CENU North Tower (Av. Nações Unidas, 12901): Offices | Octis',
     seoDescriptionPt:
       'CENU — Centro Empresarial Nações Unidas (Av. das Nações Unidas, 12901, Brooklin/Berrini): 61.855 m² ABL na Torre Norte, LEED Platinum, lajes de 500 a 2.000 m² e Hilton.',
@@ -713,7 +713,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: 'Suites from 40 sqm up to ~585 sqm+ plates',
     packageRangeSummaryPt: '5 torres comerciais · 90 escritórios de vila',
     packageRangeSummaryEn: '5 office towers · 90 garden offices',
-    seoTitlePt: 'Villa Lobos Office Park (Av. Queiroz Filho, 1700): Salas | Octis',
+    seoTitlePt: 'Villa Lobos Office Park (1700) — Alugar Salas e Lajes | Octis',
     seoTitleEn: 'Villa Lobos Office Park (Av. Queiroz Filho, 1700): Offices | Octis',
     seoDescriptionPt:
       'Condomínio Villa Lobos Office Park na Av. Queiroz Filho, 1700 (Vila Hamburguesa/Alto de Pinheiros): 5 torres, acesso a pé à CPTM Villa Lobos–Jaguaré e Parque Villa-Lobos.',
@@ -833,7 +833,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: 'Triple-A plates · 52–53 stalls/floor',
     packageRangeSummaryPt: '27 pavimentos · 14 elevadores sociais · Shopping Cidade Jardim',
     packageRangeSummaryEn: '27 floors · 14 passenger elevators · Cidade Jardim Mall',
-    seoTitlePt: 'Continental Tower (Cidade Jardim Corporate Center): AAA | Octis',
+    seoTitlePt: 'Continental Tower (Cidade Jardim) — Alugar Lajes AAA | Octis',
     seoTitleEn: 'Continental Tower (Cidade Jardim Corporate Center): AAA | Octis',
     seoDescriptionPt:
       'Edifício Continental Tower no Cidade Jardim Corporate Center (Av. Magalhães de Castro, 4800): 27 andares Triple A, AQUA, pé-direito 2,79 m, heliponto 10t e gerador 100%.',
@@ -948,7 +948,7 @@ export const sprint2BuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: 'Modular suites & combined corporate units',
     packageRangeSummaryPt: 'A passos do Metrô Faria Lima · Pinheiros',
     packageRangeSummaryEn: 'Steps from Faria Lima Metro · Pinheiros',
-    seoTitlePt: 'Edifício Ahead (Rua Cláudio Soares, 72 — Faria Lima) | Octis',
+    seoTitlePt: 'Edifício Ahead (Pinheiros/Faria Lima) — Alugar Lajes | Octis',
     seoTitleEn: 'Edifício Ahead (Rua Cláudio Soares, 72 — Pinheiros) | Octis',
     seoDescriptionPt:
       'Edifício Ahead na Rua Cláudio Soares, 72 (Pinheiros / Faria Lima): escritórios comerciais ao lado do Metrô Faria Lima (Linha 4-Amarela). Consulte disponibilidade.',

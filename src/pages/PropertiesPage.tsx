@@ -69,6 +69,13 @@ export function PropertiesPage() {
               {language === 'en' ? 'Rent Logistics Warehouse' : 'Alugar Galpão Logístico'}
               <ArrowRight className="w-4 h-4 text-[#c59b27]" />
             </Link>
+            <Link
+              to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
+              className="px-6 py-3 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+            >
+              {language === 'en' ? 'Real Estate CRI Funding' : 'CRI Imobiliário & Funding'}
+              <ArrowRight className="w-4 h-4 text-[#c59b27]" />
+            </Link>
           </div>
 
         </div>
