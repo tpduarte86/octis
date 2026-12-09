@@ -99,11 +99,17 @@ export function PropertiesPage() {
             </h2>
             <p className="text-sm text-gray-600 font-light">
               {language === 'en'
-                ? 'Direct access to specs, indicative lease ranges, and availability — including Torre Faria Lima, Millenium Office Park, Birmann 12, River South, and Viva Torre Corporativa.'
-                : 'Consulte fichas técnicas, faixas estimadas de locação e disponibilidade — como Torre Faria Lima, Millenium Office Park, Birmann 12, River South e Viva Torre Corporativa.'}
+                ? 'Direct access to specs, floorplans, and availability — including Alto das Nações Corporate Tower, Torre Faria Lima, Millenium Office Park, Birmann 12, River South, and Viva Torre Corporativa.'
+                : 'Consulte fichas técnicas, plantas e disponibilidade — como Alto das Nações Corporate Tower, Torre Faria Lima, Millenium Office Park, Birmann 12, River South e Viva Torre Corporativa.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              to="/edificios/alto-das-nacoes"
+              className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+            >
+              Alto das Nações <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
             <Link
               to="/edificios/torre-faria-lima"
               className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"

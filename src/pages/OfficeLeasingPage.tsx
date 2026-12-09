@@ -14,12 +14,12 @@ import { useLanguage } from '../context/LanguageContext';
 import { buildingsData } from '../data/buildingsData';
 
 const FEATURED_SLUGS = [
+  'alto-das-nacoes',
   'torre-faria-lima',
   'millenium-office-park',
   'birmann-12',
   'viva-torre-corporativa',
   'jk-square',
-  'edificio-cyk',
 ];
 
 export function OfficeLeasingPage() {

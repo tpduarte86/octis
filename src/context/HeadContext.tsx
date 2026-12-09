@@ -5,6 +5,8 @@ export interface CollectedHead {
   description: string;
   canonicalUrl: string;
   ogType: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
   noindex: boolean;
   schemaJson?: object;
 }

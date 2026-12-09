@@ -97,9 +97,15 @@
   <!-- Edifícios Corporativos Selecionados -->
   <url>
     <loc>https://octis.com.br/edificios</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://octis.com.br/edificios/alto-das-nacoes</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://octis.com.br/edificios/torre-faria-lima</loc>

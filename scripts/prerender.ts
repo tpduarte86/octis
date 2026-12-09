@@ -7,6 +7,8 @@ interface CollectedHead {
   description: string;
   canonicalUrl: string;
   ogType: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
   noindex: boolean;
   schemaJson?: object;
 }
@@ -99,6 +101,30 @@ function applyHeadAndBody(
       /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/?>/i,
       `<meta name="twitter:description" content="${safeDescAttr}" />`
     );
+
+    if (head.ogImage) {
+      const safeImageAttr = escapeAttr(head.ogImage);
+      html = html.replace(
+        /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/?>/i,
+        `<meta property="og:image" content="${safeImageAttr}" />`
+      );
+      html = html.replace(
+        /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/?>/i,
+        `<meta name="twitter:image" content="${safeImageAttr}" />`
+      );
+    }
+
+    if (head.ogImageAlt) {
+      const safeImageAltAttr = escapeAttr(head.ogImageAlt);
+      html = html.replace(
+        /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/?>/i,
+        `<meta property="og:image:alt" content="${safeImageAltAttr}" />`
+      );
+      html = html.replace(
+        /<meta\s+name="twitter:image:alt"\s+content="[\s\S]*?"\s*\/?>/i,
+        `<meta name="twitter:image:alt" content="${safeImageAltAttr}" />`
+      );
+    }
 
     if (head.schemaJson) {
       const safeJson = JSON.stringify(head.schemaJson).replace(/<\/script>/gi, '<\\/script>');

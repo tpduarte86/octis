@@ -498,19 +498,20 @@ export const corridorsData: CorridorHub[] = [
       'Maior estoque de torres Triple A com certificação LEED Platinum/Gold, grandes lajes eficientes (1.500 m² a 2.500 m²) e infraestrutura de campus (shoppings, hotéis 5 estrelas, centros de convenções).',
       'Custo de ocupação muito mais competitivo que Faria Lima e Itaim Bibi — permitindo ocupar torres ícones com economia expressiva de TCO em 5 anos.',
       'Acesso direto às estações Berrini e Morumbi da CPTM, Ponte Estaiada, Marginal Pinheiros e proximidade imediata ao Aeroporto de Congonhas.',
-      'Ampla oferta de opções adjacentes em Chácara Santo Antônio e Santo Amaro (Birmann 12, EZ Towers, Viva Torre Corporativa, CENESP) para operações de back-office ou sedes integradas.',
+      'Ampla oferta de opções adjacentes em Chácara Santo Antônio e Santo Amaro (Alto das Nações Corporate Tower, Birmann 12, EZ Towers, Viva Torre Corporativa, CENESP) para sedes integradas com acesso direto à CPTM.',
     ],
     highlightsEn: [
       'Largest inventory of LEED Platinum/Gold Triple-A towers with 1,500–2,500 sqm floorplates and integrated retail, five-star hotels, and convention centers.',
       'Dramatically lower occupancy cost than Faria Lima/Itaim, enabling trophy-grade headquarters with major 5-year TCO savings.',
       'Direct access to Berrini and Morumbi rail stations, Ponte Estaiada, Marginal Pinheiros, and Congonhas Airport.',
-      'Adjacent high-spec options in Chácara Santo Antônio and Santo Amaro (Birmann 12, EZ Towers, Viva Torre, CENESP).',
+      'Adjacent high-spec options in Chácara Santo Antônio and Santo Amaro (Alto das Nações Corporate Tower, Birmann 12, EZ Towers, Viva Torre, CENESP).',
     ],
     negotiationNotePt:
       'Por contar com grande número de torres Triple A concorrendo diretamente entre si (Rochaverá, WT Morumbi, CENU, Parque da Cidade, EZ Towers), o eixo Berrini / Chucri Zaidan é o melhor mercado de São Paulo para obter descontos agressivos, carência estendida e contribuição de obra (TI allowance) via competição estruturada.',
     negotiationNoteEn:
       'Because numerous Triple-A towers compete directly across Chucri Zaidan and Berrini, this corridor offers São Paulo’s strongest tenant leverage for extended rent-free periods and landlord fit-out contributions.',
     featuredSlugs: [
+      'alto-das-nacoes',
       'rochavera-corporate-towers',
       'wt-morumbi',
       'cenu-torre-norte',
@@ -530,9 +531,9 @@ export const corridorsData: CorridorHub[] = [
         questionPt: 'Quais são as principais torres Triple A da Chucri Zaidan e Berrini?',
         questionEn: 'What are the flagship Triple-A towers on Chucri Zaidan and Berrini?',
         answerPt:
-          'Os maiores marcos do corredor incluem Rochaverá Corporate Towers (Av. das Nações Unidas, 14171), WT Morumbi (14261), CENU — Centro Empresarial Nações Unidas (12901), Parque da Cidade, EZ Towers (Torre A) e Continental Tower (Cidade Jardim).',
+          'Os maiores marcos do corredor incluem Alto das Nações Corporate Tower (Av. das Nações Unidas, 15187, torre mais alta de SP com 220 m), Rochaverá Corporate Towers (14171), WT Morumbi (14261), CENU — Centro Empresarial Nações Unidas (12901), Parque da Cidade, EZ Towers (Torre A) e Continental Tower (Cidade Jardim).',
         answerEn:
-          'Key landmarks include Rochaverá Corporate Towers, WT Morumbi, CENU, Parque da Cidade, EZ Towers, and Continental Tower (Cidade Jardim).',
+          'Key landmarks include Alto das Nações Corporate Tower (Av. das Nações Unidas, 15187, São Paulo\'s tallest office tower at 220 m), Rochaverá Corporate Towers, WT Morumbi, CENU, Parque da Cidade, EZ Towers, and Continental Tower (Cidade Jardim).',
       },
       {
         questionPt: 'Qual a diferença de custo entre Berrini/Chucri Zaidan e Faria Lima?',

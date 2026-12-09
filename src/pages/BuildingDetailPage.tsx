@@ -196,6 +196,10 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
     ? building.locationHighlightsPt
     : building.locationHighlightsEn;
   const hasFloorplans = building.images.some((img) => img.category === 'floorplan');
+  const photoCount = building.images.filter((img) => img.category === 'photo').length;
+  const floorplanCount = building.images.filter((img) => img.category === 'floorplan').length;
+  const primaryPhoto =
+    building.images.find((img) => img.category === 'photo') || building.images[0];
 
   const otherBuildings = buildingsData.filter((b) => b.slug !== building.slug);
   const matchedCorridor = getCorridorForBuilding(building);
@@ -353,6 +357,8 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
         descriptionPt={building.seoDescriptionPt}
         descriptionEn={building.seoDescriptionEn}
         path={`/edificios/${building.slug}`}
+        ogImage={primaryPhoto?.src}
+        ogImageAlt={primaryPhoto ? (isPt ? primaryPhoto.altPt : primaryPhoto.altEn) : undefined}
         schemaJson={schemaJson}
       />
 
@@ -522,7 +528,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                             : 'text-gray-600 hover:text-gray-900 bg-gray-100'
                         }`}
                       >
-                        {isPt ? 'Fotos' : 'Photos'}
+                        {isPt ? `Fotos (${photoCount})` : `Photos (${photoCount})`}
                       </button>
                       <button
                         type="button"
@@ -535,11 +541,19 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                       >
                         {isLogistics
                           ? isPt
-                            ? 'Planta de Implantação'
-                            : 'Siteplan'
+                            ? floorplanCount > 1
+                              ? `Plantas (${floorplanCount})`
+                              : 'Planta de Implantação'
+                            : floorplanCount > 1
+                              ? `Siteplans (${floorplanCount})`
+                              : 'Siteplan'
                           : isPt
-                            ? 'Planta Tipo'
-                            : 'Floorplan'}
+                            ? floorplanCount > 1
+                              ? `Plantas (${floorplanCount})`
+                              : 'Planta Tipo'
+                            : floorplanCount > 1
+                              ? `Floorplans (${floorplanCount})`
+                              : 'Floorplan'}
                       </button>
                     </div>
                     <span className="text-[11px] font-mono text-gray-500 tabular-nums">

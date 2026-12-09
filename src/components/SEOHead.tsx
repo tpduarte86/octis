@@ -11,6 +11,8 @@ interface SEOProps {
   schemaJson?: object;
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 export function SEOHead({
@@ -22,6 +24,8 @@ export function SEOHead({
   schemaJson,
   noindex = false,
   ogType = 'website',
+  ogImage,
+  ogImageAlt,
 }: SEOProps) {
   const { language } = useLanguage();
   const headCollector = useHeadCollector();
@@ -33,6 +37,11 @@ export function SEOHead({
   // Root path '/' retains trailing slash; subpaths have no trailing slash to prevent duplicate content flags
   const normalizedPath = path === '/' ? '/' : (path.startsWith('/') ? path : `/${path}`).replace(/\/+$/, '');
   const canonicalUrl = `https://octis.com.br${normalizedPath}`;
+  const resolvedOgImage = ogImage
+    ? ogImage.startsWith('http')
+      ? ogImage
+      : `https://octis.com.br${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+    : undefined;
 
   // Capture SEO metadata synchronously during SSG renderToString
   if (headCollector) {
@@ -41,6 +50,8 @@ export function SEOHead({
       description,
       canonicalUrl,
       ogType,
+      ogImage: resolvedOgImage,
+      ogImageAlt,
       noindex,
       schemaJson,
     };
@@ -96,6 +107,12 @@ export function SEOHead({
     updateMeta('og:description', description);
     updateMeta('og:url', canonicalUrl);
     updateMeta('og:type', ogType);
+    if (resolvedOgImage) {
+      updateMeta('og:image', resolvedOgImage);
+    }
+    if (ogImageAlt) {
+      updateMeta('og:image:alt', ogImageAlt);
+    }
 
     // 6. Update Twitter Tags
     const updateTwitter = (name: string, val: string) => {
@@ -110,6 +127,12 @@ export function SEOHead({
 
     updateTwitter('twitter:title', title);
     updateTwitter('twitter:description', description);
+    if (resolvedOgImage) {
+      updateTwitter('twitter:image', resolvedOgImage);
+    }
+    if (ogImageAlt) {
+      updateTwitter('twitter:image:alt', ogImageAlt);
+    }
 
     // 7. Structured Data Schema JSON-LD
     let scriptTag = document.querySelector('script#octis-dynamic-schema');
@@ -124,7 +147,7 @@ export function SEOHead({
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [title, description, canonicalUrl, schemaJson, noindex, ogType]);
+  }, [title, description, canonicalUrl, schemaJson, noindex, ogType, resolvedOgImage, ogImageAlt]);
 
   return null;
 }
