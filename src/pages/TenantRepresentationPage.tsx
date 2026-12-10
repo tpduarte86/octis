@@ -34,39 +34,39 @@ export function TenantRepresentationPage() {
         {
           icon: Search,
           title: 'Busca e Seleção de Imóveis',
-          desc: 'Mapeamos o inventário disponível (inclusive oportunidades off-market) para encontrar os melhores escritórios, lajes corporativas, galpões ou centros de distribuição alinhados às metas da empresa.',
+          desc: 'Mapeamos o inventário disponível (inclusive oportunidades off-market) para selecionar escritórios, lajes corporativas, galpões ou centros de distribuição compatíveis com a operação e o orçamento da empresa.',
         },
         {
           icon: ShieldCheck,
           title: 'Ausência Total de Conflito de Interesses',
-          desc: 'Atuamos na defesa de quem vai alugar, comprar ou renovar o imóvel. Não temos lealdade dividida com o proprietário ou fundo locador.',
+          desc: 'Atuamos na defesa de quem vai alugar, comprar ou renovar o imóvel. Não dividimos mandato com proprietários nem fundos locadores.',
         },
         {
           icon: FileSignature,
           title: 'Negociação Avançada de Termos',
-          desc: 'Negociamos valor do aluguel, os prazos contratuais, meses de carência, verba para obras (fit-out / TI), indexadores (IPCA x IGP-M), multas de rescisão e direito de renovação.',
+          desc: 'Negociamos aluguel, prazos contratuais, meses de carência, verba para obras (fit-out / TI), indexadores (IPCA x IGP-M), multas de rescisão e direito de renovação.',
         },
         {
           icon: Scale,
           title: 'Apoio Técnico, Arquitetônico e Jurídico',
-          desc: 'Realizamos test-fit gratuito de layout com arquitetos e auxiliamos sua equipe para validar CNAE, zoneamento, AVCB.',
+          desc: 'Realizamos test-fit gratuito de layout com arquitetos e auxiliamos sua equipe na validação de CNAE, zoneamento e AVCB.',
         },
         {
           icon: BarChart3,
           title: 'Economia de Tempo e Inteligência de Dados',
-          desc: 'Usamos banco de dados próprio com valores reais de contratos fechados e comparativos de Custo Total de Ocupação (TCO) para fortalecer o poder de negociação da empresa.',
+          desc: 'Usamos banco de dados próprio com valores reais de contratos fechados e comparativos de Custo Total de Ocupação (TCO) para sustentar a negociação.',
         },
       ]
     : [
         {
           icon: Search,
           title: 'Site Search & Property Selection',
-          desc: 'We map available inventory—including off-market spaces—to source suitable corporate offices, floorplates, industrial warehouses, and distribution centers.',
+          desc: 'We map available inventory, including off-market spaces, to source corporate offices, floorplates, industrial warehouses, and distribution centers that match your budget and operations.',
         },
         {
           icon: ShieldCheck,
           title: 'Zero Conflict of Interest',
-          desc: 'We act exclusively in the best interest of the corporate occupier or tenant. Never representing the landlord on the same side of the table.',
+          desc: 'We act only for the corporate occupier or tenant, never for the landlord on the same transaction.',
         },
         {
           icon: FileSignature,
@@ -81,7 +81,7 @@ export function TenantRepresentationPage() {
         {
           icon: BarChart3,
           title: 'Time Savings & Proprietary Data Intelligence',
-          desc: 'We use closed transaction comps and structured Total Cost of Occupancy (TCO) benchmarks to strengthen your negotiating position.',
+          desc: 'We use closed transaction comps and Total Cost of Occupancy (TCO) benchmarks to back up every commercial request.',
         },
       ];
 
@@ -95,12 +95,12 @@ export function TenantRepresentationPage() {
         {
           step: '02',
           title: 'Vistorias e Comparações (TCO)',
-          desc: 'Visitas técnicas guiadas aos imóveis pré-selecionados, execução de test-fit gratuito de layout e cálculo comparativo do Custo Total de Ocupação (aluguel, condomínio, IPTU e adequações).',
+          desc: 'Visitas técnicas guiadas aos imóveis pré-selecionados, execução de test-fit gratuito de layout e cálculo comparativo do Custo Total de Ocupação (aluguel, condomínio, IPTU e adequações, em base nominal e VPL).',
         },
         {
           step: '03',
           title: 'Carta de Intenção (LOI)',
-          desc: 'Envio simultâneo de propostas comerciais iniciais (Letter of Intent) para colocar diferentes proprietários lado a lado e conseguir melhores condições financeiras.',
+          desc: 'Envio simultâneo de propostas comerciais iniciais (Letter of Intent) para colocar diferentes proprietários lado a lado e negociar melhores condições financeiras.',
         },
         {
           step: '04',
@@ -112,12 +112,12 @@ export function TenantRepresentationPage() {
         {
           step: '01',
           title: 'Strategy & Planning',
-          desc: 'Defining corporate targets, budget , technical specifications (power, floor load, clear height), and target corridors prior to touring properties.',
+          desc: 'Defining operational targets, budget, technical specifications (power, floor load, clear height), and target corridors prior to touring properties.',
         },
         {
           step: '02',
           title: 'Technical Tours & TCO Comparisons',
-          desc: 'Guided property inspections, free architectural test-fit floorplate studies, and side-by-side Total Cost of Occupancy (rent, CAM, property taxes, capex) modeling.',
+          desc: 'Guided property inspections, free architectural test-fit floorplate studies, and side-by-side Total Cost of Occupancy (rent, CAM, property taxes, capex, nominal and NPV) modeling.',
         },
         {
           step: '03',
@@ -190,7 +190,7 @@ export function TenantRepresentationPage() {
   const geoHubs = isPt
     ? [
         {
-          region: 'São Paulo — Eixos Corporativos',
+          region: 'São Paulo: Eixos Corporativos',
           locations: 'Faria Lima, Itaim Bibi, Avenida Paulista, Berrini, Vila Olímpia, Chucri Zaidan e Pinheiros.',
           focus: 'Lajes corporativas, edifícios monousuários e sedes administrativas.',
         },
@@ -212,7 +212,7 @@ export function TenantRepresentationPage() {
       ]
     : [
         {
-          region: 'São Paulo — Prime Office Corridors',
+          region: 'São Paulo: Prime Office Corridors',
           locations: 'Faria Lima, Itaim Bibi, Paulista Avenue, Berrini, Vila Olímpia, Chucri Zaidan, and Pinheiros.',
           focus: 'Corporate floorplates, single-tenant headquarters, and office suites.',
         },
@@ -238,64 +238,64 @@ export function TenantRepresentationPage() {
         {
           question: 'O que é Tenant Representation no mercado imobiliário?',
           answer:
-            'Uma consultoria de Tenant Representation (representação de ocupantes) é um serviço especializado no mercado imobiliário comercial, de escritórios e logístico em que o consultor atua exclusivamente na defesa dos interesses da empresa que vai alugar, comprar ou renegociar um imóvel — e nunca do proprietário.',
+            'Tenant Representation (representação de ocupantes) é um serviço especializado no mercado imobiliário comercial, de escritórios e logístico em que o consultor atua apenas na defesa dos interesses da empresa que vai alugar, comprar ou renegociar um imóvel, sem vínculo com o proprietário.',
         },
         {
           question: 'O que faz um Tenant Representative na prática?',
           answer:
-            'Um Tenant Representative realiza 5 funções centrais: (1) busca e seleção de escritórios e/ou galpões; (2) atuação sem conflito de interesses (100% focado no inquilino); (3) negociação de aluguel, prazos, carências, fit-out, multas e reajuste; (4) apoio técnico e jurídico com test-fit gratuito e conformidade com a Lei do Inquilinato; e (5) economia de tempo com inteligência de dados de transações reais.',
+            'Um Tenant Representative cobre 5 frentes: (1) busca e seleção de escritórios e galpões; (2) atuação sem conflito de interesses (100% do lado do inquilino); (3) negociação de aluguel, prazos, carências, fit-out, multas e reajuste; (4) apoio técnico e jurídico com test-fit gratuito e revisão pela Lei do Inquilinato; e (5) comparação de imóveis com base em contratos fechados e Custo Total de Ocupação.',
         },
         {
           question: 'Quais são as principais fases do processo de Tenant Representation?',
           answer:
-            'O processo segue 4 fases estruturadas: 1. Estratégia e Planejamento (definição de metas e orçamento antes das visitas); 2. Vistorias e Comparações (visitas técnicas guiadas, test-fit gratuito e cálculo do Custo Total de Ocupação); 3. Carta de Intenção — LOI (propostas formais para comparar proprietários lado a lado); e 4. Fechamento do Contrato (condução das cláusulas até a assinatura) e 5. Estimativa total de custo de ocupação, nominal e VPL.',
+            'O processo passa por 4 fases: 1. Estratégia e Planejamento (metas, orçamento e requisitos técnicos antes das visitas); 2. Vistorias e Comparações (visitas técnicas, test-fit gratuito e estimativa de Custo Total de Ocupação, nominal e a VPL); 3. Carta de Intenção / LOI (propostas simultâneas para comparar proprietários lado a lado); e 4. Fechamento do Contrato (condução das cláusulas até a assinatura).',
         },
         {
           question: 'Como funciona a remuneração e quanto custa contratar Tenant Representation?',
           answer:
-            'Na maioria das operações de locação comercial e busca de novos espaços (escritórios e galpões), a consultoria de Tenant Representation é remunerada pela comissão padrão de mercado paga na concretização do negócio pelo locador, sem custo adicional para a empresa ocupante, ou sob modelo de êxito alinhado à economia gerada em renegociações de contratos vigentes.',
+            'Na maioria das operações de locação comercial e busca de novos espaços (escritórios e galpões), a consultoria de Tenant Representation é remunerada pela comissão padrão de mercado paga no fechamento do negócio pelo locador, sem custo adicional para a empresa ocupante, ou sob modelo de êxito ligado à economia gerada em renegociações de contratos vigentes.',
         },
         {
           question: 'Qual a diferença entre contratar um Tenant Representative e um corretor tradicional?',
           answer:
-            'O corretor tradicional geralmente representa o proprietário e busca fechar o aluguel pelo maior valor possível daquele imóvel específico. Já o Tenant Representative defende exclusivamente o inquilino, coloca vários prédios e galpões em competição via Carta de Intenção (LOI) e usa dados reais de mercado para reduzir o custo total de ocupação.',
+            'O corretor tradicional geralmente representa o proprietário e busca fechar o aluguel pelo maior valor possível daquele imóvel específico. Já o Tenant Representative defende apenas o inquilino, coloca vários prédios e galpões em competição via Carta de Intenção (LOI) e usa dados reais de mercado para reduzir o custo total de ocupação.',
         },
         {
           question: 'A Octis atende Tenant Representation apenas em São Paulo ou em outros estados?',
           answer:
-            'Nossa sede fica em São Paulo (SP), com atuação intensa nos eixos corporativos (Faria Lima, Paulista, Berrini, Vila Olímpia) e polos logísticos paulistas (Alphaville, Cajamar, Guarulhos, Jundiaí e Campinas). Consulte possibilidade de atendimento nacional em polos como Rio de Janeiro, Minas Gerais (BH e Extrema) e Região Sul (Curitiba, Joinville, Itajaí e Porto Alegre).',
+            'Nossa sede fica em São Paulo (SP), com atuação constante nos eixos corporativos (Faria Lima, Paulista, Berrini, Vila Olímpia) e polos logísticos paulistas (Alphaville, Cajamar, Guarulhos, Jundiaí e Campinas). Consulte disponibilidade para atendimento nacional em polos como Rio de Janeiro, Minas Gerais (BH e Extrema) e Região Sul (Curitiba, Joinville, Itajaí e Porto Alegre).',
         },
       ]
     : [
         {
           question: 'What is Tenant Representation in commercial real estate?',
           answer:
-            'Tenant Representation is a specialized commercial and logistics real estate advisory service in which a real estate advisor works exclusively on behalf of the corporate occupier or tenant—never the landlord—when leasing, buying, or renegotiating corporate offices and warehouses.',
+            'Tenant Representation is a commercial and logistics real estate advisory service where an advisor works solely for the corporate occupier or tenant, never the landlord, when leasing, buying, or renegotiating corporate offices and warehouses.',
         },
         {
           question: 'What does a Tenant Representative do?',
           answer:
-            'A Tenant Representative performs 5 core functions: (1) strategic market search and selection; (2) conflict-free exclusive occupier advocacy; (3) negotiation of rent, rent-free periods, fit-out allowances, penalties, and renewal rights; (4) technical and legal coordination including free test-fit layouts and Brazilian Tenancy Law review; and (5) data-driven Total Cost of Occupancy benchmarking, NPV and nominal.',
+            'A Tenant Representative handles 5 areas: (1) market search and site selection; (2) conflict-free occupier advocacy; (3) negotiation of rent, rent-free periods, fit-out allowances, penalties, and renewal rights; (4) technical and legal coordination, including free test-fit layouts and Brazilian Tenancy Law review; and (5) Total Cost of Occupancy benchmarking, nominal and NPV.',
         },
         {
-          question: 'What are the 4 key phases of the Tenant Representation process?',
+          question: 'What are the 4 phases of the Tenant Representation process?',
           answer:
-            'The process executes across 4 structured phases: 1. Strategy & Planning; 2. Technical Tours & Total Cost of Occupancy (TCO) Comparisons; 3. Letter of Intent (LOI) competitive benchmarking; and 4. Lease Negotiation & Closing through signature.',
+            'The process runs in 4 phases: 1. Strategy & Planning; 2. Technical Tours & Total Cost of Occupancy (TCO) Comparisons (nominal and NPV); 3. Letter of Intent (LOI) competitive benchmarking; and 4. Lease Negotiation & Closing through signature.',
         },
         {
           question: 'How is Tenant Representation compensated in Brazil?',
           answer:
-            'For new corporate leases and site searches, market-standard brokerage fees are typically covered upon transaction closing without adding cost to the occupier’s occupancy budget. For existing lease renegotiations, fee structures align directly with realized rental savings.',
+            'For new corporate leases and site searches, market-standard brokerage fees are typically covered upon transaction closing without adding cost to the occupier\'s budget. For existing lease renegotiations, fee structures align directly with realized rental savings.',
         },
         {
           question: 'What is the difference between a Tenant Representative and a traditional listing broker?',
           answer:
-            'A listing broker represents the landlord and seeks the highest rent for a specific building. A Tenant Representative works strictly for the tenant, evaluates the entire market—including off-market spaces—and uses concurrent LOIs and real closed comps to drive occupancy costs down.',
+            'A listing broker represents the landlord and aims for the highest rent on a specific building. A Tenant Representative works strictly for the tenant, checks the wider market, including off-market spaces, and uses concurrent LOIs and closed comps to lower occupancy costs.',
         },
         {
           question: 'Which Brazilian cities and hubs does Octis cover for Tenant Representation?',
           answer:
-            'Headquartered in São Paulo (Faria Lima, Paulista, Berrini, Vila Olímpia, Alphaville, Cajamar, Guarulhos, Jundiaí, Campinas), Please ask availability for mandates across Brazil, including Rio de Janeiro, Minas Gerais (Belo Horizonte and Extrema), and Southern Brazil (Curitiba, Joinville, Itajaí, and Porto Alegre).',
+            'Headquartered in São Paulo (Faria Lima, Paulista, Berrini, Vila Olímpia, Alphaville, Cajamar, Guarulhos, Jundiaí, and Campinas), we also evaluate mandates across Brazil on request, including Rio de Janeiro, Minas Gerais (Belo Horizonte and Extrema), and Southern Brazil (Curitiba, Joinville, Itajaí, and Porto Alegre).',
         },
       ];
 
@@ -306,8 +306,8 @@ export function TenantRepresentationPage() {
         '@type': 'Service',
         '@id': 'https://octis.com.br/servicos/tenant-representation#service',
         name: isPt
-          ? 'Tenant Representation — Representação Exclusiva de Inquilinos e Ocupantes'
-          : 'Tenant Representation — Exclusive Corporate Occupier Advisory',
+          ? 'Tenant Representation: Representação Exclusiva de Inquilinos e Ocupantes'
+          : 'Tenant Representation: Exclusive Corporate Occupier Advisory',
         alternateName: [
           'Tenant Representation',
           'Representação de Inquilinos',
@@ -343,7 +343,7 @@ export function TenantRepresentationPage() {
         '@id': 'https://octis.com.br/servicos/tenant-representation#howto',
         name: isPt
           ? 'Principais Fases do Processo de Tenant Representation'
-          : 'Key Phases of the Tenant Representation Process',
+          : 'Phases of the Tenant Representation Process',
         description: isPt
           ? 'Como funciona passo a passo a consultoria de Tenant Representation da estratégia ao fechamento do contrato.'
           : 'Step-by-step Tenant Representation workflow from initial strategy through lease execution.',
@@ -434,7 +434,7 @@ export function TenantRepresentationPage() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-6 leading-tight font-normal max-w-3xl">
                 {isPt ? (
                   <>
-                    Tenant Representation: <span className="text-[#0a1d37] italic">Representação de Inquilinos </span>
+                    Tenant Representation: <span className="text-[#0a1d37] italic">Representação de Inquilinos</span>
                   </>
                 ) : (
                   <>
@@ -443,15 +443,15 @@ export function TenantRepresentationPage() {
                 )}
               </h1>
 
-              {/* AEO Definition Box (Clean, Citável para Featured Snippets e Motores de IA) */}
+              {/* Definition Box */}
               <div className="bg-white border border-gray-200 p-6 md:p-7 mb-8">
                 <h2 className="text-xs uppercase tracking-widest font-semibold text-[#0a1d37] mb-2">
                   {isPt ? 'O que é Tenant Representation?' : 'What is Tenant Representation?'}
                 </h2>
                 <p className="text-sm sm:text-base text-gray-700 font-light leading-relaxed">
                   {isPt
-                    ? 'Uma consultoria de Tenant Representation (representação exclusiva de ocupantes ou inquilinos) é um serviço especializado no mercado imobiliário comercial e logístico em que atuamos exclusivamente na defesa dos interesses da empresa que vai alugar, comprar ou renegociar um imóvel — e nunca do proprietário.'
-                    : 'A Tenant Representation consultancy (exclusive representation of corporate occupiers and tenants) is a specialized commercial and logistics real estate service in which advisors advocate solely for the company leasing, acquiring, or renegotiating space—never representing the property owner.'}
+                    ? 'Tenant Representation (representação exclusiva de ocupantes e inquilinos) é uma assessoria imobiliária corporativa e logística dedicada apenas à empresa que vai alugar, comprar ou renovar um imóvel, sem conflito de interesses com o proprietário.'
+                    : 'Tenant Representation is a commercial and logistics real estate advisory service dedicated solely to the company leasing, acquiring, or renegotiating space, with no conflict of interest with the landlord.'}
                 </p>
               </div>
 
@@ -518,7 +518,7 @@ export function TenantRepresentationPage() {
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Escopo de Atuação' : 'Core Mandate'}
+              {isPt ? 'Escopo de Atuação' : 'Scope of Work'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt ? 'O que faz um Tenant Representative?' : 'What Does a Tenant Representative Do?'}
@@ -526,7 +526,7 @@ export function TenantRepresentationPage() {
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
                 ? 'Um representante exclusivo de inquilinos acompanha cada etapa da busca ou renovação do imóvel para proteger o caixa e a rotina da empresa.'
-                : 'Dedicated occupier advisory covers every technical, commercial, and legal step needed to protect corporate cash flow and daily operations.'}
+                : 'An exclusive tenant representative handles the technical, commercial, and legal steps that protect company cash flow and daily operations.'}
             </p>
           </div>
 
@@ -567,15 +567,15 @@ export function TenantRepresentationPage() {
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Metodologia Estruturada' : 'Structured Workflow'}
+              {isPt ? 'Como Funciona' : 'How It Works'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
-              {isPt ? 'Principais Fases do Processo de Tenant Representation' : 'Key Phases of the Tenant Representation Process'}
+              {isPt ? 'Principais Fases do Processo de Tenant Representation' : 'Phases of the Tenant Representation Process'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'Conduzimos quatro etapas disciplinadas que transformam a busca ou renovação imobiliária em ganho financeiro mensurável.'
-                : 'We execute four disciplined phases that turn site selection or lease renewal into measurable financial savings.'}
+                ? 'Quatro etapas práticas para comparar imóveis na mesma base, gerar concorrência entre proprietários e fechar contrato em condições reais de mercado.'
+                : 'Four practical steps to compare buildings on an apples-to-apples basis, create landlord competition, and sign at real market terms.'}
             </p>
           </div>
 
@@ -679,13 +679,13 @@ export function TenantRepresentationPage() {
         </div>
       </section>
 
-      {/* Section 4: GEO Coverage Map (São Paulo & Polos Nacionais) */}
+      {/* Section 4: Geographic Coverage (São Paulo & Polos Nacionais) */}
       <section className="py-16 md:py-24 bg-[#f8fafc] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Abrangência Geográfica (GEO)' : 'Regional & National Footprint'}
+              {isPt ? 'Abrangência Geográfica' : 'Regional & National Footprint'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
@@ -695,7 +695,7 @@ export function TenantRepresentationPage() {
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
                 ? 'Baseados em São Paulo, conduzimos mandatos de Tenant Representation nos principais mercados financeiros, industriais e portuários do país.'
-                : 'Headquartered in São Paulo, we represent corporate occupiers across Brazil’s core financial districts, manufacturing corridors, and port hubs.'}
+                : 'Headquartered in São Paulo, we represent corporate occupiers across Brazil\'s main financial districts, manufacturing corridors, and port hubs.'}
             </p>
           </div>
 
@@ -716,13 +716,13 @@ export function TenantRepresentationPage() {
         </div>
       </section>
 
-      {/* Section 5: AEO FAQ */}
+      {/* Section 5: FAQ */}
       <section className="py-16 md:py-24 bg-white border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Perguntas Frequentes (AEO)' : 'Frequently Asked Questions'}
+              {isPt ? 'Perguntas Frequentes' : 'Frequently Asked Questions'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-3 font-normal">
               {isPt ? 'Dúvidas sobre Tenant Representation' : 'Tenant Representation FAQ'}
@@ -730,7 +730,7 @@ export function TenantRepresentationPage() {
             <p className="text-gray-600 text-sm font-light">
               {isPt
                 ? 'Respostas diretas sobre representação exclusiva de inquilinos, remuneração, LOI e prazos.'
-                : 'Clear answers regarding exclusive tenant representation, fee structure, LOIs, and timelines.'}
+                : 'Direct answers on exclusive tenant representation, fee structure, LOIs, and timelines.'}
             </p>
           </div>
 
@@ -777,7 +777,7 @@ export function TenantRepresentationPage() {
           <p className="text-gray-300 text-sm md:text-base font-light mb-8 max-w-2xl mx-auto leading-relaxed">
             {isPt
               ? 'Conte com nossa equipe exclusiva de Tenant Representation para mapear opções, realizar test-fit gratuito e conduzir a negociação comercial frente ao proprietário.'
-              : 'Partner with Octis Real Estate’s Tenant Representation team for market mapping, free test-fits, and data-backed commercial negotiations.'}
+              : 'Work with Octis Real Estate\'s Tenant Representation team for market mapping, free test-fits, and commercial negotiation backed by real closed comps.'}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
@@ -822,7 +822,7 @@ export function TenantRepresentationPage() {
             </Link>
             <span aria-hidden="true">·</span>
             <Link to="/reddit/o-que-e-tenant-representation-guia-completo" className="hover:text-[#c59b27] transition-colors">
-              {isPt ? 'Artigo Pilar: O que é Tenant Representation' : 'Pillar Guide: What is Tenant Representation'}
+              {isPt ? 'Guia Completo: O que é Tenant Representation' : 'Full Guide: What is Tenant Representation'}
             </Link>
             <span aria-hidden="true">·</span>
             <Link to="/simulador-escritorio" className="hover:text-[#c59b27] transition-colors">

@@ -57,14 +57,14 @@ export function SaleAndLeasebackPage() {
           title: 'Galpões Logísticos e Centros de Distribuição',
           fit: 'CDs próprios, operações de cross-docking e condomínios logísticos em eixos rodoviários ou metropolitanos.',
           liquidity: 'Forte demanda de fundos imobiliários logísticos buscando contratos atípicos de longo prazo.',
-          criteria: 'Acesso rodoviário estratégico, docas, pé-direito funcional e pátio de manobra adequado.',
+          criteria: 'Acesso direto às principais rodovias, docas, pé-direito funcional e pátio de manobra adequado.',
         },
         {
           icon: Factory,
           title: 'Plantas Industriais e Parques Fabris',
           fit: 'Fábricas próprias em operação que concentram patrimônio imobilizado em terreno e edificações.',
           liquidity: 'FIIs industriais e investidores institucionais com foco em contratos longos (10 a 20 anos).',
-          criteria: 'Empresa com histórico operacional sólido, licenças ambientais em ordem e potencial de reuso do galpão.',
+          criteria: 'Empresa com histórico operacional estável, licenças ambientais em ordem e potencial de reuso do galpão.',
         },
         {
           icon: Store,
@@ -85,9 +85,9 @@ export function SaleAndLeasebackPage() {
         {
           icon: Warehouse,
           title: 'Logistics Warehouses & Distribution Centers',
-          fit: 'Owned fulfillment centers, cross-docking hubs, and logistics facilities along core highway corridors.',
+          fit: 'Owned fulfillment centers, cross-docking hubs, and logistics facilities along main highway corridors.',
           liquidity: 'Strong appetite from Brazilian logistics FIIs targeting long-term atypical leases.',
-          criteria: 'Strategic highway access, dock doors, functional clear height, and efficient truck courts.',
+          criteria: 'Direct highway access, dock doors, functional clear height, and efficient truck courts.',
         },
         {
           icon: Factory,
@@ -110,7 +110,7 @@ export function SaleAndLeasebackPage() {
         {
           label: '01 · Valor do Imóvel e Cap Rate',
           title: 'Equilíbrio entre valor de venda e aluguel sustentável',
-          desc: 'O preço de venda é calibrado pelo valor de mercado do imóvel (laudo técnico e comparáveis reais) combinado ao cap rate exigido pelo investidor. Evitamos aluguéis artificialmente inflados para "forçar" um preço maior — pois isso eleva o risco de crédito e afasta compradores institucionais.',
+          desc: 'O preço de venda é calibrado pelo valor de mercado do imóvel (laudo técnico e comparáveis reais) combinado ao cap rate exigido pelo investidor. Evitamos aluguéis artificialmente inflados para forçar um preço maior, pois isso eleva o risco de crédito e afasta compradores institucionais.',
         },
         {
           label: '02 · Contrato Atípico (Art. 54-A)',
@@ -120,7 +120,7 @@ export function SaleAndLeasebackPage() {
         {
           label: '03 · Regime Triple-Net e Buyback',
           title: 'Manutenção sob controle do ocupante e opção de recompra',
-          desc: 'Na prática institucional, a empresa ocupante mantém autonomia operacional sobre o imóvel (IPTU, seguro e manutenção — modelo triple-net) e pode incluir cláusula de opção de recompra (buyback) em janelas definidas ou ao término do contrato, com critério objetivo de preço.',
+          desc: 'Na prática institucional, a empresa ocupante mantém autonomia operacional sobre o imóvel (IPTU, seguro e manutenção no modelo triple-net) e pode incluir cláusula de opção de recompra (buyback) em janelas definidas ou ao término do contrato, com critério objetivo de preço.',
         },
         {
           label: '04 · Crédito e Eficiência Tributária',
@@ -137,7 +137,7 @@ export function SaleAndLeasebackPage() {
         {
           label: '02 · Atypical Lease (Art. 54-A)',
           title: '5 to 20-year term without judicial rent resets',
-          desc: 'Governed by Article 54-A of Brazil’s Tenancy Law (Law 8,245/91), atypical leases uphold freely negotiated terms: 5 to 20-year duration, annual IPCA inflation adjustment, waiver of statutory rent revision actions, and full-term early termination protection.',
+          desc: 'Governed by Article 54-A of Brazil\'s Tenancy Law (Law 8,245/91), atypical leases uphold freely negotiated terms: 5 to 20-year duration, annual IPCA inflation adjustment, waiver of statutory rent revision actions, and full-term early termination protection.',
         },
         {
           label: '03 · Triple-Net & Buyback Mechanics',
@@ -147,7 +147,7 @@ export function SaleAndLeasebackPage() {
         {
           label: '04 · Credit & Tax Efficiency',
           title: 'EBITDA coverage and OPEX tax deductibility',
-          desc: 'Institutional buyers underwrite rent coverage against company EBITDA and balance-sheet strength. Under Brazil’s Lucro Real tax regime, lease payments qualify as deductible operating expenses (OPEX), often outperforming costly bank debt.',
+          desc: 'Institutional buyers underwrite rent coverage against company EBITDA and balance-sheet strength. Under Brazil\'s Lucro Real tax regime, lease payments qualify as deductible operating expenses (OPEX), often outperforming costly bank debt.',
         },
       ];
 
@@ -183,7 +183,7 @@ export function SaleAndLeasebackPage() {
         {
           criteria: 'Net Cash Unlocked',
           slb: 'Up to 100% of market value paid in cash at closing',
-          debt: 'Typically capped at 50%–70% LTV collateral ratios',
+          debt: 'Typically capped at 50% to 70% LTV collateral ratios',
         },
         {
           criteria: 'Balance Sheet & Credit Lines',
@@ -222,7 +222,7 @@ export function SaleAndLeasebackPage() {
         {
           step: '03',
           title: 'Teaser e Abordagem Confidencial',
-          desc: 'Preparamos o dossiê técnico-financeiro e apresentamos a oportunidade sob NDA diretamente a Fundos Imobiliários (FIIs), gestoras e investidores institucionais com mandato ativo.',
+          desc: 'Preparamos o material técnico e financeiro e apresentamos a oportunidade sob NDA diretamente a Fundos Imobiliários (FIIs), gestoras e investidores institucionais com mandato ativo.',
         },
         {
           step: '04',
@@ -232,7 +232,7 @@ export function SaleAndLeasebackPage() {
         {
           step: '05',
           title: 'Escritura Simultânea e Crédito em Conta',
-          desc: 'A escritura de compra e venda e o contrato atípico de locação são assinados no mesmo ato, liberando os recursos líquidos no caixa sem qualquer parada operacional.',
+          desc: 'A escritura de compra e venda e o contrato atípico de locação são assinados no mesmo ato, liberando os recursos líquidos no caixa sem interromper a operação.',
         },
       ]
     : [
@@ -249,7 +249,7 @@ export function SaleAndLeasebackPage() {
         {
           step: '03',
           title: 'Confidential Teaser & Investor Placement',
-          desc: 'We package the financial and technical dossier and approach Brazilian REITs (FIIs) and institutional capital directly under strict NDA.',
+          desc: 'We package the financial and technical dossier and approach Brazilian REITs (FIIs) and institutional capital directly under NDA.',
         },
         {
           step: '04',
@@ -286,9 +286,9 @@ export function SaleAndLeasebackPage() {
             'Definimos em contrato a divisão exata entre manutenção rotineira, seguro patrimonial, IPTU e benfeitorias, evitando passivos surpresa ao longo da locação.',
         },
         {
-          risk: 'Perda definitiva de um imóvel estratégico para o negócio',
+          risk: 'Perda definitiva de um imóvel essencial para a operação',
           mitigation:
-            'Estruturamos direito de preferência legal e, quando faz sentido para o comprador e vendedor, cláusula de opção de recompra (buyback) com fórmula de preço pré-acordada.',
+            'Estruturamos direito de preferência legal e, quando faz sentido para comprador e vendedor, cláusula de opção de recompra (buyback) com fórmula de preço pré-acordada.',
         },
       ]
     : [
@@ -300,7 +300,7 @@ export function SaleAndLeasebackPage() {
         {
           risk: 'Rent burden exceeding long-term operating cash flow',
           mitigation:
-            'We anchor rent to real submarket comps and conservative EBITDA coverage ratios so lease payments never strain core business margins.',
+            'We anchor rent to real submarket comps and conservative EBITDA coverage ratios so lease payments never strain operating margins.',
         },
         {
           risk: 'Capital gains tax on property divestment',
@@ -313,9 +313,9 @@ export function SaleAndLeasebackPage() {
             'Clear contractual allocation of routine maintenance, structural CapEx, property taxes, insurance, and improvements eliminates surprises over the lease term.',
         },
         {
-          risk: 'Permanent loss of a mission-critical facility',
+          risk: 'Permanent loss of an essential operating facility',
           mitigation:
-            'We negotiate statutory right of first refusal and, where mutually aligned, a pre-defined buyback option with transparent repurchase pricing.',
+            'We negotiate statutory right of first refusal and, where both sides agree, a pre-defined buyback option with transparent repurchase pricing.',
         },
       ];
 
@@ -332,7 +332,7 @@ export function SaleAndLeasebackPage() {
         'The property is an office headquarters, logistics warehouse, manufacturing plant, or established retail/institutional site.',
         'Property title and permits are clean (or curable prior to closing).',
         'The business intends to remain operating at the location for the next 5 to 20 years.',
-        'Proceeds have a clear strategic use: expansion, new units, equipment, M&A, or high-cost debt reduction.',
+        'Proceeds have a clear capital use: expansion, new units, equipment, M&A, or high-cost debt reduction.',
       ];
 
   const initialReviewInputs = isPt
@@ -343,7 +343,7 @@ export function SaleAndLeasebackPage() {
         },
         {
           title: 'Metragens aproximadas',
-          desc: 'Área de terreno e área construída (m²), além de eventuais especificações técnicas principais.',
+          desc: 'Área de terreno e área construída (m²), além das especificações técnicas principais.',
         },
         {
           title: 'Matrícula ou IPTU (se disponível)',
@@ -365,7 +365,7 @@ export function SaleAndLeasebackPage() {
         },
         {
           title: 'Approximate square footage',
-          desc: 'Land area and gross building area (sqm), plus key operational specifications.',
+          desc: 'Land area and gross building area (sqm), plus main operational specifications.',
         },
         {
           title: 'Title deed or property tax bill (if on hand)',
@@ -373,7 +373,7 @@ export function SaleAndLeasebackPage() {
         },
         {
           title: 'Lease horizon & capital objective',
-          desc: 'Target term (5–20 years), interest in a buyback clause, and intended use of proceeds.',
+          desc: 'Target term (5 to 20 years), interest in a buyback clause, and intended use of proceeds.',
         },
         {
           title: 'Corporate occupier profile',
@@ -386,12 +386,12 @@ export function SaleAndLeasebackPage() {
         {
           question: 'O que é Sale & Leaseback no mercado imobiliário brasileiro?',
           answer:
-            'Sale & Leaseback (venda com locação simultânea) é a operação em que uma empresa vende seu imóvel próprio em funcionamento — como sede corporativa, galpão logístico, fábrica ou loja — para um fundo imobiliário (FII) ou investidor institucional e, no mesmo ato, assina um contrato de locação de longo prazo (geralmente de 5 a 20 anos) para continuar operando normalmente no local.',
+            'Sale & Leaseback (venda com locação simultânea) é a operação em que uma empresa vende seu imóvel próprio em funcionamento (como sede corporativa, galpão logístico, fábrica ou loja) para um fundo imobiliário (FII) ou investidor institucional e, no mesmo ato, assina um contrato de locação de longo prazo (geralmente de 5 a 20 anos) para continuar operando normalmente no local.',
         },
         {
           question: 'Quais tipos de imóveis podem fazer Sale & Leaseback?',
           answer:
-            'Os ativos com maior aderência e liquidez no Brasil são sedes corporativas e edifícios de escritórios ocupados, galpões logísticos e centros de distribuição, plantas industriais em operação e ativos comerciais consolidados (supermercados, hospitais, clínicas, faculdades e concessionárias) em boas localizações e com matrícula regular.',
+            'Os ativos com maior liquidez no Brasil são sedes corporativas e edifícios de escritórios ocupados, galpões logísticos e centros de distribuição, plantas industriais em operação e ativos comerciais consolidados (supermercados, hospitais, clínicas, faculdades e concessionárias) em boas localizações e com matrícula regular.',
         },
         {
           question: 'Como é definido o preço de venda e o valor do aluguel no Sale & Leaseback?',
@@ -401,7 +401,7 @@ export function SaleAndLeasebackPage() {
         {
           question: 'Minha empresa corre risco de despejo ou revisão abrupta de aluguel?',
           answer:
-            'Não. O contrato é estruturado na modalidade atípica prevista no Art. 54-A da Lei do Inquilinato (Lei 8.245/91), com prazo firme de 5 a 20 anos, reajuste previsível pelo IPCA e renúncia à ação revisional. Além disso, a cláusula de vigência pode ser averbada na matrícula do imóvel, garantindo a permanência mesmo em caso de futura revenda pelo investidor.',
+            'Não. O contrato é estruturado na modalidade atípica prevista no Art. 54-A da Lei do Inquilinato (Lei 8.245/91), com prazo firme de 5 a 20 anos, reajuste previsível pelo IPCA e renúncia à ação revisional. A cláusula de vigência também pode ser averbada na matrícula do imóvel, garantindo a permanência mesmo em caso de futura revenda pelo investidor.',
         },
         {
           question: 'É possível incluir opção de recompra (buyback) no contrato?',
@@ -423,7 +423,7 @@ export function SaleAndLeasebackPage() {
         {
           question: 'What is Sale & Leaseback in the Brazilian commercial real estate market?',
           answer:
-            'Sale & Leaseback is a transaction in which a company sells its operating real estate—such as corporate offices, logistics warehouses, factories, or established commercial units—to a real estate fund (FII) or institutional investor and simultaneously signs a 5 to 20-year lease to continue operating uninterrupted at the same facility.',
+            'Sale & Leaseback is a transaction where a company sells its operating real estate (such as corporate offices, logistics warehouses, factories, or established commercial units) to a real estate fund (FII) or institutional investor and simultaneously signs a 5 to 20-year lease to stay in the same facility without disrupting operations.',
         },
         {
           question: 'Which types of properties qualify for Sale & Leaseback?',
@@ -438,12 +438,12 @@ export function SaleAndLeasebackPage() {
         {
           question: 'Does our company face eviction risk or sudden rent hikes?',
           answer:
-            'No. Transactions use long-term atypical leases under Article 54-A of Brazil’s Tenancy Law (Law 8,245/91), typically spanning 5 to 20 years with predictable IPCA indexation and no statutory rent revision actions. Registering the continuity clause on title further protects occupancy even if the buyer later sells the asset.',
+            'No. Transactions use long-term atypical leases under Article 54-A of Brazil\'s Tenancy Law (Law 8,245/91), typically spanning 5 to 20 years with predictable IPCA indexation and no statutory rent revision actions. Registering the continuity clause on title further protects occupancy even if the buyer later sells the asset.',
         },
         {
           question: 'Can we include a buyback repurchase option?',
           answer:
-            'Yes. When aligned with buyer and seller objectives, contracts can include a pre-agreed buyback option exercisable at specific windows or lease maturity under a transparent pricing formula, alongside statutory right of first refusal.',
+            'Yes. When buyer and seller agree, contracts can include a pre-agreed buyback option exercisable at specific windows or lease maturity under a transparent pricing formula, alongside statutory right of first refusal.',
         },
         {
           question: 'How long does a Sale & Leaseback transaction take to close?',
@@ -453,7 +453,7 @@ export function SaleAndLeasebackPage() {
         {
           question: 'Is the investor outreach process confidential?',
           answer:
-            'Yes. Octis runs a strictly confidential process starting with an anonymized blind teaser and requiring NDAs before disclosing company or exact asset identity to qualified institutional buyers.',
+            'Yes. Octis runs a confidential process starting with an anonymized blind teaser and requiring NDAs before disclosing company or exact asset identity to qualified institutional buyers.',
         },
       ];
 
@@ -472,7 +472,7 @@ export function SaleAndLeasebackPage() {
         '@type': 'Service',
         '@id': 'https://octis.com.br/servicos/sale-and-leaseback#service',
         name: isPt
-          ? 'Sale & Leaseback Corporativo — Venda e Locação Simultânea de Imóveis'
+          ? 'Sale & Leaseback Corporativo: Venda e Locação Simultânea de Imóveis'
           : 'Corporate Sale & Leaseback Advisory in Brazil',
         alternateName: [
           'Sale and Leaseback',
@@ -491,7 +491,7 @@ export function SaleAndLeasebackPage() {
         },
         description: isPt
           ? 'Estruturação completa de operações de Sale & Leaseback no Brasil para sedes corporativas, galpões logísticos, fábricas e imóveis comerciais próprios com contratos atípicos de 5 a 20 anos e opção de recompra.'
-          : 'End-to-end corporate Sale & Leaseback structuring in Brazil for owned offices, warehouses, industrial plants, and commercial properties with 5 to 20-year atypical leases.',
+          : 'Corporate Sale & Leaseback structuring in Brazil for owned offices, warehouses, industrial plants, and commercial properties with 5 to 20-year atypical leases.',
         areaServed: {
           '@type': 'Country',
           name: 'Brasil',
@@ -587,7 +587,7 @@ export function SaleAndLeasebackPage() {
             <span className="w-1.5 h-1.5 bg-[#c59b27]" />
             <span>
               {isPt
-                ? 'Desmobilização Imobiliária & Capital Estratégico'
+                ? 'Desmobilização Imobiliária & Liquidez'
                 : 'Corporate Real Estate Monetization & Capital'}
             </span>
           </div>
@@ -612,15 +612,15 @@ export function SaleAndLeasebackPage() {
                 )}
               </h1>
 
-              {/* AEO / Decision Direct Answer Box */}
+              {/* Decision Direct Answer Box */}
               <div className="bg-white border border-gray-200 p-6 md:p-7 mb-8">
                 <h2 className="text-xs uppercase tracking-widest font-semibold text-[#0a1d37] mb-2">
                   {isPt ? 'Como funciona na prática?' : 'How does it work in practice?'}
                 </h2>
                 <p className="text-sm sm:text-base text-gray-700 font-light leading-relaxed">
                   {isPt
-                    ? 'No Sale & Leaseback (venda com locação simultânea), sua empresa vende a sede corporativa, o galpão logístico, a fábrica ou o ponto comercial próprio para um fundo imobiliário (FII) ou investidor institucional e assina, no mesmo ato, um contrato atípico de locação de 5 a 20 anos. O capital antes imobilizado entra líquido no caixa — sem paralisar a operação e com possibilidade de opção de recompra (buyback).'
-                    : 'In a Sale & Leaseback, your company sells its occupied corporate office, logistics warehouse, manufacturing plant, or established retail facility to a Brazilian REIT (FII) or institutional investor and simultaneously signs a 5 to 20-year atypical lease. Locked real estate equity converts directly into liquid cash with uninterrupted operations and optional buyback rights.'}
+                    ? 'No Sale & Leaseback (venda com locação simultânea), sua empresa vende a sede corporativa, o galpão logístico, a fábrica ou o ponto comercial próprio para um fundo imobiliário (FII) ou investidor institucional e assina, no mesmo ato, um contrato atípico de locação de 5 a 20 anos. O capital antes imobilizado entra líquido no caixa, sem interromper a operação e com possibilidade de opção de recompra (buyback).'
+                    : 'In a Sale & Leaseback, your company sells its occupied corporate office, logistics warehouse, manufacturing plant, or established retail facility to a Brazilian REIT (FII) or institutional investor and simultaneously signs a 5 to 20-year atypical lease. Locked real estate equity converts directly into liquid cash without disrupting operations, with optional buyback rights.'}
                 </p>
               </div>
 
@@ -765,7 +765,7 @@ export function SaleAndLeasebackPage() {
                     </div>
                     <div>
                       <span className="font-semibold text-[#0a1d37] uppercase tracking-wider text-[10px] block">
-                        {isPt ? 'Critérios Técnicos' : 'Key Criteria'}
+                        {isPt ? 'Critérios Técnicos' : 'Technical Criteria'}
                       </span>
                       <span className="text-gray-600 font-light">{asset.criteria}</span>
                     </div>
@@ -792,8 +792,8 @@ export function SaleAndLeasebackPage() {
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'Uma operação bem-sucedida equilibra três variáveis: valor justo do imóvel, aluguel mensal compatível com o caixa da empresa e segurança jurídica para ambos os lados.'
-                : 'A successful transaction aligns three core variables: fair asset valuation, sustainable rent relative to corporate cash flow, and clear legal certainty for both parties.'}
+                ? 'Uma boa operação equilibra três variáveis: valor justo do imóvel, aluguel mensal compatível com o caixa da empresa e regras contratuais claras para os dois lados.'
+                : 'A sound transaction balances three variables: fair asset pricing, rent that fits operating cash flow, and clear legal terms for both sides.'}
             </p>
           </div>
 
@@ -919,8 +919,8 @@ export function SaleAndLeasebackPage() {
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
-                ? 'Principais Riscos do Sale & Leaseback — e Como Mitigamos Cada Um'
-                : 'Key Sale & Leaseback Risks — and How We Mitigate Them'}
+                ? 'Principais riscos do Sale & Leaseback e como mitigar cada um'
+                : 'Main Sale & Leaseback risks and how to mitigate them'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
@@ -1062,8 +1062,8 @@ export function SaleAndLeasebackPage() {
                     ? 'Seu imóvel reúne os requisitos centrais buscados por FIIs e investidores institucionais de Sale & Leaseback. Vale avançar para uma estimativa preliminar de valor e aluguel.'
                     : 'Your property meets the core criteria targeted by institutional Sale & Leaseback buyers. It is ready for a preliminary valuation and lease estimate.'
                   : isPt
-                  ? 'Mesmo com 2 ou 3 itens atendidos — ou pendências simples de documentação — nossa equipe avalia alternativas de estruturação ou venda tradicional.'
-                  : 'Even if only 2–3 criteria apply—or minor title items need curing—our team can evaluate structuring paths or outright sale options.'}
+                  ? 'Mesmo com 2 ou 3 itens atendidos (ou pendências simples de documentação), nossa equipe avalia alternativas de estruturação ou venda tradicional.'
+                  : 'Even if only 2 or 3 criteria apply, or minor title items need curing, our team can evaluate structuring paths or outright sale options.'}
               </div>
             </div>
 
@@ -1112,8 +1112,8 @@ export function SaleAndLeasebackPage() {
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed mb-5">
                   {isPt
-                    ? 'Envie os dados básicos do imóvel para nossa equipe estruturar uma leitura inicial de valor de venda, faixa de cap rate e aderência com investidores — sem compromisso.'
-                    : 'Share basic property details for an initial estimate of market sale value, cap rate range, and institutional buyer appetite—with zero obligation.'}
+                    ? 'Envie os dados básicos do imóvel para nossa equipe estruturar uma leitura inicial de valor de venda, faixa de cap rate e aderência com investidores, sem compromisso.'
+                    : 'Share basic property details for an initial estimate of market sale value, cap rate range, and institutional buyer appetite, with no obligation.'}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
@@ -1147,7 +1147,7 @@ export function SaleAndLeasebackPage() {
         </div>
       </section>
 
-      {/* Section 6: FAQ (AEO — Synced with FAQPage JSON-LD) */}
+      {/* Section 6: FAQ (Synced with FAQPage JSON-LD) */}
       <section className="py-16 md:py-24 bg-[#f8fafc] border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="text-center mb-12">
@@ -1157,12 +1157,12 @@ export function SaleAndLeasebackPage() {
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-3 font-normal">
               {isPt
-                ? 'Dúvidas Decisivas Sobre Sale & Leaseback'
-                : 'Key Questions About Sale & Leaseback'}
+                ? 'Dúvidas frequentes sobre Sale & Leaseback'
+                : 'Common questions about Sale & Leaseback'}
             </h2>
             <p className="text-gray-600 text-sm font-light">
               {isPt
-                ? 'Respostas objetivas sobre ativos elegíveis, precificação, contrato atípico, opção de recompra, prazos e sigilo.'
+                ? 'Respostas diretas sobre ativos elegíveis, precificação, contrato atípico, opção de recompra, prazos e sigilo.'
                 : 'Direct answers on eligible properties, valuation, atypical leases, buyback options, timelines, and confidentiality.'}
             </p>
           </div>
