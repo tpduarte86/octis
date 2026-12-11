@@ -323,6 +323,7 @@ export const corridorsData: CorridorHub[] = [
     negotiationNoteEn:
       'For incumbent Itaim Bibi tenants facing steep renewal hikes, we benchmark credible competing options nearby and in Vila Olímpia to strengthen leverage at the negotiating table.',
     featuredSlugs: [
+      'edificio-quantum',
       'infinity-tower',
       'sao-paulo-corporate-towers',
       'birmann-32',
