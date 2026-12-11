@@ -57,6 +57,7 @@ A Tenant Representation consultancy (representação exclusiva de ocupantes ou i
 - [Viva Torre Corporativa — Santo Amaro / Campo Belo, São Paulo](https://octis.com.br/edificios/viva-torre-corporativa): Av. Vereador José Diniz, 3465 — Triple-A LEED Platinum tower 3.8 km from Congonhas Airport, 1,200 sqm to 1,308 sqm BOMA floorplates (24,000 sqm total), 3.00 m clear ceiling, 100% 24h+ backup generators, 497 parking spaces, and indicative leasing ranges.
 
 ### Corporate Building Technical Profiles (São Paulo)
+- [Edifício Quantum — Itaim Bibi](https://octis.com.br/edificios/edificio-quantum): Rua Joaquim Floriano, 951 — 9 office floors (~950 sqm each, 10,230 sqm total) plus rooftop with 72-seat auditorium and open terrace, balconies on every floor, 360° terrace on the 6th floor, VRF HVAC, 100% backup generator, LEED Gold targeted.
 - [JK Square — Itaim Bibi](https://octis.com.br/edificios/jk-square): Rua Tenente Negrão, 100 — 19 floors (1,000 to 2,169 sqm), 31,305 sqm mixed-use complex, LEED Gold pre-certified.
 - [O Parque — Torre Orvalho — Jardim das Acácias](https://octis.com.br/edificios/o-parque-torre-orvalho): Av. Roque Petroni Júnior, 630 — Triple-A, 18 floors (1,114 to 1,148 sqm), 20,345 sqm, LEED Gold Core & Shell.
 - [RM Square — Vila Cordeiro](https://octis.com.br/edificios/rm-square): Rua Pascoal Pais, 525 — Triple-A, 1,307 sqm floorplates, 724 parking stalls, LEED, 200 m from Vila Cordeiro Station.

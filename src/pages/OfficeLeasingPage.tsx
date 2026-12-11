@@ -225,6 +225,9 @@ export function OfficeLeasingPage() {
                     : 'High-demand hub for banks, asset managers, tech, and law firms. Low vacancy means quick touring decisions and firm negotiation on rent-free months and fit-out allowances.'}
                 </p>
                 <div className="flex flex-wrap gap-3 text-xs font-medium">
+                  <Link to="/edificios/edificio-quantum" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
+                    Edifício Quantum
+                  </Link>
                   <Link to="/edificios/birmann-32" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
                     Birmann 32 (B32)
                   </Link>
