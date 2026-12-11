@@ -946,7 +946,7 @@ export function SaleAndLeasebackPage() {
                     </div>
                     <div>
                       <span className="font-semibold text-[#0a1d37] uppercase tracking-wider text-[10px] block">
-                        {isPt ? 'Critérios Técnicos' : 'Key Criteria'}
+                        {isPt ? 'Critérios Técnicos' : 'Technical Criteria'}
                       </span>
                       <span className="text-gray-600 font-light">{asset.criteria}</span>
                     </div>

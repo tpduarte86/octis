@@ -23,8 +23,8 @@ export function Hero() {
           fetchPriority="high"
           alt={
             language === 'en'
-              ? 'Prime corporate office towers skyline in São Paulo — Octis Real Estate advisory'
-              : 'Skyline de edifícios corporativos de alto padrão em São Paulo — Octis Real Estate'
+              ? 'Prime corporate office towers skyline in São Paulo, Octis Real Estate advisory'
+              : 'Skyline de edifícios corporativos de alto padrão em São Paulo, Octis Real Estate'
           }
           className="w-full h-full object-cover object-center scale-105 filter blur-[2px] md:blur-[3px] opacity-40"
         />

@@ -84,7 +84,7 @@ export function WarehouseLeasingPage() {
     : [
         {
           title: 'Clear ceiling height',
-          text: '12 meters or higher in modern logistics parks for vertical racking, or 8–10 meters in urban last-mile facilities.',
+          text: '12 meters or higher in modern logistics parks for vertical racking, or 8 to 10 meters in urban last-mile facilities.',
         },
         {
           title: 'Floor load capacity',
@@ -243,7 +243,7 @@ export function WarehouseLeasingPage() {
           <p className="text-base md:text-lg text-gray-600 font-light max-w-3xl leading-relaxed mb-8">
             {isPt
               ? 'Mapeamos módulos em condomínios logísticos AAA, galpões urbanos para última milha e áreas industriais prontas ou sob encomenda. Negociamos aluguel, carência e adequações defendendo apenas a empresa ocupante.'
-              : 'We source modules inside Class A logistics parks, urban last-mile facilities, and standalone or built-to-suit industrial warehouses—negotiating rent, rent-free periods, and upgrades exclusively for the occupier.'}
+              : 'We source modules inside Class A logistics parks, urban last-mile facilities, and standalone or built-to-suit industrial warehouses, negotiating rent, rent-free periods, and upgrades exclusively for the occupier.'}
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -496,12 +496,12 @@ export function WarehouseLeasingPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-2xl mb-10">
             <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 mb-3 font-normal">
-              {isPt ? 'Principais polos para alugar galpão logístico' : 'Key logistics corridors covered'}
+              {isPt ? 'Principais polos para alugar galpão logístico' : 'Main logistics corridors we cover'}
             </h2>
             <p className="text-sm text-gray-600 font-light leading-relaxed">
               {isPt
                 ? 'A escolha do corredor define o custo de frete, a disponibilidade de mão de obra e a tributação da operação.'
-                : 'Corridor choice directly impacts freight cost, labor supply, and state tax structure.'}
+                : 'Corridor choice directly shapes freight cost, labor supply, and state tax structure.'}
             </p>
           </div>
 
@@ -514,7 +514,7 @@ export function WarehouseLeasingPage() {
               <p className="text-sm text-gray-600 font-light leading-relaxed">
                 {isPt
                   ? 'Eixo Anhanguera e Bandeirantes, maior concentração de condomínios logísticos AAA do Brasil. Módulos de 1.500 m² até grandes centros de distribuição acima de 50.000 m².'
-                  : 'Along the Anhanguera and Bandeirantes highways—Brazil’s largest concentration of Class A logistics parks, ranging from 1,500 sqm modules to 50,000+ sqm hubs.'}
+                  : 'Along the Anhanguera and Bandeirantes highways, Brazil\'s largest concentration of Class A logistics parks, ranging from 1,500 sqm modules to 50,000+ sqm hubs.'}
               </p>
             </div>
 
@@ -525,8 +525,8 @@ export function WarehouseLeasingPage() {
               </div>
               <p className="text-sm text-gray-600 font-light leading-relaxed">
                 {isPt
-                  ? 'Ligação direta com o Aeroporto de Guarulhos, Marginal Tietê e eixo Rio–São Paulo. Forte procura de e-commerce, operadores logísticos e carga aérea.'
-                  : 'Direct connection to Guarulhos International Airport, Marginal Tietê, and the São Paulo–Rio highway, heavily used by e-commerce and 3PL operators.'}
+                  ? 'Ligação direta com o Aeroporto de Guarulhos, Marginal Tietê e eixo Rio/São Paulo. Forte procura de e-commerce, operadores logísticos e carga aérea.'
+                  : 'Direct connection to Guarulhos International Airport, Marginal Tietê, and the São Paulo/Rio highway, heavily used by e-commerce and 3PL operators.'}
               </p>
             </div>
 
@@ -537,8 +537,8 @@ export function WarehouseLeasingPage() {
               </div>
               <p className="text-sm text-gray-600 font-light leading-relaxed">
                 {isPt
-                  ? 'Polos de alta liquidez no raio de 15 a 30 km da capital, ideais para distribuição rápida na cidade de São Paulo com menor tempo de deslocamento.'
-                  : 'High-liquidity corridors within 15–30 km of central São Paulo, suited for same-day metro distribution and shorter truck routes.'}
+                  ? 'Polos de alta procura no raio de 15 a 30 km da capital, voltados para distribuição rápida na cidade de São Paulo com menor tempo de rota.'
+                  : 'Active logistics corridors within 15 to 30 km of central São Paulo, suited for same-day metro distribution and shorter truck routes.'}
               </p>
             </div>
 
@@ -568,8 +568,8 @@ export function WarehouseLeasingPage() {
             </h2>
             <p className="text-sm text-gray-600 font-light">
               {isPt
-                ? 'Itens que verificamos em cada visita para evitar gargalo operacional após a mudança.'
-                : 'Core specifications we verify on site to prevent operational bottlenecks after move-in.'}
+                ? 'Itens que conferimos em cada visita para evitar gargalo operacional depois da mudança.'
+                : 'Specifications we check on site to prevent operational bottlenecks after move-in.'}
             </p>
           </div>
 
@@ -789,8 +789,8 @@ export function WarehouseLeasingPage() {
           </h2>
           <p className="text-gray-200 text-sm md:text-base font-light mb-8 max-w-xl mx-auto">
             {isPt
-              ? 'Informe metragem, cidade ou rodovia desejada e número de docas. Enviamos um levantamento objetivo das áreas disponíveis.'
-              : 'Share your required size, target corridor, and dock count. We will send a focused shortlist of available facilities.'}
+              ? 'Informe metragem, cidade ou rodovia desejada e número de docas. Enviamos a lista de áreas disponíveis com valores e especificações reais.'
+              : 'Share your required size, target corridor, and dock count. We will send available options with real specs and rents.'}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

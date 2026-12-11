@@ -207,8 +207,8 @@ export function OfficeLeasingPage() {
             </h2>
             <p className="text-sm text-gray-600 font-light leading-relaxed">
               {isPt
-                ? 'Cada eixo da cidade tem perfil próprio de metragem, preço de aluguel e acesso de transporte.'
-                : 'Each business district offers distinct floorplate sizes, rental brackets, and transit access.'}
+                ? 'Metragem de laje, aluguel pedido e acesso ao metrô mudam bastante de um eixo para outro.'
+                : 'Floorplate sizes, asking rents, and subway access vary sharply from one district to the next.'}
             </p>
           </div>
 
@@ -222,7 +222,7 @@ export function OfficeLeasingPage() {
                 <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
                   {isPt
                     ? 'Eixo mais disputado por bancos, gestoras, tecnologia e escritórios de advocacia. A vacância baixa exige agilidade na visita e negociação firme de carência e benfeitorias.'
-                    : 'High-demand hub for banks, asset managers, tech, and law firms. Low vacancy calls for fast touring and disciplined negotiation on rent-free months and fit-out allowances.'}
+                    : 'High-demand hub for banks, asset managers, tech, and law firms. Low vacancy means quick touring decisions and firm negotiation on rent-free months and fit-out allowances.'}
                 </p>
                 <div className="flex flex-wrap gap-3 text-xs font-medium">
                   <Link to="/edificios/birmann-32" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
@@ -294,7 +294,7 @@ export function OfficeLeasingPage() {
                 <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
                   {isPt
                     ? 'Acesso direto a várias linhas de metrô e mistura equilibrada entre torres Triple A e edifícios boutique de 250 m² a 1.300 m², muito procurados por equipes híbridas.'
-                    : 'Direct access to multiple subway lines with a balanced mix of Triple-A towers and 250–1,300 sqm boutique buildings favored by hybrid teams.'}
+                    : 'Direct access to multiple subway lines with a mix of Triple-A towers and 250 to 1,300 sqm boutique buildings suited to hybrid teams.'}
                 </p>
                 <div className="flex flex-wrap gap-3 text-xs font-medium">
                   <Link to="/edificios/edificio-cyk" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
@@ -327,7 +327,7 @@ export function OfficeLeasingPage() {
                 <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
                   {isPt
                     ? 'Aluguel por m² mais baixo sem abrir mão de piso elevado, gerador total e lajes amplas ou mobiliadas. Boa alternativa para reduzir despesa mensal de ocupação.'
-                    : 'Lower rent per sqm while keeping raised floors, full backup generators, and ready-to-move or large suites—well suited to reducing monthly occupancy cost.'}
+                    : 'Lower rent per sqm while keeping raised floors, full backup generators, and ready-to-move or large suites, a practical way to cut monthly occupancy costs.'}
                 </p>
                 <div className="flex flex-wrap gap-3 text-xs font-medium">
                   <Link to="/edificios/birmann-12" className="text-[#0a1d37] underline underline-offset-4 hover:text-[#c59b27]">
@@ -365,8 +365,8 @@ export function OfficeLeasingPage() {
             </h2>
             <p className="text-sm text-gray-600 font-light leading-relaxed">
               {isPt
-                ? 'Três pontos diretos que evitam custo escondido no contrato.'
-                : 'Three practical points that prevent hidden lease costs.'}
+                ? 'Três pontos práticos para conferir antes da assinatura.'
+                : 'Three practical points to check before signing.'}
             </p>
           </div>
 
@@ -378,7 +378,7 @@ export function OfficeLeasingPage() {
               <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
                 {isPt ? (
                   <>
-                    Olhar apenas o aluguel pedido engana: condomínio, IPTU e eficiência da planta mudam a conta final. Em nosso serviço de{' '}
+                    O aluguel pedido conta só parte da história: condomínio, IPTU e aproveitamento da planta mudam o custo real por estação de trabalho. Em nosso serviço de{' '}
                     <Link to="/servicos/tenant-representation" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
                       Tenant Representation
                     </Link>
@@ -386,7 +386,7 @@ export function OfficeLeasingPage() {
                   </>
                 ) : (
                   <>
-                    Asking rent alone can mislead: service charges, property taxes, and floorplate efficiency change the real monthly total. Through our{' '}
+                    Asking rent is only part of the bill: service charges, property taxes, and floorplate efficiency change the real monthly cost per seat. Through our{' '}
                     <Link to="/servicos/tenant-representation" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
                       Tenant Representation
                     </Link>{' '}
@@ -566,8 +566,8 @@ export function OfficeLeasingPage() {
           </h2>
           <p className="text-gray-200 text-sm md:text-base font-light mb-8 max-w-xl mx-auto">
             {isPt
-              ? 'Envie metragem aproximada, região preferida e prazo. Montamos uma seleção objetiva de imóveis corporativos disponíveis.'
-              : 'Share your target size, preferred district, and timeline. We will prepare a focused shortlist of available corporate offices.'}
+              ? 'Envie metragem aproximada, região preferida e prazo. Montamos uma seleção de imóveis corporativos com disponibilidade e valores reais.'
+              : 'Share your target size, preferred district, and timeline. We will send a short list of matching spaces with real availability and rents.'}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
