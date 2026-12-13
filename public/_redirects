@@ -34,5 +34,13 @@
 /free-zone-industrial-brasil       /zona-alfandegada-industrial 301
 /entreposto-industrial             /zona-alfandegada-industrial 301
 
+# Sell Land & House to Developer Aliases
+/vender-casa-para-construtora      /vender-terreno-para-construtora 301
+/vender-imovel-para-construtora    /vender-terreno-para-construtora 301
+/vender-imovel-para-incorporadora  /vender-terreno-para-construtora 301
+/venda-de-terreno-para-construtora /vender-terreno-para-construtora 301
+/construtora-que-compra-terreno    /vender-terreno-para-construtora 301
+/construtora-que-compra-casas      /vender-terreno-para-construtora 301
+
 # Single Page App Routing (SPA fallback)
 /*                                 /index.html 200

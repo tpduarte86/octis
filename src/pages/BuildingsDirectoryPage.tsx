@@ -104,8 +104,8 @@ export function BuildingsDirectoryPage() {
       <SEOHead
         titlePt="Edifícios Corporativos e Galpões Logísticos no Brasil | Octis Real Estate"
         titleEn="Corporate Buildings & Logistics Warehouses in Brazil | Octis Real Estate"
-        descriptionPt="Diretório de edifícios corporativos em São Paulo e galpões logísticos no Brasil (Pátria e MARQ) com fichas técnicas e consultoria Tenant Representation."
-        descriptionEn="Directory of corporate office buildings in São Paulo and logistics warehouses across Brazil (Pátria & MARQ) with technical profiles and Tenant Representation advisory."
+        descriptionPt="Diretório de edifícios corporativos em São Paulo e galpões logísticos no Brasil (Pátria, Fulwood e MARQ) com fichas técnicas, plantas e Tenant Representation."
+        descriptionEn="Directory of corporate office buildings in São Paulo and logistics warehouses across Brazil (Pátria, Fulwood, and MARQ) with technical profiles, siteplans, and Tenant Representation."
         path="/edificios"
       />
 
@@ -138,8 +138,8 @@ export function BuildingsDirectoryPage() {
 
           <p className="text-base sm:text-lg text-gray-600 font-light max-w-3xl leading-relaxed mb-7">
             {isPt
-              ? 'Consulte fichas técnicas de torres corporativas nos principais eixos de São Paulo e galpões logísticos Triple A na Grande SP, com especificações prediais, plantas e atendimento via Tenant Representation.'
-              : 'Browse technical profiles of corporate office towers across São Paulo and Triple-A logistics warehouses in Greater São Paulo, including building specs, siteplans, and exclusive Tenant Representation advisory.'}
+              ? 'Consulte fichas técnicas de torres corporativas nos principais eixos de São Paulo e galpões logísticos no Brasil, com especificações prediais, plantas e atendimento via Tenant Representation.'
+              : 'Browse technical profiles of corporate office towers across São Paulo and logistics warehouses across Brazil, including building specs, siteplans, and Tenant Representation advisory.'}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">

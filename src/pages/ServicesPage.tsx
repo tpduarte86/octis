@@ -147,6 +147,30 @@ export function ServicesPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+
+          <div className="mt-5 bg-white border border-gray-200 px-8 py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div className="max-w-3xl">
+              <span className="text-[11px] uppercase tracking-widest text-[#c59b27] font-semibold block mb-1">
+                {language === 'en'
+                  ? 'Landowners & Houses for Development'
+                  : 'Terrenos, Casas e Áreas para Incorporação'}
+              </span>
+              <p className="text-sm text-gray-700 font-light leading-relaxed">
+                {language === 'en'
+                  ? 'Want to sell your land lot, house, or adjacent family properties to a real estate developer? We review zoning and compare cash and swap offers confidentially.'
+                  : 'Quer vender terreno, casa ou conjunto de lotes para uma construtora ou incorporadora? Conferimos o zoneamento e comparamos propostas em dinheiro ou permuta em sigilo.'}
+              </p>
+            </div>
+            <Link
+              to="/vender-terreno-para-construtora"
+              className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              {language === 'en'
+                ? 'Sell Land or House'
+                : 'Vender para Construtora'}{' '}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

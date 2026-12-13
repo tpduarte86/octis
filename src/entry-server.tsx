@@ -38,6 +38,7 @@ export function getStaticRoutes(): string[] {
     '/alugar-escritorio-sao-paulo',
     '/alugar-galpao-logistico',
     '/zona-alfandegada-industrial',
+    '/vender-terreno-para-construtora',
     '/simulador-escritorio',
     '/edificios',
     '/experiencia',

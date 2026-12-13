@@ -13,8 +13,9 @@ import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { marqLogisticsData } from '../data/marqLogisticsData';
 import { patriaLogisticsData } from '../data/patriaLogisticsData';
+import { fulwoodLogisticsData } from '../data/fulwoodLogisticsData';
 
-const allLogisticsWarehouses = [...marqLogisticsData, ...patriaLogisticsData];
+const allLogisticsWarehouses = [...marqLogisticsData, ...fulwoodLogisticsData, ...patriaLogisticsData];
 
 export function WarehouseLeasingPage() {
   const { language } = useLanguage();
@@ -302,7 +303,7 @@ export function WarehouseLeasingPage() {
         </div>
       </section>
 
-      {/* Featured Logistics Warehouses — Brasil (MARQ & Pátria) */}
+      {/* Featured Logistics Warehouses (MARQ, Fulwood & Pátria) */}
       <section className="py-16 md:py-20 bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
@@ -320,8 +321,8 @@ export function WarehouseLeasingPage() {
               </h2>
               <p className="text-sm text-gray-600 font-light leading-relaxed">
                 {isPt
-                  ? 'Explore empreendimentos institucionais dos portfólios Pátria (HGLG11, LVBI11 e PATL11) e MARQ Brasil em 8 estados, com fichas técnicas completas e assessoria de Tenant Representation.'
-                  : 'Browse institutional logistics properties across the Pátria (HGLG11, LVBI11, PATL11) and MARQ Brazil portfolios in 8 states, with complete technical profiles and Tenant Representation advisory.'}
+                  ? 'Consulte empreendimentos dos portfólios Pátria (HGLG11, LVBI11 e PATL11), Fulwood e MARQ Brasil em 8 estados, com fichas técnicas, plantas e assessoria de Tenant Representation.'
+                  : 'Browse logistics parks across the Pátria (HGLG11, LVBI11, PATL11), Fulwood, and MARQ Brazil portfolios in 8 states, with technical profiles, siteplans, and Tenant Representation advisory.'}
               </p>
             </div>
 

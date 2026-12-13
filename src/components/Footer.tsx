@@ -154,6 +154,11 @@ export function Footer() {
                   {language === 'en' ? 'Equity Partners & Land Swaps' : 'Sócios Investidores & Permutas'}
                 </Link>
               </li>
+              <li>
+                <Link to="/vender-terreno-para-construtora" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Sell Land or House to Developer' : 'Vender Terreno ou Casa para Construtora'}
+                </Link>
+              </li>
             </ul>
           </div>
 

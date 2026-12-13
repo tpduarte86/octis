@@ -50,6 +50,13 @@ const servicesNavList = [
     path: '/servicos/socios-investidores-e-parcerias',
   },
   {
+    namePt: 'Vender Terreno ou Casa para Construtora',
+    nameEn: 'Sell Land or House to Developer',
+    descPt: 'Avaliação de zoneamento, dinheiro à vista ou permuta',
+    descEn: 'Zoning review, cash sales, or developer swaps',
+    path: '/vender-terreno-para-construtora',
+  },
+  {
     namePt: 'Simulador de Custos de Escritório',
     nameEn: 'Office Cost Simulator (SP)',
     descPt: 'Calcule metragem BOMA, aluguel, fit-out e TCO de 5 anos',
@@ -82,7 +89,9 @@ export function Header() {
   }, [location.pathname]);
 
   const isServicesActive =
-    location.pathname.startsWith('/servicos') || location.pathname === '/simulador-escritorio';
+    location.pathname.startsWith('/servicos') ||
+    location.pathname === '/simulador-escritorio' ||
+    location.pathname === '/vender-terreno-para-construtora';
 
   return (
     <header

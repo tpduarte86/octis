@@ -3,6 +3,7 @@ import { importedBuildingsBatch2 } from './importedBuildingsBatch2';
 import { sprint2BuildingsData } from './sprint2BuildingsData';
 import { marqLogisticsData } from './marqLogisticsData';
 import { patriaLogisticsData } from './patriaLogisticsData';
+import { fulwoodLogisticsData } from './fulwoodLogisticsData';
 import { applyBuildingEnrichments } from './buildingEnrichments';
 
 export interface BuildingImage {
@@ -2149,6 +2150,7 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
   ...sprint2BuildingsData,
   ...marqLogisticsData,
   ...patriaLogisticsData,
+  ...fulwoodLogisticsData,
 ]);
 
 export function getBuildingBySlug(slug: string): BuildingDetail | undefined {

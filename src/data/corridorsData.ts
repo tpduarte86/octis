@@ -614,6 +614,10 @@ export const corridorsData: CorridorHub[] = [
     featuredSlugs: [
       'patria-dcc-cajamar',
       'patria-cajamar',
+      'fulwood-bandeirantes-business-park',
+      'fulwood-jundiai-business-park',
+      'fulwood-master-business-park',
+      'fulwood-ory-business-park',
       'patria-jundiai-1',
       'patria-jundiai-2',
       'hglg-louveira',
@@ -707,6 +711,7 @@ export const corridorsData: CorridorHub[] = [
     negotiationNoteEn:
       'Guarulhos has one of Brazil’s tightest warehouse vacancy rates due to scarce urban industrial land. We track upcoming turnovers and benchmark Guarulhos against nearby last-mile alternatives to optimize freight + rent.',
     featuredSlugs: [
+      'fulwood-guarulhos-business-park',
       'marq-guarulhos-g5',
       'marq-guarulhos-t300',
       'marq-guarulhos-t400',
@@ -802,12 +807,21 @@ export const corridorsData: CorridorHub[] = [
     featuredSlugs: [
       'hglg-extrema',
       'patria-extrema',
+      'fulwood-infinity-business-park',
+      'fulwood-extrema-business-park-bloco-1',
+      'fulwood-extrema-business-park-bloco-2',
+      'fulwood-extrema-business-park-bloco-3',
+      'fulwood-fernao-dias-business-park',
+      'fulwood-extrema-3',
+      'fulwood-unique-business-park',
+      'fulwood-pouso-alegre-business-park',
+      'fulwood-betim-business-park',
       'patria-betim',
       'hglg-betim',
       'hglg-betim-bts-meli',
       'patria-ribeirao-das-neves',
     ],
-    matchCities: ['Extrema', 'Betim', 'Ribeirão das Neves'],
+    matchCities: ['Extrema', 'Pouso Alegre', 'Betim', 'Ribeirão das Neves'],
     faqs: [
       {
         questionPt: 'A distância de Extrema até São Paulo inviabiliza entregas rápidas?',

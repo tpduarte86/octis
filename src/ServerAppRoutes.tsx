@@ -28,6 +28,7 @@ import { BuildingDetailPage } from './pages/BuildingDetailPage';
 import { OfficeLeasingPage } from './pages/OfficeLeasingPage';
 import { WarehouseLeasingPage } from './pages/WarehouseLeasingPage';
 import { BondedIndustrialZonePage } from './pages/BondedIndustrialZonePage';
+import { SellLandToDeveloperPage } from './pages/SellLandToDeveloperPage';
 import { CorridorHubPage } from './pages/CorridorHubPage';
 import { OfficeSimulatorPage } from './pages/OfficeSimulatorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -91,6 +92,13 @@ export function ServerAppRoutes() {
               <Route path="/area-alfandegada-industrial" element={<Navigate to="/zona-alfandegada-industrial" replace />} />
               <Route path="/free-zone-industrial-brasil" element={<Navigate to="/zona-alfandegada-industrial" replace />} />
               <Route path="/entreposto-industrial" element={<Navigate to="/zona-alfandegada-industrial" replace />} />
+              <Route path="/vender-terreno-para-construtora" element={<SellLandToDeveloperPage />} />
+              <Route path="/vender-casa-para-construtora" element={<Navigate to="/vender-terreno-para-construtora" replace />} />
+              <Route path="/vender-imovel-para-construtora" element={<Navigate to="/vender-terreno-para-construtora" replace />} />
+              <Route path="/vender-imovel-para-incorporadora" element={<Navigate to="/vender-terreno-para-construtora" replace />} />
+              <Route path="/venda-de-terreno-para-construtora" element={<Navigate to="/vender-terreno-para-construtora" replace />} />
+              <Route path="/construtora-que-compra-terreno" element={<Navigate to="/vender-terreno-para-construtora" replace />} />
+              <Route path="/construtora-que-compra-casas" element={<Navigate to="/vender-terreno-para-construtora" replace />} />
               <Route path="/alugar-escritorio-faria-lima" element={<CorridorHubPage slug="alugar-escritorio-faria-lima" />} />
               <Route path="/alugar-escritorio-paulista-jardins" element={<CorridorHubPage slug="alugar-escritorio-paulista-jardins" />} />
               <Route path="/alugar-escritorio-itaim-bibi" element={<CorridorHubPage slug="alugar-escritorio-itaim-bibi" />} />
