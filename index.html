@@ -4,16 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Tag Manager / Google tag (GTM-MFLVBM43) -->
+    <!-- Google Tag Manager / Google tag (GTM-MFLVBM43) - disabled on *.run.app preview hosts -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
+      (function () {
+        var host = (window.location.hostname || '').toLowerCase();
+        var isBlockedHost =
+          host === 'run.app' ||
+          host.slice(-8) === '.run.app' ||
+          host === 'localhost' ||
+          host === '127.0.0.1';
+
+        if (isBlockedHost) {
+          window['ga-disable-G-YP4FJP88RB'] = true;
+          return;
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        window.gtag = function gtag() {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MFLVBM43';
+        document.head.appendChild(gtmScript);
+      })();
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MFLVBM43"></script>
 
     <title>Octis Real Estate | Escritórios, Galpões, Aluguel & CRI</title>
     
@@ -138,7 +156,7 @@
             "caption": "Octis Real Estate"
           },
           "image": "https://octis.com.br/logo.png",
-          "description": "Renegociação de contratos de aluguel comercial em mercados aquecidos, defesa contra aumentos abusivos em escritórios e galpões, conexão a securitizadoras para funding e antecipação de recebíveis (CRI), Sale & Leaseback de 5 a 20 anos com opção de recompra e transações corporativas em todo o Brasil.",
+          "description": "Renegociação de contratos de aluguel comercial em mercados aquecidos, defesa contra aumentos abusivos em escritórios e galpões, conexão a securitizadoras para funding e antecipação de recebíveis (CRI), Sale & Leaseback geralmente de 5 a 20 anos com opção de recompra e transações corporativas em todo o Brasil.",
           "telephone": "+55-11-99541-8189",
           "email": "contato@octis.com.br",
           "contactPoint": [
@@ -230,7 +248,7 @@
                 "itemOffered": {
                   "@type": "Service",
                   "name": "Sale & Leaseback",
-                  "description": "Desmobilização patrimonial para liberar milhões em caixa com contratos de locação de 5 a 20 anos e opção de recompra do ativo pelo proprietário.",
+                  "description": "Desmobilização patrimonial para liberar caixa com contratos de locação geralmente de 5 a 20 anos e opção de recompra do ativo pelo proprietário.",
                   "url": "https://octis.com.br/servicos/sale-and-leaseback"
                 }
               },
@@ -338,7 +356,7 @@
             {
               "@type": "BlogPosting",
               "headline": "Sale & Leaseback: Como Transformar Imóveis da Empresa em Caixa Livre",
-              "description": "Descubra como empresas desmobilizam prédios e galpões próprios para obter liquidez imediata com contratos de 5 a 20 anos e opção de recompra do ativo.",
+              "description": "Descubra como empresas desmobilizam prédios e galpões próprios para obter liquidez imediata com contratos geralmente de 5 a 20 anos e opção de recompra do ativo.",
               "datePublished": "2026-02-28",
               "author": {
                 "@id": "https://octis.com.br/#organization"
@@ -414,7 +432,7 @@
               "name": "Como funciona o Sale & Leaseback de imóvel próprio sem risco para a empresa?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A empresa vende o imóvel operacional e firma no mesmo instante contrato de locação de 5 a 20 anos com opção de recompra do ativo pelo proprietário a um preço pré-determinado ao final do período, além de cláusulas atípicas que garantem posse ininterrupta e recursos livres no caixa."
+                "text": "A empresa vende o imóvel operacional e firma no mesmo instante contrato de locação geralmente de 5 a 20 anos com opção de recompra do ativo pelo proprietário a um preço pré-determinado ao final do período, além de cláusulas atípicas que garantem posse ininterrupta e recursos livres no caixa."
               }
             },
             {

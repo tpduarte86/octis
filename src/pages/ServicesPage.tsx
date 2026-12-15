@@ -105,12 +105,32 @@ export function ServicesPage() {
               <span className="text-[11px] uppercase tracking-widest text-[#c59b27] font-semibold block mb-1">
                 {language === 'en'
                   ? 'Corporate Real Estate Monetization'
-                  : 'Desmobilização de Ativos Próprios'}
+                  : 'Liquidez com Imóvel Próprio'}
               </span>
               <p className="text-sm text-gray-700 font-light leading-relaxed">
-                {language === 'en'
-                  ? 'Own an occupied corporate office, manufacturing plant, or logistics warehouse? Unlock up to 100% of market value in cash with a 5 to 20-year atypical lease.'
-                  : 'Possui sede corporativa, fábrica ou galpão logístico próprio em operação? Transforme até 100% do valor do imóvel em caixa mantendo a empresa no mesmo endereço por 5 a 20 anos.'}
+                {language === 'en' ? (
+                  <>
+                    Own an occupied corporate office, manufacturing plant, or logistics warehouse? Review our{' '}
+                    <Link
+                      to="/servicos/sale-and-leaseback"
+                      className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                    >
+                      property sale and leaseback advisory
+                    </Link>{' '}
+                    to unlock cash with an atypical lease, typically for 5 to 20 years.
+                  </>
+                ) : (
+                  <>
+                    Sua empresa ocupa sede própria, fábrica ou galpão logístico? Avalie a{' '}
+                    <Link
+                      to="/servicos/sale-and-leaseback"
+                      className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                    >
+                      venda do imóvel com locação de volta
+                    </Link>{' '}
+                    para liberar caixa e seguir operando no mesmo endereço, geralmente por 5 a 20 anos.
+                  </>
+                )}
               </p>
             </div>
             <Link
@@ -118,8 +138,8 @@ export function ServicesPage() {
               className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               {language === 'en'
-                ? 'Explore Sale & Leaseback'
-                : 'Sale & Leaseback Corporativo'}{' '}
+                ? 'Sale & Leaseback Review'
+                : 'Análise de Sale & Leaseback'}{' '}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

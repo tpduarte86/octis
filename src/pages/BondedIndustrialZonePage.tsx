@@ -1107,8 +1107,8 @@ export function BondedIndustrialZonePage() {
               </h3>
               <p className="text-xs text-gray-600 font-light leading-relaxed">
                 {isPt
-                  ? 'Libere caixa de fábricas ou galpões próprios com contrato atípico de 5 a 20 anos e opção de recompra.'
-                  : 'Monetize owned industrial plants or warehouses with 5 to 20-year atypical leases and buyback options.'}
+                  ? 'Libere caixa de fábricas ou galpões próprios com contrato atípico geralmente de 5 a 20 anos e opção de recompra.'
+                  : 'Monetize owned industrial plants or warehouses with atypical leases, typically 5 to 20 years, and buyback options.'}
               </p>
             </Link>
           </div>

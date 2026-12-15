@@ -20,7 +20,7 @@ import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { buildingsData, type BuildingDetail } from '../data/buildingsData';
 import { trackLeadEvent } from '../lib/analytics';
-import { submitLead } from '../lib/leadSubmission';
+import { isIgnoredInternalEmail, submitLead } from '../lib/leadSubmission';
 import {
   BUILDING_STANDARDS,
   DEFAULT_BOMA_EFFICIENCY_PCT,
@@ -282,6 +282,18 @@ export function OfficeSimulatorPage() {
     const trimmedEmail = leadEmail.trim().toLowerCase();
     const trimmedPhone = leadPhone.trim();
 
+    if (isIgnoredInternalEmail(trimmedEmail)) {
+      setFormError(null);
+      setLead({
+        name: trimmedName || 'Thiago',
+        company: trimmedCompany || 'Octis Real Estate',
+        email: trimmedEmail,
+        phone: trimmedPhone || '(11) 99541-8189',
+        unlockedAt: new Date().toISOString(),
+      });
+      return;
+    }
+
     if (trimmedName.length < 2) {
       setFormError(
         isPt
@@ -483,7 +495,7 @@ export function OfficeSimulatorPage() {
         },
         {
           q: 'Qual o valor do m² de laje corporativa na Faria Lima, Paulista e Berrini / Chucri Zaidan?',
-          a: 'Como referência de mercado para aluguel de laje corporativa Padrão A em São Paulo (sem condomínio e IPTU), a Faria Lima trabalha em torno de R$ 215/m² BOMA (chegando a R$ 290/m² em torres AAA), o Itaim Bibi em R$ 185/m², Vila Olímpia em R$ 145/m², Avenida Paulista em R$ 135/m² e Berrini / Chucri Zaidan em R$ 115/m².',
+          a: 'Como referência de mercado para aluguel de laje corporativa Padrão A em São Paulo (sem condomínio e IPTU), a Faria Lima trabalha em torno de R$ 215/m² BOMA (chegando a R$ 320/m² em torres AAA), o Itaim Bibi em R$ 185/m², Vila Olímpia em R$ 170/m², Pinheiros em R$ 150/m², Avenida Paulista em R$ 140/m², Berrini / Chucri Zaidan em R$ 100/m² (e R$ 140/m² em AAA) e Chácara Santo Antônio em R$ 90/m².',
         },
         {
           q: 'Por que a área BOMA é maior do que a área de carpete?',
@@ -509,7 +521,7 @@ export function OfficeSimulatorPage() {
         },
         {
           q: 'What is the average office rent per sqm in Faria Lima, Paulista, and Chucri Zaidan?',
-          a: 'Indicative Class A asking rents per BOMA sqm sit around R$ 215/sqm in Faria Lima (up to R$ 290/sqm for Class AAA), R$ 185/sqm in Itaim Bibi, R$ 145/sqm in Vila Olímpia, R$ 135/sqm on Paulista Avenue, and R$ 115/sqm in Berrini / Chucri Zaidan.',
+          a: 'Indicative Class A asking rents per BOMA sqm sit around R$ 215/sqm in Faria Lima (up to R$ 320/sqm for Class AAA), R$ 185/sqm in Itaim Bibi, R$ 170/sqm in Vila Olímpia, R$ 150/sqm in Pinheiros, R$ 140/sqm on Paulista Avenue, R$ 100/sqm in Berrini / Chucri Zaidan (R$ 140/sqm for Class AAA), and R$ 90/sqm in Chácara Santo Antônio.',
         },
         {
           q: 'Why is BOMA area larger than carpet (net usable) area?',

@@ -19,10 +19,12 @@ import {
   Mail,
   TrendingUp,
   Lock,
-  HelpCircle,
+  CheckCircle2,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
+import { submitLead } from '../lib/leadSubmission';
+import { trackLeadEvent } from '../lib/analytics';
 
 export function SaleAndLeasebackPage() {
   const { language } = useLanguage();
@@ -35,6 +37,19 @@ export function SaleAndLeasebackPage() {
     false,
     false,
   ]);
+
+  // Inline preliminary analysis form state
+  const [assetType, setAssetType] = useState('galpao-logistico');
+  const [cityRegion, setCityRegion] = useState('');
+  const [estimatedSizeOrValue, setEstimatedSizeOrValue] = useState('');
+  const [desiredTerm, setDesiredTerm] = useState('10-anos');
+  const [contactName, setContactName] = useState('');
+  const [companyName, setCompanyName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
+  const [botcheck, setBotcheck] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
@@ -49,38 +64,38 @@ export function SaleAndLeasebackPage() {
         {
           icon: Building2,
           title: 'Sedes corporativas e prédios de escritórios',
-          fit: 'Lajes inteiras, edifícios monousuários e sedes próprias em capitais e centros empresariais.',
-          liquidity: 'Boa liquidez junto a FIIs de lajes, family offices e investidores de renda em bairros consolidados.',
-          criteria: 'Boa localização urbana, matrícula e Habite-se em dia e uso corporativo contínuo.',
+          fit: 'Lajes inteiras, edifícios monousuários e sedes próprias em capitais e centros empresariais consolidados.',
+          liquidity: 'Procura de FIIs de lajes, family offices e investidores de renda em bairros com liquidez de locação.',
+          criteria: 'Localização urbana consolidada, matrícula e Habite-se regulares e uso corporativo contínuo.',
         },
         {
           icon: Warehouse,
           title: 'Galpões logísticos e centros de distribuição',
           fit: 'CDs próprios, operações de cross-docking e galpões em rodovias ou anéis metropolitanos.',
-          liquidity: 'Forte procura de fundos imobiliários logísticos em busca de contratos atípicos longos.',
-          criteria: 'Acesso fácil às principais rodovias, docas, pé-direito funcional e pátio de manobra.',
+          liquidity: 'Forte demanda de fundos imobiliários logísticos em busca de contratos atípicos de longo prazo.',
+          criteria: 'Acesso direto às rodovias, docas, pé-direito funcional, pátio de manobra e AVCB válido.',
         },
         {
           icon: Factory,
           title: 'Fábricas e plantas industriais',
-          fit: 'Unidades fabris em atividade que prendem grande parte do patrimônio da empresa em terreno e construção.',
-          liquidity: 'FIIs industriais e investidores institucionais focados em contratos de 10 a 20 anos.',
-          criteria: 'Histórico operacional consistente, licenças ambientais válidas e possibilidade de reuso do imóvel.',
+          fit: 'Unidades fabris em atividade que concentram grande parte do patrimônio da empresa em terreno e construção.',
+          liquidity: 'FIIs industriais e investidores patrimoniais com mandato para contratos geralmente de 10 a 20 anos.',
+          criteria: 'Histórico operacional consistente, licenças ambientais em dia e possibilidade real de reuso do imóvel.',
         },
         {
           icon: Store,
           title: 'Imóveis comerciais consolidados',
           fit: 'Lojas de rua, supermercados, hospitais, clínicas, faculdades, escolas e concessionárias em pontos maduros.',
-          liquidity: 'FIIs de renda urbana e investidores patrimoniais interessados em aluguel mensal corrigido pelo IPCA.',
-          criteria: 'Ponto comercial valorizado, facilidade de nova locação no futuro e operação já estabelecida.',
+          liquidity: 'FIIs de renda urbana e investidores interessados em aluguel mensal corrigido pelo IPCA.',
+          criteria: 'Ponto comercial de boa liquidez, facilidade de nova locação no futuro e operação já estabelecida.',
         },
       ]
     : [
         {
           icon: Building2,
           title: 'Corporate headquarters and office buildings',
-          fit: 'Full floorplates, single-tenant towers, and owned offices in major business districts.',
-          liquidity: 'Active demand from office REITs (FIIs), family offices, and income buyers in established areas.',
+          fit: 'Full floorplates, single-tenant towers, and owned offices in established business districts.',
+          liquidity: 'Active demand from office REITs (FIIs), family offices, and income buyers in liquid submarkets.',
           criteria: 'Solid urban location, clean title and occupancy permits, and ongoing corporate use.',
         },
         {
@@ -88,13 +103,13 @@ export function SaleAndLeasebackPage() {
           title: 'Logistics warehouses and distribution centers',
           fit: 'Owned fulfillment centers, cross-docking hubs, and warehouses along primary highway corridors.',
           liquidity: 'Strong appetite from Brazilian logistics FIIs looking for long atypical leases.',
-          criteria: 'Direct highway access, loading docks, practical clear height, and truck maneuvering space.',
+          criteria: 'Direct highway access, loading docks, practical clear height, truck court, and valid fire permit.',
         },
         {
           icon: Factory,
           title: 'Factories and industrial plants',
           fit: 'Operating manufacturing sites where significant company equity sits locked in land and buildings.',
-          liquidity: 'Industrial FIIs and institutional buyers focused on 10 to 20-year leases.',
+          liquidity: 'Industrial FIIs and institutional buyers focused on leases typically spanning 10 to 20 years.',
           criteria: 'Steady operating track record, valid environmental licenses, and adaptable building specs.',
         },
         {
@@ -106,151 +121,115 @@ export function SaleAndLeasebackPage() {
         },
       ];
 
-  const valuationPillars = isPt
+  const evaluationCriteria = isPt
     ? [
         {
-          label: '01 · Valor do imóvel e cap rate',
-          title: 'Preço de venda alinhado a um aluguel que cabe no caixa',
-          desc: 'O preço sai do cruzamento entre o valor real de mercado do imóvel (laudo técnico e negócios fechados na região) e o cap rate pedido pelo comprador. Inflar o aluguel só para puxar o valor de venda para cima costuma sair caro: piora a análise de crédito e afasta fundos sérios.',
+          label: '01 · Valor de mercado e liquidez de relocação',
+          title: 'Preço lastreado no imóvel real, sem inflar o aluguel',
+          desc: 'O comprador analisa laudo técnico, vendas recentes da região e o valor de locação caso precise realugar o imóvel no futuro. Inflar o aluguel só para empurrar o preço de venda para cima costuma travar o crédito e afastar fundos imobiliários.',
         },
         {
-          label: '02 · Contrato atípico (Art. 54-A)',
-          title: 'Prazo longo de 5 a 20 anos, sem revisional',
-          desc: 'Amparado pelo Art. 54-A da Lei do Inquilinato (Lei 8.245/91), o contrato atípico segue o que as partes combinarem: prazo de 5 a 20 anos, reajuste anual pelo IPCA, renúncia à ação revisional durante a vigência e multa ligada ao saldo restante em caso de saída antecipada.',
+          label: '02 · Crédito do ocupante e cap rate',
+          title: 'Aluguel mensal compatível com o EBITDA da empresa',
+          desc: 'Investidores verificam balanço, faturamento e geração de caixa para confirmar que o aluguel cabe com folga na operação. Quanto mais sólido o crédito da empresa e melhor o ponto do imóvel, menor tende a ser o cap rate exigido.',
         },
         {
-          label: '03 · Modelo triple-net e recompra',
-          title: 'Autonomia no uso e opção de comprar de volta',
-          desc: 'No dia a dia, a empresa segue no comando do imóvel, pagando IPTU, seguro e manutenção (formato triple-net). Se fizer sentido para os dois lados, incluímos cláusula de opção de recompra (buyback) em datas combinadas ou no fim do contrato, com regra clara de preço.',
+          label: '03 · Regularidade jurídica, técnica e ambiental',
+          title: 'Matrícula, Habite-se, AVCB e licenças sem pendências graves',
+          desc: 'Na análise inicial conferimos matrícula atualizada, área averbada, Habite-se, AVCB e situação ambiental. Pendências simples podem ser tratadas antes da escritura; passivos ambientais abertos ou restrições graves de matrícula reduzem a liquidez.',
         },
         {
-          label: '04 · Crédito e imposto no Lucro Real',
-          title: 'Aluguel frente ao EBITDA e dedução como despesa',
-          desc: 'O investidor olha o balanço e o EBITDA da empresa para conferir se o aluguel cabe com folga na operação. Para quem está no Lucro Real, o aluguel entra como despesa operacional (OPEX) dedutível no IRPJ e na CSLL, o que melhora o custo líquido comparado a empréstimos caros.',
+          label: '04 · Contrato atípico, imposto e contabilidade',
+          title: 'Art. 54-A, ganho de capital e reflexo no CPC 06 / IFRS 16',
+          desc: 'A venda com locação de volta usa contrato atípico (Lei 8.245/91, Art. 54-A), geralmente de 5 a 20 anos, corrigido pelo IPCA, podendo prever opção de recompra (buyback). Antes de assinar, a conta precisa incluir imposto sobre ganho de capital, dedução do aluguel no Lucro Real e reconhecimento contábil pelo CPC 06 / IFRS 16.',
         },
       ]
     : [
         {
-          label: '01 · Property value and cap rate',
-          title: 'Sale price tied to a rent the business can carry',
-          desc: 'Pricing combines real market value (appraisal and closed local comps) with the buyer\'s target cap rate. Artificially inflating rent just to push the sale price up backfires: it weakens credit comfort and turns institutional funds away.',
+          label: '01 · Market value and re-leasing liquidity',
+          title: 'Pricing anchored in real property value, not inflated rent',
+          desc: 'Buyers check technical appraisals, closed local comps, and re-leasing demand in case the tenant leaves later. Inflating rent just to push up the sale price weakens credit comfort and turns institutional funds away.',
         },
         {
-          label: '02 · Atypical lease (Art. 54-A)',
-          title: '5 to 20-year term without rent revision suits',
-          desc: 'Under Article 54-A of Brazil\'s Tenancy Law (Law 8,245/91), an atypical lease honors what both sides agree to: 5 to 20 years of duration, annual IPCA inflation adjustment, waiver of judicial rent resets, and early-exit penalties tied to the remaining term.',
+          label: '02 · Tenant credit and cap rate',
+          title: 'Monthly rent backed by healthy EBITDA coverage',
+          desc: 'Investors inspect financial statements, revenue stability, and cash generation to verify rent fits comfortably. Stronger tenant credit and prime locations generally support tighter cap rates.',
         },
         {
-          label: '03 · Triple-net control and buyback',
-          title: 'Day-to-day control plus a repurchase path',
-          desc: 'The occupying company keeps operational control under a triple-net lease, covering property tax, insurance, and maintenance. When both sides agree, the contract can include a buyback option at set windows or lease end using a clear pricing formula.',
+          label: '03 · Legal, technical, and environmental standing',
+          title: 'Clean title, occupancy permits, fire code, and environmental status',
+          desc: 'We review title records, registered built area, Habite-se, fire permits (AVCB), and environmental standing early. Minor items can be fixed before closing, while open environmental liabilities or title blocks restrict buyer appetite.',
         },
         {
-          label: '04 · Credit review and tax effect',
-          title: 'EBITDA coverage and OPEX deductibility',
-          desc: 'Institutional buyers measure rent coverage against company EBITDA and balance-sheet health. Under Brazil\'s Lucro Real tax regime, monthly rent counts as a deductible operating expense (OPEX), often lowering net cost versus bank debt.',
+          label: '04 · Atypical lease, tax, and accounting',
+          title: 'Art. 54-A terms, capital gains tax, and IFRS 16 / CPC 06',
+          desc: 'Real estate SLB uses an atypical lease (Law 8,245/91, Art. 54-A), typically for 5 to 20 years, indexed to IPCA, with an optional buyback clause. Before committing, companies must model capital gains tax, OPEX deductibility under Lucro Real, and lease-liability accounting under IFRS 16 / CPC 06.',
         },
       ];
 
   const comparisonRows = isPt
     ? [
         {
-          criteria: 'Dinheiro que entra no caixa',
-          slb: 'Até 100% do valor de mercado do imóvel à vista na escritura',
-          debt: 'Em geral 50% a 70% do valor avaliado (limite de garantia / LTV)',
+          criteria: 'Propriedade do imóvel',
+          slb: 'A propriedade passa ao comprador na escritura. O contrato pode incluir direito de preferência e opção de recompra (buyback) com regra clara de preço.',
+          debt: 'O imóvel continua no nome da empresa, mas fica gravado em alienação fiduciária como garantia até a quitação total do empréstimo.',
         },
         {
-          criteria: 'Endividamento e linhas bancárias',
-          slb: 'Não trava limites de crédito nos bancos e ajuda a quitar dívidas caras',
-          debt: 'Aumenta a dívida bancária e consome limites de crédito da empresa',
+          criteria: 'Caixa liberado na operação',
+          slb: 'Até 100% do valor de mercado do imóvel à vista na assinatura, descontados custos de transação e eventual imposto sobre ganho de capital.',
+          debt: 'Em geral libera de 50% a 70% do valor avaliado (limite de garantia / LTV) e consome limites de crédito nos bancos.',
         },
         {
-          criteria: 'Prazo e desembolso mensal',
-          slb: 'Aluguel de 5 a 20 anos corrigido pelo IPCA, sem amortizar principal',
-          debt: 'Prazos menores com parcelas de principal mais juros (CDI ou IPCA)',
+          criteria: 'Aluguel futuro vs. parcela',
+          slb: 'Cria compromisso mensal de aluguel corrigido anualmente pelo IPCA (formato triple-net, com IPTU, seguro e manutenção sob responsabilidade do ocupante).',
+          debt: 'Exige pagamento mensal de amortização do principal mais juros (CDI ou IPCA), com peso maior no fluxo de caixa nos primeiros anos.',
         },
         {
-          criteria: 'Impacto fiscal (Lucro Real)',
-          slb: '100% do aluguel mensal é despesa operacional dedutível (IRPJ/CSLL)',
-          debt: 'Só os juros são dedutíveis; a amortização do principal não deduz',
+          criteria: 'Prazo e previsibilidade',
+          slb: 'Contrato atípico geralmente de 5 a 20 anos (Art. 54-A), sem ação revisional durante a vigência e com cláusula de vigência averbável na matrícula.',
+          debt: 'Prazos costumam ser mais curtos e sujeitos a covenants financeiros, renovação de limites ou exigência de garantias adicionais.',
         },
         {
-          criteria: 'Propriedade do imóvel no futuro',
-          slb: 'Pode prever direito de preferência ou opção de recompra (buyback)',
-          debt: 'O imóvel fica em alienação fiduciária até a quitação final do contrato',
+          criteria: 'Tratamento fiscal e contábil',
+          slb: 'No Lucro Real, o aluguel entra como despesa operacional dedutível (IRPJ/CSLL). No balanço, exige registro de direito de uso e passivo de arrendamento (CPC 06 / IFRS 16).',
+          debt: 'Apenas os juros geram dedução fiscal; a amortização do principal não deduz e entra integralmente como dívida financeira no balanço.',
+        },
+        {
+          criteria: 'Principais riscos',
+          slb: 'Imposto sobre ganho de capital na venda, perda de eventual valorização futura do imóvel e multa vinculada ao saldo restante em caso de saída antecipada.',
+          debt: 'Risco de execução da garantia em atraso, travamento de linhas bancárias para capital de giro e pressão de taxas de juros elevadas.',
         },
       ]
     : [
+        {
+          criteria: 'Property ownership',
+          slb: 'Ownership transfers to the buyer at closing. The lease can include statutory right of first refusal and an agreed buyback option.',
+          debt: 'The company keeps legal title, but the property sits under fiduciary lien as collateral until the loan is fully repaid.',
+        },
         {
           criteria: 'Cash unlocked at closing',
-          slb: 'Up to 100% of market property value paid in cash at closing',
-          debt: 'Usually 50% to 70% of appraised value (LTV collateral cap)',
+          slb: 'Up to 100% of market value paid in cash at closing, net of transaction costs and applicable capital gains tax.',
+          debt: 'Usually releases 50% to 70% of appraised value (LTV cap) and uses up available bank credit lines.',
         },
         {
-          criteria: 'Debt load and bank credit lines',
-          slb: 'Keeps bank credit lines free and can pay off expensive debt',
-          debt: 'Adds debt to the balance sheet and uses up existing bank credit limits',
+          criteria: 'Future rent vs. debt service',
+          slb: 'Creates a long-term monthly rent obligation adjusted annually by IPCA (triple-net: tenant pays property tax, insurance, and upkeep).',
+          debt: 'Requires monthly principal amortization plus interest (CDI or IPCA), creating heavier cash-flow pressure early on.',
         },
         {
-          criteria: 'Term and monthly payment',
-          slb: '5 to 20-year IPCA-indexed rent with no principal amortization',
-          debt: 'Shorter maturities requiring principal repayment plus interest',
+          criteria: 'Term and predictability',
+          slb: 'Atypical lease typically spanning 5 to 20 years (Art. 54-A) without judicial rent resets, with continuity registrable on property title.',
+          debt: 'Typically shorter maturities subject to financial covenants, credit-line renewals, or extra collateral requests.',
         },
         {
-          criteria: 'Tax treatment (Lucro Real)',
-          slb: '100% of monthly rent qualifies as a deductible operating expense',
-          debt: 'Only interest is deductible; principal repayments are not',
+          criteria: 'Tax and accounting impact',
+          slb: 'Under Lucro Real, rent is deductible as OPEX. On financial statements, the lease creates a right-of-use asset and lease liability (IFRS 16 / CPC 06).',
+          debt: 'Only interest is tax-deductible; principal repayments are non-deductible and sit directly as bank debt.',
         },
         {
-          criteria: 'Future ownership of the asset',
-          slb: 'Can include right of first refusal or a pre-agreed buyback clause',
-          debt: 'Property remains under fiduciary lien until the loan is fully paid',
-        },
-      ];
-
-  const conceptCards = isPt
-    ? [
-        {
-          term: 'O que é um lease?',
-          short: 'Contrato de uso de um bem por prazo combinado',
-          desc: 'Em inglês, lease significa locação ou arrendamento. No mercado corporativo brasileiro, o termo aparece tanto em contratos de aluguel de imóveis comerciais (escritórios e galpões) quanto no leasing financeiro de veículos e máquinas.',
-        },
-        {
-          term: 'O que é SLB e leasing back?',
-          short: 'Formas curtas de falar Sale and Leaseback',
-          desc: 'SLB é a sigla de Sale and Leaseback. Já "leasing back" (e até "lowback", que surge por erro de digitação ou pronúncia nas buscas) refere-se à mesma operação: vender um ativo próprio e alugá-lo de volta no mesmo dia para seguir trabalhando no local.',
-        },
-        {
-          term: 'Leasing é o mesmo que aluguel?',
-          short: 'Parecidos no uso, diferentes no contrato e no final',
-          desc: 'No aluguel comum, você paga pelo uso do imóvel e devolve o bem ao dono quando o prazo termina. No leasing financeiro (arrendamento mercantil), o contrato inclui valor residual e opção de compra no final. No Sale & Leaseback imobiliário, usa-se um contrato atípico de locação (Art. 54-A), que também pode ter cláusula de recompra.',
-        },
-        {
-          term: 'Exemplos práticos no Brasil',
-          short: 'Galpões, fábricas, sedes, lojas e máquinas',
-          desc: 'No imobiliário corporativo, grandes redes de varejo, indústrias, hospitais e operadores logísticos vendem CDs, lojas ou fábricas para FIIs e ficam como inquilinos por 10 a 15 anos. Fora do mercado imobiliário, o leasing também é comum em frotas de caminhões, aeronaves, equipamentos médicos e máquinas industriais.',
-        },
-      ]
-    : [
-        {
-          term: 'What is a lease?',
-          short: 'A contract granting use of an asset for a fixed period',
-          desc: 'A lease is an agreement to use real estate or equipment for a defined term in exchange for periodic payments. In Brazilian corporate finance, it covers both commercial property leases and financial equipment leasing.',
-        },
-        {
-          term: 'What are SLB and leasing back?',
-          short: 'Shorthand names for Sale and Leaseback',
-          desc: 'SLB stands for Sale and Leaseback. "Leasing back" (and even phonetic typos like "lowback" in Brazilian search queries) points to the same transaction: selling an owned asset and leasing it right back without interrupting operations.',
-        },
-        {
-          term: 'Is leasing the same as renting?',
-          short: 'Similar daily use, different contract mechanics',
-          desc: 'In standard renting, the tenant pays for occupancy and returns the asset when the term ends. Financial leasing (arrendamento mercantil) includes a residual purchase option. Real estate Sale & Leaseback uses an atypical lease (Art. 54-A) and can add a buyback option.',
-        },
-        {
-          term: 'Real-world examples in Brazil',
-          short: 'Warehouses, plants, offices, retail, and fleets',
-          desc: 'In corporate real estate, retailers, manufacturers, hospitals, and logistics operators sell distribution centers, stores, or plants to FIIs and stay on 10 to 15-year leases. Outside property, leasing is widely used for truck fleets, aircraft, medical scanners, and factory machinery.',
+          criteria: 'Main risks',
+          slb: 'Capital gains tax on sale, giving up future real estate appreciation, and early-termination penalties tied to the remaining term.',
+          debt: 'Collateral foreclosure risk on default, reduced bank borrowing capacity for working capital, and high interest-rate exposure.',
         },
       ];
 
@@ -258,127 +237,127 @@ export function SaleAndLeasebackPage() {
     ? [
         {
           step: '01',
-          title: 'Diagnóstico e avaliação do imóvel',
-          desc: 'Revisamos matrícula, metragem, localização, valor de mercado e capacidade de pagamento da empresa para ver se o SLB libera mais caixa do que um financiamento.',
+          title: 'Análise preliminar do imóvel',
+          desc: 'Conferimos localização, metragem, matrícula, faixa de valor de mercado e capacidade de pagamento para testar se a venda com locação de volta faz sentido.',
         },
         {
           step: '02',
-          title: 'Desenho do contrato atípico e buyback',
-          desc: 'Definimos cap rate alvo, aluguel mensal sustentável, prazo de 5 a 20 anos, correção pelo IPCA, garantias e, quando fizer sentido, regras de recompra.',
+          title: 'Estrutura do contrato e premissas',
+          desc: 'Definimos aluguel sustentável, prazo geralmente de 5 a 20 anos, reajuste pelo IPCA, garantias e eventual opção de recompra, alinhando a conta com o jurídico e a contabilidade da empresa.',
         },
         {
           step: '03',
-          title: 'Teaser cego e abordagem em sigilo',
-          desc: 'Montamos o dossiê técnico e financeiro e apresentamos a operação sob NDA a Fundos Imobiliários (FIIs), gestoras e investidores com apetite para o perfil do ativo.',
+          title: 'Teaser cego e abordagem sob NDA',
+          desc: 'Preparamos o material técnico sem expor o nome da empresa e apresentamos a operação sob acordo de confidencialidade a FIIs, gestoras e investidores aderentes ao ativo.',
         },
         {
           step: '04',
           title: 'Propostas (LOI) e due diligence',
-          desc: 'Colocamos as propostas vinculantes lado a lado e acompanhamos toda a auditoria jurídica, imobiliária, técnica e ambiental com os advogados das partes.',
+          desc: 'Comparamos propostas lado a lado em preço, cap rate e garantias, e coordenamos a auditoria imobiliária, jurídica, técnica e ambiental com os advogados das partes.',
         },
         {
           step: '05',
-          title: 'Escritura simultânea e dinheiro em conta',
-          desc: 'A venda e o contrato atípico de locação são assinados no mesmo ato. O dinheiro cai líquido no caixa e a empresa segue operando sem interrupção.',
+          title: 'Escritura e locação simultâneas',
+          desc: 'A venda e o contrato atípico são assinados no mesmo ato, com averbação da vigência na matrícula. O caixa entra na conta e a empresa segue trabalhando no imóvel.',
         },
       ]
     : [
         {
           step: '01',
-          title: 'Asset review and market valuation',
-          desc: 'We check title, size, location, real market value, and rent coverage to confirm whether SLB beats debt options.',
+          title: 'Preliminary property review',
+          desc: 'We check location, size, title records, market value range, and rent coverage to test whether selling and leasing back makes sense.',
         },
         {
           step: '02',
-          title: 'Atypical lease and buyback terms',
-          desc: 'We set target cap rate, sustainable monthly rent, a 5 to 20-year term, IPCA adjustment, guarantees, and optional buyback terms.',
+          title: 'Lease structure and assumptions',
+          desc: 'We set sustainable monthly rent, a term typically ranging from 5 to 20 years, IPCA adjustment, guarantees, and optional buyback terms alongside your legal and tax advisors.',
         },
         {
           step: '03',
-          title: 'Blind teaser and confidential outreach',
-          desc: 'We prepare the technical and financial package and approach Brazilian FIIs, fund managers, and institutional buyers under NDA.',
+          title: 'Blind teaser and NDA outreach',
+          desc: 'We prepare an anonymized technical package and approach FIIs, fund managers, and institutional buyers strictly under NDA.',
         },
         {
           step: '04',
           title: 'Binding offers (LOI) and due diligence',
-          desc: 'We compare binding offers side by side and coordinate legal, title, technical, and environmental due diligence with counsel.',
+          desc: 'We compare offers side by side on price, cap rate, and security, and coordinate title, legal, technical, and environmental due diligence.',
         },
         {
           step: '05',
-          title: 'Simultaneous closing and cash release',
-          desc: 'The sale deed and atypical lease are signed together. Net cash hits the company account while daily operations continue unchanged.',
+          title: 'Simultaneous deed and lease closing',
+          desc: 'Sale deed and atypical lease are signed together with title registration. Net proceeds reach your account while daily operations continue.',
         },
       ];
 
   const risksAndMitigations = isPt
     ? [
         {
-          risk: 'Medo de despejo ou perda do ponto durante o contrato',
+          risk: 'Segurança de permanência se o comprador revender o imóvel',
           mitigation:
-            'O contrato atípico de 5 a 20 anos (Art. 54-A) leva cláusula de vigência averbada na matrícula do imóvel. Mesmo que o fundo revenda o prédio depois, sua empresa continua protegida até o fim do prazo.',
+            'O contrato atípico (Art. 54-A) leva cláusula de vigência averbada na matrícula do imóvel. Mesmo se o fundo vender o prédio no futuro, o novo dono precisa respeitar o prazo combinado.',
         },
         {
-          risk: 'Aluguel mensal pesado demais para o caixa futuro',
+          risk: 'Aluguel mensal pesado demais para a margem futura',
           mitigation:
-            'Trabalhamos o aluguel dentro do preço real de locação da região e da folga de EBITDA da empresa, evitando comprometer a margem nos anos seguintes.',
+            'Calibramos o aluguel dentro dos valores reais da região e da folga de EBITDA da empresa, sem inflar o valor de venda às custas de um aluguel caro nos anos seguintes.',
         },
         {
-          risk: 'Imposto sobre ganho de capital na venda',
+          risk: 'Imposto sobre ganho de capital e reflexo contábil',
           mitigation:
-            'Antes de assinar qualquer proposta vinculante, fazemos a conta tributária junto à contabilidade da empresa para comparar o imposto da venda com os juros economizados e a dedução do aluguel.',
+            'Antes de assinar qualquer proposta vinculante, a empresa valida com sua contabilidade o ganho de capital na venda, a dedução no Lucro Real e o registro no balanço pelo CPC 06 / IFRS 16.',
         },
         {
-          risk: 'Dúvida sobre quem paga obras, seguro e manutenção',
+          risk: 'Despesas de manutenção, seguro e benfeitorias',
           mitigation:
-            'O contrato deixa claro o que cabe ao inquilino (manutenção rotineira, seguro patrimonial, IPTU) e como funcionam reformas e benfeitorias, evitando ruído no futuro.',
+            'O contrato define de forma clara o formato triple-net (IPTU, seguro patrimonial e manutenção rotineira) e as regras para reformas ou ampliações feitas pelo ocupante.',
         },
         {
-          risk: 'Abrir mão de um imóvel importante para o negócio',
+          risk: 'Perder o controle sobre um imóvel importante no longo prazo',
           mitigation:
-            'Incluímos direito de preferência legal e, quando comprador e vendedor concordam, cláusula de opção de recompra (buyback) com critério objetivo de preço.',
+            'Além do direito de preferência legal, negociamos quando viável uma cláusula de opção de recompra (buyback) com critério objetivo de preço e janela de exercício.',
         },
       ]
     : [
         {
-          risk: 'Fear of eviction or losing the location mid-term',
+          risk: 'Occupancy protection if the buyer later sells the building',
           mitigation:
-            'A 5 to 20-year atypical lease (Art. 54-A) includes a continuity clause registered on title, keeping occupancy protected even if the buyer later sells the property.',
+            'The atypical lease (Art. 54-A) includes a continuity clause registered on property title, binding future owners through the agreed lease term.',
         },
         {
-          risk: 'Monthly rent weighing down future cash flow',
+          risk: 'Monthly rent weighing down future operating margins',
           mitigation:
-            'We keep rent anchored to real local lease comps and conservative EBITDA coverage so occupancy costs stay healthy over time.',
+            'We anchor rent to real local lease comps and conservative EBITDA coverage rather than inflating the sale price with unsustainable rent.',
         },
         {
-          risk: 'Capital gains tax triggered by the sale',
+          risk: 'Capital gains tax and balance-sheet treatment',
           mitigation:
-            'Before binding offers, we review the tax impact with your accounting advisors and compare it directly against debt interest savings and OPEX deductions.',
+            'Before any binding offer, your tax and accounting teams model capital gains tax, Lucro Real deductibility, and IFRS 16 / CPC 06 lease recognition.',
         },
         {
-          risk: 'Unclear split on repairs, CapEx, and insurance',
+          risk: 'Unclear split on repairs, insurance, and improvements',
           mitigation:
-            'The lease spells out responsibility for routine upkeep, insurance, property tax, and tenant improvements from day one.',
+            'The contract spells out triple-net duties (property tax, insurance, routine upkeep) and clear rules for tenant improvements or expansions.',
         },
         {
-          risk: 'Letting go of a core facility permanently',
+          risk: 'Giving up long-term control of a core site',
           mitigation:
-            'We include statutory right of first refusal and, where both parties agree, a buyback option with a clear repurchase formula.',
+            'Alongside statutory right of first refusal, we structure an agreed buyback clause with a clear pricing formula and exercise window where feasible.',
         },
       ];
 
   const qualificationChecklist = isPt
     ? [
         'A empresa (ou os sócios / holding patrimonial) já é dona do imóvel onde opera.',
-        'O imóvel é uma sede corporativa, galpão logístico, fábrica ou ponto comercial consolidado.',
-        'A matrícula está regular, ou tem ajustes simples que podem ser resolvidos antes da escritura.',
-        'A empresa pretende continuar trabalhando nesse endereço pelos próximos 5 a 20 anos.',
-        'Existe um destino claro para o dinheiro: expansão, maquinário, novas unidades, M&A ou quitação de dívida cara.',
+        'O ativo é sede corporativa, galpão logístico, fábrica ou ponto comercial consolidado.',
+        'A matrícula está regular, ou possui pendências simples que podem ser resolvidas antes da escritura.',
+        'A empresa pretende continuar no endereço por um prazo longo (geralmente de 5 a 20 anos).',
+        'Existe um uso claro para o caixa: expansão, máquinas, novas unidades, M&A ou quitação de dívida cara.',
       ]
     : [
         'The company (or its holding/shareholders) owns the building where it operates.',
         'The property is an office headquarters, warehouse, factory, or established commercial site.',
         'Property title and permits are clean, or have minor items that can be fixed before closing.',
-        'The company plans to keep operating at the address for the next 5 to 20 years.',
+        'The company plans to keep operating at the address over a long term (typically 5 to 20 years).',
         'There is a clear plan for the cash: expansion, machinery, new branches, M&A, or paying down expensive debt.',
       ];
 
@@ -386,182 +365,131 @@ export function SaleAndLeasebackPage() {
     ? [
         {
           title: 'Localização e tipo de imóvel',
-          desc: 'Endereço (ou cidade/região) e uso atual: escritório, galpão logístico, indústria ou varejo.',
+          desc: 'Cidade, bairro ou eixo rodoviário e uso atual: escritório, galpão logístico, indústria ou ponto comercial.',
         },
         {
-          title: 'Área aproximada',
-          desc: 'Tamanho do terreno e área construída em m², mais características técnicas relevantes.',
+          title: 'Área aproximada e especificações',
+          desc: 'Tamanho do terreno e área construída em m², além de docas, pé-direito, vagas ou características relevantes.',
         },
         {
-          title: 'Matrícula ou carnê de IPTU (se já tiver em mãos)',
-          desc: 'Ou uma faixa inicial de valor que a empresa imagina para o imóvel, para calibrarmos o estudo.',
+          title: 'Matrícula, IPTU ou faixa de valor estimada',
+          desc: 'Não precisa de laudo pronto para começar; uma referência inicial já permite calibrar o estudo preliminar.',
         },
         {
-          title: 'Prazo de locação e destino do caixa',
-          desc: 'Horizonte desejado (5 a 20 anos), se há interesse em cláusula de buyback e onde o capital será aplicado.',
+          title: 'Prazo de locação e destino do capital',
+          desc: 'Horizonte desejado (geralmente de 5 a 20 anos), interesse em opção de recompra e objetivo principal do caixa.',
         },
         {
           title: 'Perfil da empresa ocupante',
-          desc: 'Ramo de atuação, tempo de mercado e porte aproximado para mapear quais FIIs e investidores têm aderência.',
+          desc: 'Setor de atuação, tempo de operação e porte aproximado para filtrar FIIs e investidores aderentes.',
         },
       ]
     : [
         {
           title: 'Location and property profile',
-          desc: 'Address (or city/submarket) and current use: office, warehouse, plant, or retail.',
+          desc: 'City, district, or highway corridor and current use: office, warehouse, plant, or retail.',
         },
         {
-          title: 'Approximate square footage',
-          desc: 'Land area and built area (sqm), plus key technical specs.',
+          title: 'Approximate area and specs',
+          desc: 'Land and built area (sqm), plus loading docks, clear height, parking, or key technical features.',
         },
         {
-          title: 'Title deed or property tax bill (if on hand)',
-          desc: 'Or a rough valuation expectation so we can calibrate the initial pricing range.',
+          title: 'Title deed, tax bill, or rough value range',
+          desc: 'You do not need a finished appraisal to start; a rough reference is enough for a preliminary check.',
         },
         {
-          title: 'Lease term and capital goal',
-          desc: 'Desired horizon (5 to 20 years), interest in a buyback option, and planned use of funds.',
+          title: 'Lease horizon and use of proceeds',
+          desc: 'Target lease term (typically 5 to 20 years), interest in a buyback clause, and main goal for the liquidity.',
         },
         {
           title: 'Tenant company profile',
-          desc: 'Industry, years in business, and approximate size to match the right FIIs and investors.',
+          desc: 'Industry, years in business, and approximate size to match suitable FIIs and institutional buyers.',
         },
       ];
 
-  // All 9 Google "People Also Ask" queries + core decision questions, synced 1:1 with FAQPage JSON-LD
   const faqs = isPt
     ? [
         {
-          question: 'O que significa sale and leaseback?',
+          question: 'O que é Sale and Leaseback imobiliário?',
           answer:
-            'Sale and leaseback significa "vender e alugar de volta". Na prática, uma empresa vende um imóvel próprio em uso (como galpão, fábrica, sede corporativa ou loja) para um fundo imobiliário ou investidor e, no mesmo dia, assina um contrato de locação de longo prazo para continuar trabalhando ali sem mudar de endereço.',
+            'Sale and Leaseback imobiliário (ou SLB) é a venda do imóvel próprio com locação de volta no mesmo ato. A empresa vende a sede, o galpão, a fábrica ou a loja para um fundo imobiliário ou investidor e assina, na mesma escritura, um contrato atípico de locação, geralmente de 5 a 20 anos, para seguir trabalhando no local sem interromper a operação.',
         },
         {
-          question: 'O que é SLB?',
+          question: 'Qual é a diferença entre Sale & Leaseback e financiamento bancário?',
           answer:
-            'SLB é a sigla de Sale and Leaseback. Ela aparece com frequência em comunicados de Fundos Imobiliários (FIIs), áreas financeiras e operações de mercado de capitais para identificar a venda de um imóvel operacional com locação simultânea ao antigo proprietário, geralmente por prazos de 5 a 20 anos.',
+            'No financiamento com garantia real, o imóvel continua com a empresa sob alienação fiduciária, o banco costuma liberar 50% a 70% do valor avaliado e a operação consome limites de crédito. No Sale & Leaseback, a propriedade passa ao comprador, o caixa liberado pode chegar a 100% do valor de mercado e o pagamento passa a ser um aluguel mensal corrigido pelo IPCA, dedutível no Lucro Real.',
         },
         {
-          question: 'Como funciona o leasing back?',
+          question: 'Sale & Leaseback é o mesmo que aluguel comum ou leasing de equipamentos?',
           answer:
-            'No leasing back (forma abreviada de sale and leaseback), o imóvel é avaliado pelo valor de mercado e vendido a um investidor com escritura simultânea ao contrato atípico de locação. O dinheiro entra à vista no caixa da empresa vendedora, que passa a pagar um aluguel mensal corrigido pelo IPCA enquanto mantém sua operação rodando normalmente.',
+            'Não. No aluguel comercial comum, o contrato segue regras típicas de locação e revisão judicial. No leasing financeiro de veículos ou máquinas, aplica-se a legislação de arrendamento mercantil. Já o Sale & Leaseback imobiliário usa contrato atípico de locação previsto no Art. 54-A da Lei 8.245/91, com prazo longo, renúncia à ação revisional e possibilidade de cláusula de recompra.',
         },
         {
-          question: 'O que é lowback?',
+          question: 'Como o preço de venda e o aluguel mensal são definidos?',
           answer:
-            'No mercado financeiro e imobiliário, "lowback" não é um produto separado: trata-se quase sempre de um erro de digitação ou variação fonética de "leaseback" (ou sale and leaseback). Quem busca por lowback normalmente procura entender como vender um bem ou imóvel próprio para fazer caixa e continuar usando o ativo via locação.',
+            'A conta cruza o valor de mercado do imóvel (laudo técnico e negócios comparáveis da região), o cap rate exigido pelo comprador conforme o risco do imóvel e do inquilino, e a capacidade do caixa da empresa pagar esse aluguel com folga. A referência de mercado é Preço de Venda = Aluguel Anual / Cap Rate.',
         },
         {
-          question: 'O que é um lease?',
+          question: 'Quando o Sale & Leaseback vale a pena e quando não compensa?',
           answer:
-            'Lease é o termo em inglês para locação ou arrendamento por prazo determinado. No Brasil, a palavra é usada tanto para contratos corporativos de aluguel de imóveis (escritórios, galpões e lojas) quanto para operações de arrendamento mercantil de veículos, máquinas e equipamentos.',
+            'Costuma compensar quando a empresa consegue investir o caixa em expansão, maquinário, novas unidades ou quitação de dívidas caras com retorno acima do custo implícito do aluguel. Pode não compensar quando o imposto sobre ganho de capital na venda é muito alto ou quando a empresa já tem crédito bancário ou CRI mais barato sem abrir mão da propriedade.',
         },
         {
-          question: 'O leasing é o mesmo que aluguel?',
+          question: 'Quais pontos jurídicos e financeiros precisam ser revisados antes de assinar?',
           answer:
-            'Não exatamente. No aluguel comum, o inquilino paga pelo uso do bem e o devolve ao fim do contrato sem adquirir propriedade. Já no leasing financeiro (arrendamento mercantil), existe a opção de comprar o bem no vencimento pagando um valor residual. No Sale & Leaseback imobiliário, a base jurídica é a locação atípica da Lei 8.245/91 (Art. 54-A), que também pode prever cláusula de recompra (buyback).',
-        },
-        {
-          question: 'Qual é a diferença entre leasing e financiamento?',
-          answer:
-            'No financiamento bancário, a empresa pega dinheiro emprestado, aumenta sua dívida no balanço, compromete limites de crédito e deixa o imóvel em garantia (geralmente liberando 50% a 70% do valor avaliado). No Sale & Leaseback, o imóvel é vendido por até 100% do valor de mercado, não consome linhas bancárias e, no Lucro Real, o aluguel mensal integral entra como despesa dedutível, enquanto no financiamento só os juros geram dedução fiscal.',
-        },
-        {
-          question: 'O leasing é vantajoso?',
-          answer:
-            'Depende do destino do dinheiro e do custo de capital da empresa. O Sale & Leaseback costuma ser muito vantajoso quando o negócio consegue render mais investindo o caixa na própria operação (expansão, estoque, tecnologia ou quitação de dívidas caras) do que o cap rate pago no aluguel. Por outro lado, se a empresa já tem caixa sobrando ou um imposto sobre ganho de capital alto demais na venda, manter o imóvel ou estruturar um CRI pode fazer mais sentido.',
-        },
-        {
-          question: 'Quais são alguns exemplos de leasing?',
-          answer:
-            'No setor imobiliário, os exemplos mais comuns de Sale & Leaseback envolvem redes de supermercados e farmácias que vendem lojas e centros de distribuição para FIIs, indústrias que desmobilizam fábricas para comprar máquinas novas, hospitais que financiam expansão de leitos e empresas que vendem sua sede corporativa. Fora de imóveis, o leasing financeiro aparece muito em frotas de caminhões, aviões, equipamentos hospitalares e maquinário pesado.',
-        },
-        {
-          question: 'Como é definido o preço de venda e o aluguel no Sale & Leaseback?',
-          answer:
-            'A conta cruza três pontos: o valor de mercado do imóvel (laudo técnico e negócios comparáveis da região), o cap rate exigido pelo investidor conforme o risco do imóvel e do inquilino, e a capacidade do caixa da empresa pagar esse aluguel com folga. A fórmula usada no mercado é Preço de Venda = Aluguel Anual / Cap Rate.',
-        },
-        {
-          question: 'A empresa corre risco de despejo ou revisão inesperada de aluguel?',
-          answer:
-            'Não. A locação é formalizada em contrato atípico (Art. 54-A da Lei 8.245/91) com prazo fechado de 5 a 20 anos, reajuste anual pelo IPCA e renúncia à ação revisional. Além disso, a cláusula de vigência pode ser averbada na matrícula do imóvel, segurando a ocupação mesmo se o fundo comprador revender o ativo.',
+            'Antes de firmar qualquer proposta vinculante, a empresa deve revisar com seus advogados e contadores o cálculo do imposto sobre ganho de capital, o impacto no Lucro Real, o reconhecimento do passivo de arrendamento pelo CPC 06 / IFRS 16, as garantias locatícias, as multas de saída antecipada e a averbação da cláusula de vigência na matrícula.',
         },
         {
           question: 'É possível colocar opção de recompra (buyback) no contrato?',
           answer:
-            'Sim. Quando há interesse dos dois lados, incluímos uma cláusula de opção de recompra (buyback) em datas pré-definidas ou ao término do contrato, com critério claro de preço (como correção por IPCA ou avaliação de mercado), além do direito de preferência caso o comprador decida vender o imóvel antes.',
+            'Sim. Quando comprador e vendedor concordam, o contrato pode incluir opção de recompra (buyback) em datas combinadas ou no término da locação, com regra objetiva de preço (como correção por IPCA ou avaliação de mercado), além do direito de preferência caso o comprador decida vender o imóvel antes.',
         },
         {
-          question: 'Quanto tempo leva para o dinheiro cair na conta e o processo é sigiloso?',
+          question: 'Quanto tempo leva para fechar e como funciona o sigilo?',
           answer:
-            'Uma operação bem organizada costuma levar de 60 a 120 dias entre a análise inicial e a escritura, dependendo da documentação do imóvel e do ritmo da due diligence. Todo o contato com FIIs e investidores acontece sob NDA, começando por um teaser cego que não expõe o nome da empresa para clientes, equipe ou concorrentes.',
+            'Uma operação bem organizada costuma levar de 60 a 120 dias entre a análise preliminar e a escritura, dependendo da regularidade documental do imóvel e da due diligence. Todo o contato com FIIs e investidores começa com teaser cego e só avança com identificação sob acordo de confidencialidade (NDA).',
         },
       ]
     : [
         {
-          question: 'What does Sale and Leaseback mean?',
+          question: 'What is corporate real estate Sale and Leaseback?',
           answer:
-            'Sale and leaseback literally means selling an asset and renting it back. A company sells a building it already uses (a warehouse, plant, office headquarters, or retail store) to a real estate fund or investor and signs a long-term lease on the same day so operations continue uninterrupted.',
+            'Real estate Sale and Leaseback (SLB) means selling an owned operating property and leasing it back at the exact same closing. The company sells its office, warehouse, plant, or retail site to a REIT or investor and signs an atypical lease on the spot, typically for 5 to 20 years, so operations continue uninterrupted.',
         },
         {
-          question: 'What is SLB?',
+          question: 'How does Sale & Leaseback differ from traditional bank financing?',
           answer:
-            'SLB is the standard acronym for Sale and Leaseback. It appears across REIT (FII) filings, corporate treasury reports, and real estate capital markets to describe an operating property sale paired with a 5 to 20-year leaseback to the seller.',
+            'In secured bank financing, the company keeps ownership under a fiduciary lien, typically borrows 50% to 70% of appraised value, and consumes bank credit lines. In Sale & Leaseback, ownership transfers to the buyer, proceeds can reach up to 100% of market value, and the company pays IPCA-indexed rent deductible as OPEX under Lucro Real.',
         },
         {
-          question: 'How does leasing back work?',
+          question: 'Is Sale & Leaseback the same as standard renting or equipment leasing?',
           answer:
-            'In a leasing back (sale and leaseback) deal, the property is priced at market value and sold to an investor at the exact same closing where the atypical lease is signed. Cash goes straight to the seller\'s account, and the company pays monthly IPCA-indexed rent while keeping full operational continuity.',
-        },
-        {
-          question: 'What is "lowback" in leasing searches?',
-          answer:
-            'There is no separate financial product called "lowback". In Brazilian search queries, lowback is simply a common typo or phonetic spelling of "leaseback" (sale and leaseback), used by people looking up how to sell an owned property for cash and stay on as a tenant.',
-        },
-        {
-          question: 'What is a lease?',
-          answer:
-            'A lease is a binding contract that grants the right to use an asset for a set period in return for periodic payments. In corporate markets, it covers commercial real estate leases (offices, warehouses, retail) as well as equipment and fleet leasing.',
-        },
-        {
-          question: 'Is leasing the same as renting?',
-          answer:
-            'They overlap in daily use, but differ in structure. In standard renting, you pay for occupancy and return the asset at the end. Financial leasing (arrendamento mercantil) includes a residual purchase option at maturity. Real estate Sale & Leaseback relies on an atypical lease under Law 8,245/91 (Art. 54-A) and can also carry a buyback option.',
-        },
-        {
-          question: 'What is the difference between leasing and financing?',
-          answer:
-            'Bank financing adds debt to your balance sheet, consumes bank credit lines, and usually lends only 50% to 70% of appraised property value against a lien. Sale & Leaseback unlocks up to 100% of market value without using bank lines, and under Brazil\'s Lucro Real regime, 100% of monthly rent is tax-deductible rather than just the interest component.',
-        },
-        {
-          question: 'Is leasing advantageous?',
-          answer:
-            'It is advantageous when the company earns a higher return putting capital into core growth (expansion, inventory, machinery, or paying off high-interest debt) than the cap rate paid in rent. If the business already sits on surplus cash or faces steep capital gains tax on a sale, keeping the asset or raising a CRI may work better.',
-        },
-        {
-          question: 'What are practical examples of leasing?',
-          answer:
-            'In commercial real estate, supermarket chains sell stores and distribution centers to FIIs, manufacturers sell plants to fund new equipment, hospitals monetize buildings to expand beds, and companies sell their owned headquarters. Outside property, leasing is common for truck fleets, aircraft, medical scanners, and industrial machinery.',
+            'No. Standard commercial leases allow judicial rent revisions, and equipment leasing follows financial leasing rules. Real estate Sale & Leaseback in Brazil uses an atypical lease under Article 54-A of Law 8,245/91 with a long locked term, waiver of judicial rent resets, and an optional buyback clause.',
         },
         {
           question: 'How are sale price and monthly rent calculated?',
           answer:
-            'Pricing balances three elements: the building\'s real market value (appraisal and local comps), the buyer\'s required cap rate based on property and tenant risk, and healthy rent coverage against company EBITDA. The standard market formula is Sale Price = Annual Rent / Cap Rate.',
+            'Pricing balances three elements: real property value (appraisal and local comps), the buyer\'s required cap rate based on property and tenant risk, and healthy rent coverage against company EBITDA. The market formula is Sale Price = Annual Rent / Cap Rate.',
         },
         {
-          question: 'Does the company risk eviction or sudden rent increases?',
+          question: 'When does Sale & Leaseback make sense, and when does it not?',
           answer:
-            'No. Real estate SLB deals use an atypical lease under Article 54-A of Law 8,245/91 with a locked 5 to 20-year term, annual IPCA indexation, and a waiver of judicial rent resets. Registering the continuity clause on title keeps the tenant protected even if the buyer later sells the building.',
+            'It works best when deploying cash into growth, equipment, new sites, or retiring costly debt beats the implied cap rate of the lease. It may not fit when capital gains tax on the sale is too steep or when cheaper debt or a CRI issue is available without transferring ownership.',
+        },
+        {
+          question: 'Which legal and financial points must be reviewed before signing?',
+          answer:
+            'Before binding execution, legal and tax advisors should confirm capital gains tax exposure, Lucro Real deductibility, IFRS 16 / CPC 06 lease-liability accounting, lease guarantees, early-exit penalties, and title registration of the continuity clause.',
         },
         {
           question: 'Can the contract include a buyback option?',
           answer:
-            'Yes. When both sides align on it, the lease can include a buyback clause exercisable at agreed dates or at maturity using a transparent pricing formula (such as IPCA adjustment or market appraisal), alongside statutory right of first refusal.',
+            'Yes. When both sides align on it, the lease can include a buyback clause exercisable at agreed dates or at maturity using a clear pricing formula, alongside statutory right of first refusal if the buyer sells the asset earlier.',
         },
         {
-          question: 'How long does closing take, and is the process confidential?',
+          question: 'How long does closing take, and how is confidentiality handled?',
           answer:
-            'Most deals close in 60 to 120 days from initial review to deed signing, depending on title documentation and due diligence speed. Investor outreach runs strictly under NDA, starting with an anonymized blind teaser so employees, clients, and competitors are not alerted.',
+            'Most deals close in 60 to 120 days from preliminary review to deed signing, depending on title standing and due diligence pace. Investor outreach starts with a blind teaser and only shares identity under NDA.',
         },
       ];
 
@@ -573,6 +501,62 @@ export function SaleAndLeasebackPage() {
       : 'Hello, I would like to request a confidential preliminary Sale & Leaseback review for our company-owned property.'
   );
 
+  const handlePreliminarySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (botcheck.trim()) return;
+    if (!contactName.trim() || !contactEmail.trim() || !cityRegion.trim()) return;
+
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    const assetLabels: Record<string, string> = {
+      'galpao-logistico': isPt ? 'Galpão logístico / CD' : 'Logistics warehouse / DC',
+      'sede-escritorio': isPt ? 'Sede corporativa / Escritório' : 'Corporate office / HQ',
+      'fabrica-industria': isPt ? 'Fábrica / Planta industrial' : 'Factory / Industrial plant',
+      'comercial-varejo': isPt ? 'Imóvel comercial / Varejo / Saúde / Ensino' : 'Commercial / Retail / Healthcare',
+    };
+
+    const result = await submitLead({
+      source: 'contact_form',
+      subject: `[Sale & Leaseback] Análise Preliminar - ${cityRegion.trim()}`,
+      replyTo: contactEmail.trim(),
+      botcheck,
+      lead: {
+        name: contactName.trim(),
+        email: contactEmail.trim(),
+        company: companyName.trim() || undefined,
+        phone: contactPhone.trim() || undefined,
+      },
+      fields: {
+        'Serviço': 'Sale & Leaseback (Análise Preliminar)',
+        'Tipo de Imóvel': assetLabels[assetType] || assetType,
+        'Cidade / Região': cityRegion.trim(),
+        'Área ou Valor Estimado': estimatedSizeOrValue.trim() || 'Não informado',
+        'Prazo de Locação Desejado': desiredTerm,
+        'Checklist de Aderência': `${checkedCount}/${qualificationChecklist.length} itens marcados`,
+      },
+      metadata: {
+        mandateType: 'sale-and-leaseback',
+        assetType,
+        desiredTerm,
+        checkedCount,
+      },
+    });
+
+    setIsSubmitting(false);
+
+    if (result.ok) {
+      setSubmitStatus('success');
+      trackLeadEvent({
+        method: 'contact_form',
+        mandateType: 'sale-and-leaseback',
+        deliveryChannel: result.deliveryChannel,
+      });
+    } else {
+      setSubmitStatus('error');
+    }
+  };
+
   const schemaJson = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -580,18 +564,16 @@ export function SaleAndLeasebackPage() {
         '@type': 'Service',
         '@id': 'https://octis.com.br/servicos/sale-and-leaseback#service',
         name: isPt
-          ? 'Sale and Leaseback (SLB) Imobiliário no Brasil'
-          : 'Corporate Sale and Leaseback (SLB) Advisory in Brazil',
+          ? 'Sale and Leaseback Imobiliário (SLB) no Brasil'
+          : 'Corporate Real Estate Sale and Leaseback (SLB) in Brazil',
         alternateName: [
           'Sale and Leaseback',
           'Sale & Leaseback',
-          'SLB',
+          'Sale Leaseback Imobiliário',
+          'Venda do Imóvel com Locação de Volta',
           'SLB Imobiliário',
-          'Leasing Back',
-          'Leaseback',
-          'Venda com Locação Simultânea',
         ],
-        serviceType: 'Sale & Leaseback',
+        serviceType: 'Sale & Leaseback Imobiliário',
         provider: {
           '@type': 'RealEstateAgent',
           '@id': 'https://octis.com.br/#organization',
@@ -600,8 +582,8 @@ export function SaleAndLeasebackPage() {
           telephone: '+55-11-99541-8189',
         },
         description: isPt
-          ? 'Estruturação de Sale and Leaseback (SLB / leasing back) para escritórios, galpões logísticos, fábricas e pontos comerciais próprios com contratos atípicos de 5 a 20 anos e opção de recompra.'
-          : 'Corporate Sale and Leaseback (SLB) structuring in Brazil for owned offices, warehouses, industrial plants, and commercial properties with 5 to 20-year atypical leases.',
+          ? 'Assessoria de Sale and Leaseback imobiliário para empresas que buscam liquidez com a venda do imóvel próprio e locação de volta, geralmente por 5 a 20 anos.'
+          : 'Corporate real estate Sale and Leaseback advisory in Brazil for companies unlocking liquidity from owned offices, warehouses, industrial plants, and commercial properties.',
         areaServed: {
           '@type': 'Country',
           name: 'Brasil',
@@ -609,45 +591,14 @@ export function SaleAndLeasebackPage() {
         url: 'https://octis.com.br/servicos/sale-and-leaseback',
       },
       {
-        '@type': 'DefinedTermSet',
-        '@id': 'https://octis.com.br/servicos/sale-and-leaseback#glossary',
-        name: isPt
-          ? 'Glossário de Sale and Leaseback, SLB, Lease e Leasing'
-          : 'Sale and Leaseback, SLB, and Leasing Glossary',
-        hasDefinedTerm: [
-          {
-            '@type': 'DefinedTerm',
-            name: 'Sale and Leaseback (SLB)',
-            alternateName: ['Leasing Back', 'Leaseback', 'Venda com Locação Simultânea'],
-            description: isPt
-              ? 'Operação em que uma empresa vende seu imóvel próprio para um investidor e assina, no mesmo ato, um contrato atípico de locação de longo prazo para seguir operando no local.'
-              : 'Transaction where a company sells its owned property to an investor and simultaneously signs a long-term lease to remain in the facility.',
-          },
-          {
-            '@type': 'DefinedTerm',
-            name: 'Lease',
-            description: isPt
-              ? 'Contrato de locação comercial ou arrendamento que concede o direito de uso de um imóvel ou bem por prazo determinado mediante pagamentos periódicos.'
-              : 'Binding contract granting the right to use real estate or equipment for a fixed term in exchange for periodic payments.',
-          },
-          {
-            '@type': 'DefinedTerm',
-            name: 'Contrato Atípico (Art. 54-A)',
-            description: isPt
-              ? 'Modalidade de locação prevista na Lei 8.245/91 usada em operações de Sale and Leaseback e Built-to-Suit, com prazo longo, reajuste combinado e renúncia à ação revisional.'
-              : 'Atypical lease structure under Article 54-A of Brazil\'s Law 8,245/91 used in Sale and Leaseback and Built-to-Suit deals.',
-          },
-        ],
-      },
-      {
         '@type': 'HowTo',
         '@id': 'https://octis.com.br/servicos/sale-and-leaseback#howto',
         name: isPt
-          ? 'Etapas de uma Operação de Sale and Leaseback (SLB)'
-          : 'Stages of a Corporate Sale and Leaseback (SLB) Transaction',
+          ? 'Etapas de uma Operação de Sale and Leaseback Imobiliário'
+          : 'Stages of a Corporate Sale and Leaseback Transaction',
         description: isPt
-          ? 'Passo a passo de como funciona uma operação de Sale and Leaseback, da avaliação inicial do imóvel à escritura simultânea e entrada do dinheiro em conta.'
-          : 'Step-by-step Sale and Leaseback process from initial property valuation through simultaneous closing and cash release.',
+          ? 'Passo a passo da venda do imóvel com locação de volta, da análise preliminar até a escritura e o contrato atípico simultâneos.'
+          : 'Step-by-step Sale and Leaseback process from preliminary property review through simultaneous deed and lease closing.',
         step: phases.map((p, index) => ({
           '@type': 'HowToStep',
           position: index + 1,
@@ -696,21 +647,21 @@ export function SaleAndLeasebackPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Sale and Leaseback (SLB): O Que É e Como Funciona | Octis"
-        titleEn="Sale and Leaseback (SLB) in Brazil: Guide & Advisory | Octis"
-        descriptionPt="Entenda o que é Sale and Leaseback (SLB ou leasing back), a diferença para financiamento e aluguel, exemplos práticos e como liberar até 100% do valor do imóvel."
-        descriptionEn="Learn what Sale and Leaseback (SLB) means, how leaseback differs from financing or standard leases, real examples, and how to unlock up to 100% of property value."
+        titlePt="Sale and Leaseback Imobiliário: Análise Preliminar | Octis"
+        titleEn="Corporate Sale and Leaseback in Brazil | Octis Real Estate"
+        descriptionPt="Sale and Leaseback imobiliário: venda do imóvel com locação de volta. Veja ativos aceitos, riscos, prazos e solicite uma análise preliminar."
+        descriptionEn="Corporate Sale and Leaseback in Brazil: sell owned property and lease it back. See eligible assets, risks, terms, and request a first review."
         path="/servicos/sale-and-leaseback"
         ogImage="/images/octis-real-estate-escritorios-corporativos-sao-paulo.jpg"
         ogImageAlt={
           isPt
-            ? 'Sale and Leaseback (SLB) de escritórios, galpões logísticos e fábricas no Brasil | Octis Real Estate'
-            : 'Corporate Sale and Leaseback (SLB) of offices, warehouses, and plants in Brazil | Octis Real Estate'
+            ? 'Sale and Leaseback imobiliário de escritórios, galpões logísticos e fábricas no Brasil | Octis Real Estate'
+            : 'Corporate Sale and Leaseback of offices, warehouses, and plants in Brazil | Octis Real Estate'
         }
         schemaJson={schemaJson}
       />
 
-      {/* Hero Section with Direct Answer Box */}
+      {/* Hero Section */}
       <section className="py-14 md:py-20 bg-[#f8fafc] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Breadcrumbs */}
@@ -726,7 +677,7 @@ export function SaleAndLeasebackPage() {
               {isPt ? 'Serviços' : 'Services'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="text-[#0a1d37] font-semibold">Sale &amp; Leaseback (SLB)</span>
+            <span className="text-[#0a1d37] font-semibold">Sale &amp; Leaseback</span>
           </nav>
 
           {/* Kicker */}
@@ -734,8 +685,8 @@ export function SaleAndLeasebackPage() {
             <span className="w-1.5 h-1.5 bg-[#c59b27]" />
             <span>
               {isPt
-                ? 'Sale & Leaseback Imobiliário (SLB)'
-                : 'Corporate Real Estate Sale & Leaseback (SLB)'}
+                ? 'Sale & Leaseback Imobiliário · Assessoria para Empresas'
+                : 'Corporate Real Estate Sale & Leaseback Advisory'}
             </span>
           </div>
 
@@ -744,40 +695,48 @@ export function SaleAndLeasebackPage() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-6 leading-tight font-normal max-w-3xl">
                 {isPt ? (
                   <>
-                    Sale &amp; Leaseback (SLB):{' '}
+                    Sale &amp; Leaseback Imobiliário:{' '}
                     <span className="text-[#0a1d37] italic">
-                      Transforme seu Imóvel Próprio em Caixa Sem Sair do Endereço
+                      Libere Caixa com Seu Imóvel Próprio Sem Sair do Endereço
                     </span>
                   </>
                 ) : (
                   <>
-                    Sale &amp; Leaseback (SLB):{' '}
+                    Corporate Sale &amp; Leaseback:{' '}
                     <span className="text-[#0a1d37] italic">
-                      Turn Owned Property Into Cash Without Moving Out
+                      Unlock Cash From Owned Real Estate Without Moving Out
                     </span>
                   </>
                 )}
               </h1>
 
-              {/* Direct Answer Box (AEO / Featured Snippet Ready) */}
+              {/* Direct Executive Answer Box */}
               <div id="como-funciona" className="bg-white border border-gray-200 p-6 md:p-7 mb-6 scroll-mt-24">
                 <h2 className="text-xs uppercase tracking-widest font-semibold text-[#0a1d37] mb-2">
-                  {isPt ? 'O que é e como funciona na prática?' : 'What is it and how does it work?'}
+                  {isPt
+                    ? 'Venda do imóvel com locação de volta: como funciona na prática'
+                    : 'Selling and leasing back: how it works in practice'}
                 </h2>
                 <p className="text-sm sm:text-base text-gray-700 font-light leading-relaxed">
                   {isPt
-                    ? 'Sale & Leaseback (também chamado de SLB ou leasing back) significa vender um imóvel próprio e alugá-lo de volta no mesmo ato. Sua empresa vende a sede, o galpão, a fábrica ou a loja para um fundo imobiliário (FII) ou investidor e assina, na mesma escritura, um contrato atípico de locação de 5 a 20 anos. O dinheiro entra à vista no caixa, a operação não para e o contrato ainda pode incluir opção de recompra (buyback).'
-                    : 'Sale & Leaseback (also called SLB or leasing back) means selling a company-owned building and leasing it back at the exact same closing. You sell your office, warehouse, plant, or store to a REIT (FII) or institutional investor and sign a 5 to 20-year atypical lease on the spot. Proceeds hit your account in cash, daily work never stops, and the lease can include a buyback option.'}
+                    ? 'No Sale & Leaseback imobiliário (SLB), a empresa vende a sede corporativa, o galpão, a fábrica ou o ponto comercial próprio para um fundo imobiliário (FII) ou investidor e assina, na mesma escritura, um contrato atípico de locação, geralmente de 5 a 20 anos. O caixa entra à vista para financiar expansão ou reduzir dívidas caras, enquanto a operação continua no mesmo imóvel.'
+                    : 'In corporate real estate Sale & Leaseback (SLB), a company sells its owned office, warehouse, plant, or retail property to a REIT (FII) or institutional buyer and signs an atypical lease at the same closing, typically for 5 to 20 years. Cash enters the balance sheet for growth or debt reduction while operations remain at the address.'}
                 </p>
               </div>
 
-              {/* On-page Anchor Navigation for Quick Scanning & Google Jump Links */}
+              {/* Jump Links */}
               <div className="flex flex-wrap gap-2 mb-7 text-[11px] font-medium text-gray-600">
                 <a
                   href="#ativos-elegiveis"
                   className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] transition-colors"
                 >
-                  {isPt ? 'Imóveis elegíveis' : 'Eligible assets'}
+                  {isPt ? 'Ativos avaliados' : 'Eligible assets'}
+                </a>
+                <a
+                  href="#criterios-analise"
+                  className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] transition-colors"
+                >
+                  {isPt ? 'Critérios de análise' : 'Evaluation criteria'}
                 </a>
                 <a
                   href="#slb-vs-financiamento"
@@ -786,48 +745,48 @@ export function SaleAndLeasebackPage() {
                   {isPt ? 'SLB vs. Financiamento' : 'SLB vs. Financing'}
                 </a>
                 <a
-                  href="#conceitos-lease-slb"
-                  className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] transition-colors"
-                >
-                  {isPt ? 'Lease, Leasing e Exemplos' : 'Lease, Leasing & Examples'}
-                </a>
-                <a
                   href="#etapas"
                   className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] transition-colors"
                 >
-                  {isPt ? 'Passo a passo' : 'Step by step'}
+                  {isPt ? 'Etapas da operação' : 'Stages'}
                 </a>
                 <a
-                  href="#perguntas-frequentes"
+                  href="#analise-preliminar"
                   className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] transition-colors"
                 >
-                  {isPt ? 'Perguntas frequentes (13)' : 'FAQ (13)'}
+                  {isPt ? 'Solicitar análise preliminar' : 'Preliminary review'}
                 </a>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
-                <Link
-                  to="/contato"
-                  state={{ servico: 'sale-and-leaseback' }}
+                <a
+                  href="#analise-preliminar"
                   className="px-7 py-3.5 bg-[#0a1d37] text-white hover:bg-[#081528] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   {isPt ? 'Solicitar Análise Preliminar' : 'Request Preliminary Review'}{' '}
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </a>
                 <a
                   href={`https://wa.me/5511995418189?text=${whatsappText}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackLeadEvent({
+                      method: 'whatsapp',
+                      mandateType: 'sale-and-leaseback',
+                      linkUrl: `https://wa.me/5511995418189?text=${whatsappText}`,
+                    })
+                  }
                   className="px-6 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-gray-900 font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   <PhoneCall className="w-4 h-4 text-[#c59b27]" />
                   {isPt ? 'Falar por WhatsApp' : 'Chat on WhatsApp'}
                 </a>
                 <a
-                  href="#checklist-qualificacao"
+                  href="#slb-vs-financiamento"
                   className="px-5 py-3.5 text-[#0a1d37] hover:text-[#c59b27] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
                 >
-                  {isPt ? 'Verificar Elegibilidade' : 'Check Asset Eligibility'}
+                  {isPt ? 'Comparar com Financiamento' : 'Compare With Debt'}
                   <ChevronDown className="w-4 h-4" />
                 </a>
               </div>
@@ -841,7 +800,7 @@ export function SaleAndLeasebackPage() {
                 </div>
                 <div>
                   <span className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold block">
-                    {isPt ? 'Assessoria em Sigilo' : 'Confidential Advisory'}
+                    {isPt ? 'Estruturação em Sigilo' : 'Confidential Advisory'}
                   </span>
                   <span className="text-sm font-serif font-normal text-gray-900">
                     Octis Real Estate
@@ -853,8 +812,8 @@ export function SaleAndLeasebackPage() {
                   <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
                   <span>
                     {isPt
-                      ? 'Contratos atípicos de 5 a 20 anos (Art. 54-A da Lei do Inquilinato)'
-                      : '5 to 20-year atypical leases under Brazilian Tenancy Law (Art. 54-A)'}
+                      ? 'Contratos atípicos geralmente de 5 a 20 anos (Art. 54-A da Lei 8.245/91)'
+                      : 'Atypical leases typically spanning 5 to 20 years (Law 8,245/91, Art. 54-A)'}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -869,7 +828,7 @@ export function SaleAndLeasebackPage() {
                   <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
                   <span>
                     {isPt
-                      ? 'Acesso direto a FIIs, gestoras e family offices sob NDA'
+                      ? 'Abordagem direta a FIIs, gestoras e family offices sob NDA'
                       : 'Direct placement with FIIs, fund managers, and family offices under NDA'}
                   </span>
                 </li>
@@ -877,38 +836,38 @@ export function SaleAndLeasebackPage() {
                   <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
                   <span>
                     {isPt
-                      ? 'Aluguel dedutível como OPEX no Lucro Real e opção de recompra (buyback)'
-                      : 'Full OPEX tax deductibility (Lucro Real) plus optional buyback clause'}
+                      ? 'Alinhamento com revisão jurídica, tributária e contábil (CPC 06 / IFRS 16)'
+                      : 'Aligned with legal, tax, and accounting review (IFRS 16 / CPC 06)'}
                   </span>
                 </li>
               </ul>
-              <div className="mt-5 pt-4 border-t border-gray-100 text-[11px] text-gray-500 font-light">
+              <div className="mt-5 pt-4 border-t border-gray-100 text-[11px] text-gray-500 font-light leading-relaxed">
                 {isPt
-                  ? 'Atuação em São Paulo e nos principais polos corporativos, industriais e logísticos do Brasil.'
-                  : 'Covering São Paulo and major corporate, industrial, and logistics hubs nationwide.'}
+                  ? 'Referências de operações sigilosas são apresentadas apenas em reunião mediante NDA, quando autorizadas pelas partes.'
+                  : 'References to confidential transactions are shared only in private NDA meetings when authorized by the parties.'}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 1: Quais Imóveis Se Enquadram */}
-      <section id="ativos-elegiveis" className="py-16 md:py-24 bg-white border-b border-gray-200 scroll-mt-24">
+      {/* Section 1: Quais Ativos Podem Ser Avaliados */}
+      <section id="ativos-elegiveis" className="py-16 md:py-22 bg-white border-b border-gray-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Elegibilidade de Ativos' : 'Asset Eligibility'}
+              {isPt ? 'Ativos Avaliados' : 'Eligible Assets'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
-                ? 'Quais imóveis se enquadram em Sale & Leaseback?'
-                : 'Which properties fit a Sale & Leaseback?'}
+                ? 'Quais imóveis podem entrar em uma operação de Sale & Leaseback?'
+                : 'Which properties can be evaluated for Sale & Leaseback?'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'Fundos imobiliários e investidores olham primeiro para imóveis próprios já em atividade, bem localizados, com documentação regular e fáceis de realugar no futuro caso o ocupante mude.'
-                : 'Real estate funds and institutional buyers focus on owned operating properties in good locations, with clean title and realistic re-leasing appeal.'}
+                ? 'Compradores institucionais olham primeiro para imóveis próprios já em atividade, bem localizados, com documentação regular e demanda real de relocação. Imóveis muito específicos sem uso alternativo ou com pendências ambientais e registrais graves costumam exigir ajuste prévio ou outra linha de capital.'
+                : 'Institutional buyers look first at owned operating properties in liquid districts with clean permits and practical re-leasing demand. Highly specialized facilities with no alternative use or open environmental liabilities usually need prior remediation or a different funding route.'}
             </p>
           </div>
 
@@ -946,7 +905,7 @@ export function SaleAndLeasebackPage() {
                     </div>
                     <div>
                       <span className="font-semibold text-[#0a1d37] uppercase tracking-wider text-[10px] block">
-                        {isPt ? 'Critérios Técnicos' : 'Technical Criteria'}
+                        {isPt ? 'O Que Mais Pesa na Avaliação' : 'Key Screening Points'}
                       </span>
                       <span className="text-gray-600 font-light">{asset.criteria}</span>
                     </div>
@@ -958,28 +917,28 @@ export function SaleAndLeasebackPage() {
         </div>
       </section>
 
-      {/* Section 2: Valuation, Cap Rate e Comparativo SLB vs. Financiamento */}
-      <section className="py-16 md:py-24 bg-[#f8fafc] border-b border-gray-200">
+      {/* Section 2: Critérios de Análise + Comparativo SLB vs. Financiamento Tradicional */}
+      <section id="criterios-analise" className="py-16 md:py-22 bg-[#f8fafc] border-b border-gray-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Precificação e Contrato' : 'Valuation and Lease Terms'}
+              {isPt ? 'Critérios de Análise' : 'Evaluation Criteria'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
-                ? 'Como o valor do imóvel, o cap rate e o aluguel são fechados'
-                : 'How property price, cap rate, and monthly rent are set'}
+                ? 'O que compradores e fundos olham antes de precificar o ativo'
+                : 'What buyers and funds check before pricing the property'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'A conta só para em pé quando o valor de venda reflete o mercado, o aluguel mensal cabe no caixa da operação e o contrato protege quem compra e quem ocupa.'
-                : 'A deal holds up only when the sale price reflects real market value, monthly rent fits operating cash flow, and the contract protects both buyer and tenant.'}
+                ? 'A operação só fecha em boas condições quando preço de venda, aluguel mensal, crédito do ocupante e situação documental caminham juntos.'
+                : 'A transaction closes on solid terms only when sale price, monthly rent, tenant credit, and property documentation align.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-            {valuationPillars.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            {evaluationCriteria.map((item, idx) => (
               <div key={idx} className="p-7 bg-white border border-gray-200">
                 <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-[#c59b27] block mb-2">
                   {item.label}
@@ -994,24 +953,24 @@ export function SaleAndLeasebackPage() {
             ))}
           </div>
 
-          {/* Comparison Table: Sale & Leaseback vs. Financiamento Bancário */}
-          <div id="slb-vs-financiamento" className="max-w-5xl mx-auto scroll-mt-24">
+          {/* Comparison Table: Sale & Leaseback vs. Financiamento Tradicional */}
+          <div id="slb-vs-financiamento" className="max-w-6xl mx-auto scroll-mt-24">
             <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <span className="text-[11px] uppercase tracking-wider font-semibold text-[#0a1d37] block mb-1">
-                  {isPt ? 'Comparativo de Capital' : 'Capital Comparison'}
+                  {isPt ? 'Comparativo para Decisores' : 'Decision-Maker Comparison'}
                 </span>
-                <h3 className="text-2xl font-serif text-gray-900 font-normal">
+                <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 font-normal">
                   {isPt
-                    ? 'Qual é a diferença entre Sale & Leaseback (leasing) e financiamento?'
-                    : 'What is the difference between Sale & Leaseback and bank financing?'}
-                </h3>
+                    ? 'Sale & Leaseback vs. financiamento bancário tradicional'
+                    : 'Sale & Leaseback vs. traditional bank financing'}
+                </h2>
               </div>
               <Link
                 to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
-                className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors"
+                className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors shrink-0"
               >
-                {isPt ? 'Comparar com Funding via CRI' : 'Compare With CRI Funding'}{' '}
+                {isPt ? 'Comparar também com Funding via CRI' : 'Compare With CRI Funding'}{' '}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1020,99 +979,78 @@ export function SaleAndLeasebackPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#0a1d37] text-white">
-                    <th className="py-4 px-5 text-xs uppercase tracking-wider font-semibold">
-                      {isPt ? 'Critério' : 'Criteria'}
+                    <th className="py-4 px-5 text-xs uppercase tracking-wider font-semibold w-48">
+                      {isPt ? 'Ponto de Decisão' : 'Decision Factor'}
                     </th>
                     <th className="py-4 px-5 text-xs uppercase tracking-wider font-semibold">
-                      {isPt ? 'Sale & Leaseback (SLB)' : 'Sale & Leaseback (SLB)'}
+                      {isPt ? 'Sale & Leaseback (venda com locação de volta)' : 'Sale & Leaseback (sell and lease back)'}
                     </th>
                     <th className="py-4 px-5 text-xs uppercase tracking-wider font-semibold text-gray-300">
-                      {isPt ? 'Financiamento Bancário com Garantia' : 'Secured Bank Financing'}
+                      {isPt ? 'Financiamento tradicional com garantia' : 'Traditional secured bank loan'}
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200 text-xs sm:text-sm">
                   {comparisonRows.map((row, idx) => (
                     <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#f8fafc]'}>
-                      <td className="py-4 px-5 font-medium text-gray-900">{row.criteria}</td>
-                      <td className="py-4 px-5 text-gray-800 font-normal">
-                        <span className="inline-flex items-start gap-2">
-                          <Check className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
-                          <span>{row.slb}</span>
-                        </span>
+                      <td className="py-4 px-5 font-medium text-gray-900 align-top">
+                        {row.criteria}
                       </td>
-                      <td className="py-4 px-5 text-gray-500 font-light">{row.debt}</td>
+                      <td className="py-4 px-5 text-gray-800 font-light align-top leading-relaxed">
+                        {row.slb}
+                      </td>
+                      <td className="py-4 px-5 text-gray-600 font-light align-top leading-relaxed">
+                        {row.debt}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Section 2B: Glossário Semântico & Conceitos (Lease, SLB, Leasing Back, Aluguel e Exemplos) */}
-      <section id="conceitos-lease-slb" className="py-16 md:py-24 bg-white border-b border-gray-200 scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
-              <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Conceitos Sem Mistério' : 'Plain-English Glossary'}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
-              {isPt
-                ? 'Lease, leasing, SLB e aluguel: entenda o que muda na prática'
-                : 'Lease, leasing, SLB, and renting: what changes in practice'}
-            </h2>
-            <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
-              {isPt
-                ? 'Os termos em inglês misturam muito quem está pesquisando o assunto pela primeira vez. Abaixo está a diferença direta entre cada conceito e exemplos reais de uso no Brasil.'
-                : 'English real estate and finance terms often overlap in search results. Here is a plain breakdown of each concept and how Brazilian companies use them.'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {conceptCards.map((item, idx) => (
-              <div key={idx} className="p-7 bg-[#f8fafc] border border-gray-200">
-                <div className="flex items-center gap-2 text-[#0a1d37] mb-2">
-                  <HelpCircle className="w-4 h-4 text-[#c59b27] shrink-0" />
-                  <h3 className="text-xl font-serif text-gray-900 font-normal">{item.term}</h3>
-                </div>
-                <span className="text-xs font-medium text-[#0a1d37] block mb-2.5">
-                  {item.short}
-                </span>
+            {/* Mandatory Legal & Financial Review Callout */}
+            <div className="mt-6 bg-white border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 flex items-start gap-4">
+              <Scale className="w-5 h-5 text-[#c59b27] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-sm sm:text-base font-serif text-gray-900 font-normal mb-1">
+                  {isPt
+                    ? 'Nota obrigatória de revisão jurídica e financeira'
+                    : 'Required legal and financial review note'}
+                </h3>
                 <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-                  {item.desc}
+                  {isPt
+                    ? 'Cada empresa tem um custo tributário e uma estrutura societária diferentes. Antes de assinar qualquer proposta vinculante de Sale & Leaseback, o cálculo do ganho de capital, o efeito no Lucro Real ou Lucro Presumido, o enquadramento contábil no CPC 06 / IFRS 16, as garantias locatícias e a averbação da vigência na matrícula devem ser validados pelos assessores jurídicos e contábeis da empresa.'
+                    : 'Tax exposure and balance-sheet impact vary by company. Before signing any binding Sale & Leaseback document, capital gains tax, Lucro Real deductibility, IFRS 16 / CPC 06 accounting, lease guarantees, and title registration must be validated with your legal and accounting counsel.'}
                 </p>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Section 3: Etapas da Operação (Matched to HowTo JSON-LD) */}
-      <section id="etapas" className="py-16 md:py-24 bg-[#f8fafc] border-b border-gray-200 scroll-mt-24">
+      <section id="etapas" className="py-16 md:py-22 bg-white border-b border-gray-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Passo a Passo' : 'Transaction Roadmap'}
+              {isPt ? 'Etapas da Operação' : 'Transaction Stages'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
-                ? 'Etapas de uma operação de Sale & Leaseback'
-                : 'Step-by-step stages of a Sale & Leaseback'}
+                ? 'Como a operação avança da análise preliminar à escritura'
+                : 'How the deal moves from preliminary review to closing'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'Da primeira conversa até o dinheiro cair na conta, o processo passa por cinco etapas feitas em sigilo e costuma levar de 60 a 120 dias.'
-                : 'From first review to wired proceeds, the transaction runs through five confidential steps and typically closes in 60 to 120 days.'}
+                ? 'O processo passa por cinco etapas em sigilo e costuma levar de 60 a 120 dias, conforme o estado da documentação e o ritmo da auditoria.'
+                : 'The process runs through five confidential stages and typically closes in 60 to 120 days, depending on title readiness and due diligence speed.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
             {phases.map((phase) => (
-              <div key={phase.step} className="p-6 bg-white border border-gray-200 flex flex-col">
+              <div key={phase.step} className="p-6 bg-[#f8fafc] border border-gray-200 flex flex-col">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
                   <span className="text-xs font-mono font-semibold text-[#0a1d37] tabular-nums">
                     {isPt ? `ETAPA ${phase.step}` : `STAGE ${phase.step}`}
@@ -1130,28 +1068,28 @@ export function SaleAndLeasebackPage() {
       </section>
 
       {/* Section 4: Riscos Reais e Mitigação */}
-      <section className="py-16 md:py-24 bg-white border-b border-gray-200">
+      <section className="py-16 md:py-22 bg-[#f8fafc] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Pontos de Atenção' : 'Risk Management'}
+              {isPt ? 'Gestão de Riscos' : 'Risk Management'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
-                ? 'Principais riscos do Sale & Leaseback e como tratar cada um'
-                : 'Main Sale & Leaseback risks and how to handle each one'}
+                ? 'Principais riscos do Sale & Leaseback e como tratar cada ponto'
+                : 'Main Sale & Leaseback risks and how to address each one'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'Vender um imóvel onde a empresa trabalha pede conta fria. Antes de assinar qualquer documento, sócios e diretoria precisam olhar de frente os riscos jurídicos, tributários e de caixa.'
-                : 'Selling an operating facility calls for clear math. Before signing anything, owners and boards need an honest view of legal, tax, and cash-flow trade-offs.'}
+                ? 'Vender um imóvel onde a empresa trabalha exige conta fria. Antes de decidir, sócios e diretoria precisam enxergar os compromissos de longo prazo sem filtro.'
+                : 'Selling an operating facility calls for clear math. Before deciding, owners and boards need an honest view of long-term obligations.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {risksAndMitigations.map((item, idx) => (
-              <div key={idx} className="p-6 bg-[#f8fafc] border border-gray-200 flex flex-col justify-between">
+              <div key={idx} className="p-6 bg-white border border-gray-200 flex flex-col justify-between">
                 <div>
                   <div className="flex items-start gap-2.5 mb-3 pb-3 border-b border-gray-200">
                     <AlertTriangle className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
@@ -1169,133 +1107,71 @@ export function SaleAndLeasebackPage() {
               </div>
             ))}
 
-            {/* 6th slot card */}
+            {/* 6th slot card: Independent view + NDA confidentiality on real cases */}
             <div className="p-6 bg-[#0a1d37] text-white flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 text-[#c59b27] uppercase tracking-widest text-[11px] font-semibold mb-3">
-                  <Scale className="w-4 h-4" />
-                  <span>{isPt ? 'Análise Sem Viés' : 'Independent View'}</span>
+                  <Lock className="w-4 h-4" />
+                  <span>{isPt ? 'Sigilo e Critério' : 'Confidentiality & Fit'}</span>
                 </div>
                 <h3 className="text-lg font-serif text-white mb-2.5 font-normal">
                   {isPt
-                    ? 'Só avançamos se a conta fechar para a sua empresa'
+                    ? 'Só avançamos quando a conta fecha para a sua empresa'
                     : 'We only move ahead when the math works for you'}
                 </h3>
-                <p className="text-xs text-gray-300 font-light leading-relaxed mb-5">
+                <p className="text-xs text-gray-300 font-light leading-relaxed mb-4">
                   {isPt
-                    ? 'Se na conta inicial ficar claro que um CRI ou uma venda comum traz resultado melhor do que o Sale & Leaseback, falamos isso logo de saída.'
-                    : 'If early numbers show that a CRI issue or an outright sale beats a Sale & Leaseback, we say so right up front.'}
+                    ? 'Se o estudo preliminar mostrar que um CRI ou uma venda tradicional entrega resultado melhor do que o Sale & Leaseback, apontamos isso logo no início.'
+                    : 'If preliminary numbers show that a CRI issue or an outright sale beats a Sale & Leaseback, we say so right up front.'}
+                </p>
+                <p className="text-[11px] text-gray-400 font-light leading-relaxed mb-5">
+                  {isPt
+                    ? 'Por contrato de confidencialidade, não publicamos nomes ou valores de clientes na página. Referências autorizadas são discutidas apenas em reunião sob NDA.'
+                    : 'Due to confidentiality obligations, we do not publish client names or deal figures online. Authorized references are shared only in NDA meetings.'}
                 </p>
               </div>
-              <Link
-                to="/contato"
-                state={{ servico: 'sale-and-leaseback' }}
+              <a
+                href="#analise-preliminar"
                 className="text-xs font-semibold uppercase tracking-wider text-white hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors"
               >
-                {isPt ? 'Agendar Conversa Confidencial' : 'Schedule Confidential Call'}{' '}
+                {isPt ? 'Solicitar Análise Preliminar' : 'Request Preliminary Review'}{' '}
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 5: Checklist de Qualificação + Informações para Análise Inicial */}
-      <section id="checklist-qualificacao" className="py-16 md:py-24 bg-[#f8fafc] border-b border-gray-200 scroll-mt-24">
+      {/* Section 5: Informações para Análise Preliminar + Checklist + Formulário Direto */}
+      <section id="analise-preliminar" className="py-16 md:py-22 bg-white border-b border-gray-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
               <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-              {isPt ? 'Pré-Qualificação' : 'Pre-Qualification'}
+              {isPt ? 'Análise Preliminar em Sigilo' : 'Confidential Preliminary Review'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4 font-normal">
               {isPt
-                ? 'Seu imóvel tem perfil para Sale & Leaseback?'
-                : 'Does your property fit a Sale & Leaseback?'}
+                ? 'O que precisamos para avaliar o seu imóvel'
+                : 'What we need to run a preliminary review'}
             </h2>
             <p className="text-gray-600 text-sm sm:text-base font-light leading-relaxed">
               {isPt
-                ? 'Marque os pontos que batem com o seu caso e veja os dados básicos necessários para estimarmos valor de venda, faixa de cap rate e interesse de compradores.'
-                : 'Check the points that match your situation and see the short list of details we need to estimate sale value, cap rate range, and buyer demand.'}
+                ? 'Confira a aderência inicial do imóvel, veja os cinco dados usados na primeira leitura e envie o resumo para receber uma estimativa de faixa de preço, cap rate e interesse de compradores.'
+                : 'Check initial asset fit, see the five inputs used in our first screening, and send the summary for an initial estimate of price range, cap rate, and buyer demand.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Interactive Qualification Checklist */}
-            <div className="lg:col-span-6 bg-white border border-gray-200 p-7">
-              <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-gray-200">
-                <div className="flex items-center gap-2.5">
-                  <ClipboardCheck className="w-5 h-5 text-[#0a1d37]" />
-                  <h3 className="text-xl font-serif text-gray-900 font-normal">
-                    {isPt ? 'Checklist rápido de elegibilidade' : 'Quick eligibility checklist'}
-                  </h3>
-                </div>
-                <span className="text-xs font-mono font-semibold text-[#0a1d37] bg-[#f8fafc] border border-gray-200 px-2.5 py-1 tabular-nums">
-                  {checkedCount}/{qualificationChecklist.length}
-                </span>
-              </div>
-
-              <div className="space-y-3 mb-6">
-                {qualificationChecklist.map((item, idx) => {
-                  const isChecked = checkedCriteria[idx];
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => toggleCriterion(idx)}
-                      aria-pressed={isChecked}
-                      className={`w-full text-left p-3.5 border transition-colors flex items-start gap-3 cursor-pointer ${
-                        isChecked
-                          ? 'bg-[#f8fafc] border-[#0a1d37]'
-                          : 'bg-white border-gray-200 hover:border-gray-400'
-                      }`}
-                    >
-                      <span
-                        className={`w-5 h-5 shrink-0 mt-0.5 border flex items-center justify-center transition-colors ${
-                          isChecked
-                            ? 'bg-[#0a1d37] border-[#0a1d37] text-white'
-                            : 'bg-white border-gray-300 text-transparent'
-                        }`}
-                      >
-                        <Check className="w-3.5 h-3.5" />
-                      </span>
-                      <span className="text-xs sm:text-sm text-gray-700 font-light leading-relaxed">
-                        {item}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="p-4 bg-[#f8fafc] border border-gray-200 text-xs text-gray-700 font-light leading-relaxed">
-                <strong className="font-semibold text-[#0a1d37]">
-                  {checkedCount >= 4
-                    ? isPt
-                      ? 'Boa aderência:'
-                      : 'Strong fit:'
-                    : isPt
-                    ? 'Aderência inicial:'
-                    : 'Preliminary fit:'}
-                </strong>{' '}
-                {checkedCount >= 4
-                  ? isPt
-                    ? 'O imóvel reúne os principais critérios que FIIs e investidores buscam em operações de SLB. Já vale rodar uma estimativa preliminar de valor e aluguel.'
-                    : 'The property hits the main criteria FIIs and institutional buyers look for in SLB deals. It makes sense to run a preliminary valuation and rent estimate.'
-                  : isPt
-                  ? 'Mesmo atendendo 2 ou 3 itens, ou com ajustes simples de matrícula, nossa equipe avalia se vale estruturar o SLB ou partir para outra alternativa de capital.'
-                  : 'Even with 2 or 3 items checked, or minor title fixes needed, our team can check whether SLB or another capital route fits better.'}
-              </div>
-            </div>
-
-            {/* Right Column: Initial Review Inputs + Direct CTA */}
+            {/* Left Column: Inputs + Quick Eligibility Checklist */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="bg-white border border-gray-200 p-7">
-                <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-gray-100">
+              <div className="bg-[#f8fafc] border border-gray-200 p-7">
+                <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-gray-200">
                   <FileCheck2 className="w-5 h-5 text-[#c59b27]" />
                   <h3 className="text-xl font-serif text-gray-900 font-normal">
                     {isPt
-                      ? 'O que precisamos para a análise inicial (em sigilo)'
-                      : 'What we need for a confidential first review'}
+                      ? 'Informações para a análise preliminar'
+                      : 'Information needed for a preliminary review'}
                   </h3>
                 </div>
 
@@ -1318,57 +1194,347 @@ export function SaleAndLeasebackPage() {
                 </ul>
               </div>
 
-              {/* Direct CTA for Asset Owners */}
-              <div className="bg-[#0a1d37] text-white p-7">
-                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-2">
-                  {isPt
-                    ? 'Proprietários de Escritórios, Indústrias e Galpões'
-                    : 'Owners of Offices, Plants and Warehouses'}
-                </span>
-                <h3 className="text-xl sm:text-2xl font-serif text-white mb-2.5 font-normal">
-                  {isPt
-                    ? 'Peça uma estimativa confidencial para o seu imóvel'
-                    : 'Request a confidential estimate for your property'}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed mb-5">
-                  {isPt
-                    ? 'Mande os dados básicos do imóvel para montarmos uma primeira leitura de preço de venda, cap rate e interesse real de investidores, sem compromisso.'
-                    : 'Share basic property details and we will prepare an initial read on sale value, cap rate range, and real buyer appetite with no obligation.'}
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Link
-                    to="/contato"
-                    state={{ servico: 'sale-and-leaseback' }}
-                    className="px-6 py-3 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    {isPt ? 'Enviar Imóvel para Análise' : 'Submit Asset for Review'}{' '}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <a
-                    href={`https://wa.me/5511995418189?text=${whatsappText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <PhoneCall className="w-4 h-4" />
-                    WhatsApp
-                  </a>
-                  <a
-                    href="mailto:contato@octis.com.br?subject=An%C3%A1lise%20Preliminar%20de%20Sale%20%26%20Leaseback"
-                    className="px-5 py-3 bg-transparent border border-white/25 text-gray-200 hover:bg-white/10 font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                    E-mail
-                  </a>
+              <div id="checklist-qualificacao" className="bg-white border border-gray-200 p-7 scroll-mt-24">
+                <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-gray-200">
+                  <div className="flex items-center gap-2.5">
+                    <ClipboardCheck className="w-5 h-5 text-[#0a1d37]" />
+                    <h3 className="text-xl font-serif text-gray-900 font-normal">
+                      {isPt ? 'Checklist rápido de aderência' : 'Quick fit checklist'}
+                    </h3>
+                  </div>
+                  <span className="text-xs font-mono font-semibold text-[#0a1d37] bg-[#f8fafc] border border-gray-200 px-2.5 py-1 tabular-nums">
+                    {checkedCount}/{qualificationChecklist.length}
+                  </span>
+                </div>
+
+                <div className="space-y-2.5 mb-5">
+                  {qualificationChecklist.map((item, idx) => {
+                    const isChecked = checkedCriteria[idx];
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => toggleCriterion(idx)}
+                        aria-pressed={isChecked}
+                        className={`w-full text-left p-3 border transition-colors flex items-start gap-3 cursor-pointer ${
+                          isChecked
+                            ? 'bg-[#f8fafc] border-[#0a1d37]'
+                            : 'bg-white border-gray-200 hover:border-gray-400'
+                        }`}
+                      >
+                        <span
+                          className={`w-5 h-5 shrink-0 mt-0.5 border flex items-center justify-center transition-colors ${
+                            isChecked
+                              ? 'bg-[#0a1d37] border-[#0a1d37] text-white'
+                              : 'bg-white border-gray-300 text-transparent'
+                          }`}
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                        </span>
+                        <span className="text-xs sm:text-sm text-gray-700 font-light leading-relaxed">
+                          {item}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="p-4 bg-[#f8fafc] border border-gray-200 text-xs text-gray-700 font-light leading-relaxed">
+                  <strong className="font-semibold text-[#0a1d37]">
+                    {checkedCount >= 4
+                      ? isPt
+                        ? 'Boa aderência:'
+                        : 'Strong fit:'
+                      : isPt
+                      ? 'Aderência inicial:'
+                      : 'Initial fit:'}
+                  </strong>{' '}
+                  {checkedCount >= 4
+                    ? isPt
+                      ? 'O imóvel reúne os principais critérios que FIIs e investidores buscam. Vale solicitar a estimativa preliminar de valor e aluguel.'
+                      : 'The property hits the main criteria FIIs and institutional buyers look for. It makes sense to request a preliminary valuation and rent estimate.'
+                    : isPt
+                    ? 'Mesmo com 2 ou 3 itens marcados, avaliamos se o Sale & Leaseback fecha a conta ou se um CRI ou venda tradicional atende melhor.'
+                    : 'Even with 2 or 3 items checked, we can test whether Sale & Leaseback or a CRI / outright sale fits better.'}
                 </div>
               </div>
+            </div>
+
+            {/* Right Column: Direct Preliminary Analysis Request Form */}
+            <div className="lg:col-span-6 bg-[#f8fafc] border border-gray-200 p-7 md:p-8">
+              <div className="mb-6 pb-4 border-b border-gray-200">
+                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                  {isPt ? 'Retorno Direto e Confidencial' : 'Direct Confidential Review'}
+                </span>
+                <h3 className="text-2xl font-serif text-gray-900 font-normal mb-2">
+                  {isPt
+                    ? 'Solicitar análise preliminar do imóvel'
+                    : 'Request a preliminary property review'}
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                  {isPt
+                    ? 'Envie os dados básicos abaixo. Nossa equipe retorna com uma primeira leitura de liquidez, faixa de cap rate e próximos passos, sem expor o imóvel ao mercado.'
+                    : 'Share the basic details below. Our team replies with an initial read on liquidity, cap rate range, and next steps without exposing the asset.'}
+                </p>
+              </div>
+
+              {submitStatus === 'success' ? (
+                <div className="bg-white border border-emerald-200 p-6 space-y-3">
+                  <div className="flex items-center gap-2 text-emerald-700 font-semibold text-sm">
+                    <CheckCircle2 className="w-5 h-5" />
+                    <span>
+                      {isPt
+                        ? 'Pedido de análise preliminar recebido'
+                        : 'Preliminary review request received'}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                    {isPt
+                      ? 'Recebemos os dados em sigilo. Nossa equipe vai revisar o perfil do imóvel e retornar pelo e-mail ou telefone informado.'
+                      : 'We received your details confidentially. Our team will review the property profile and follow up via email or phone.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitStatus('idle');
+                      setCityRegion('');
+                      setEstimatedSizeOrValue('');
+                    }}
+                    className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] cursor-pointer"
+                  >
+                    {isPt ? 'Enviar outro imóvel' : 'Submit another property'}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handlePreliminarySubmit} className="space-y-4">
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    name="botcheck"
+                    value={botcheck}
+                    onChange={(e) => setBotcheck(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="slb-asset-type"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Tipo de imóvel *' : 'Property type *'}
+                      </label>
+                      <select
+                        id="slb-asset-type"
+                        value={assetType}
+                        onChange={(e) => setAssetType(e.target.value)}
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      >
+                        <option value="galpao-logistico">
+                          {isPt ? 'Galpão logístico / CD' : 'Logistics warehouse / DC'}
+                        </option>
+                        <option value="sede-escritorio">
+                          {isPt ? 'Sede corporativa / Escritório' : 'Corporate office / HQ'}
+                        </option>
+                        <option value="fabrica-industria">
+                          {isPt ? 'Fábrica / Planta industrial' : 'Factory / Industrial plant'}
+                        </option>
+                        <option value="comercial-varejo">
+                          {isPt ? 'Imóvel comercial / Varejo / Saúde' : 'Commercial / Retail / Healthcare'}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="slb-term"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Prazo de locação desejado' : 'Target lease term'}
+                      </label>
+                      <select
+                        id="slb-term"
+                        value={desiredTerm}
+                        onChange={(e) => setDesiredTerm(e.target.value)}
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      >
+                        <option value="5-a-10-anos">{isPt ? '5 a 10 anos' : '5 to 10 years'}</option>
+                        <option value="10-anos">{isPt ? '10 a 15 anos' : '10 to 15 years'}</option>
+                        <option value="15-a-20-anos">{isPt ? '15 a 20 anos' : '15 to 20 years'}</option>
+                        <option value="a-definir">{isPt ? 'Outro prazo / ainda avaliando' : 'Other term / still evaluating'}</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="slb-city"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Cidade / Região do imóvel *' : 'Property city / region *'}
+                      </label>
+                      <input
+                        id="slb-city"
+                        type="text"
+                        required
+                        value={cityRegion}
+                        onChange={(e) => setCityRegion(e.target.value)}
+                        placeholder={isPt ? 'Ex.: Guarulhos - SP ou Itaim Bibi' : 'e.g. São Paulo or Campinas'}
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="slb-size-value"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Área (m²) ou valor estimado' : 'Area (sqm) or estimated value'}
+                      </label>
+                      <input
+                        id="slb-size-value"
+                        type="text"
+                        value={estimatedSizeOrValue}
+                        onChange={(e) => setEstimatedSizeOrValue(e.target.value)}
+                        placeholder={isPt ? 'Ex.: 4.500 m² ou R$ 25 mi' : 'e.g. 4,500 sqm or R$ 25M'}
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="slb-name"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Seu nome *' : 'Your name *'}
+                      </label>
+                      <input
+                        id="slb-name"
+                        type="text"
+                        required
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        placeholder={isPt ? 'Nome e cargo' : 'Name and role'}
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="slb-company"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Empresa (opcional)' : 'Company (optional)'}
+                      </label>
+                      <input
+                        id="slb-company"
+                        type="text"
+                        value={companyName}
+                        onChange={(e) => setCompanyName(e.target.value)}
+                        placeholder={isPt ? 'Nome da empresa ou setor' : 'Company or sector'}
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="slb-email"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'E-mail corporativo *' : 'Work email *'}
+                      </label>
+                      <input
+                        id="slb-email"
+                        type="email"
+                        required
+                        value={contactEmail}
+                        onChange={(e) => setContactEmail(e.target.value)}
+                        placeholder="voce@empresa.com.br"
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="slb-phone"
+                        className="block text-[11px] uppercase tracking-wider font-semibold text-gray-700 mb-1.5"
+                      >
+                        {isPt ? 'Telefone / WhatsApp' : 'Phone / WhatsApp'}
+                      </label>
+                      <input
+                        id="slb-phone"
+                        type="tel"
+                        value={contactPhone}
+                        onChange={(e) => setContactPhone(e.target.value)}
+                        placeholder="(11) 99999-9999"
+                        className="w-full px-3.5 py-2.5 bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#0a1d37]"
+                      />
+                    </div>
+                  </div>
+
+                  {submitStatus === 'error' && (
+                    <p className="text-xs text-red-700 bg-red-50 border border-red-200 p-3">
+                      {isPt
+                        ? 'Não foi possível enviar pelo formulário agora. Fale diretamente pelo WhatsApp ou e-mail abaixo.'
+                        : 'Could not send the form right now. Please contact us via WhatsApp or email below.'}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full px-6 py-3.5 bg-[#0a1d37] text-white hover:bg-[#122b4f] disabled:opacity-60 font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    {isSubmitting
+                      ? isPt
+                        ? 'Enviando em sigilo...'
+                        : 'Sending confidentially...'
+                      : isPt
+                      ? 'Solicitar Análise Preliminar'
+                      : 'Request Preliminary Review'}
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <div className="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
+                    <span>
+                      {isPt ? 'Prefere falar direto?' : 'Prefer direct contact?'}
+                    </span>
+                    <div className="flex items-center gap-4">
+                      <a
+                        href={`https://wa.me/5511995418189?text=${whatsappText}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5"
+                      >
+                        <PhoneCall className="w-3.5 h-3.5" />
+                        WhatsApp
+                      </a>
+                      <a
+                        href="mailto:contato@octis.com.br?subject=An%C3%A1lise%20Preliminar%20de%20Sale%20%26%20Leaseback"
+                        className="font-semibold text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        contato@octis.com.br
+                      </a>
+                    </div>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 6: FAQ (All PAA Answers Always Rendered in DOM for Full SSG/SEO Indexing + Synced to FAQPage JSON-LD) */}
-      <section id="perguntas-frequentes" className="py-16 md:py-24 bg-white border-b border-gray-200 scroll-mt-24">
+      {/* Section 6: FAQ (Synced 1:1 with FAQPage JSON-LD) */}
+      <section id="perguntas-frequentes" className="py-16 md:py-22 bg-[#f8fafc] border-b border-gray-200 scroll-mt-24">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
@@ -1377,13 +1543,13 @@ export function SaleAndLeasebackPage() {
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-3 font-normal">
               {isPt
-                ? 'Perguntas frequentes sobre Sale & Leaseback (SLB)'
-                : 'Common questions about Sale & Leaseback (SLB)'}
+                ? 'Dúvidas comuns sobre Sale & Leaseback imobiliário'
+                : 'Common questions about real estate Sale & Leaseback'}
             </h2>
             <p className="text-gray-600 text-sm font-light">
               {isPt
-                ? 'Respostas diretas sobre significado de SLB, leasing back, diferenças para aluguel e financiamento, exemplos práticos, recompra e prazos.'
-                : 'Straight answers on SLB, leaseback mechanics, how leasing differs from renting and loans, real examples, buybacks, and timelines.'}
+                ? 'Respostas objetivas sobre funcionamento, comparação com financiamento, revisão jurídica e contábil, opção de recompra e prazos.'
+                : 'Direct answers on mechanics, bank-loan comparison, legal and accounting review, buyback options, and closing timelines.'}
             </p>
           </div>
 
@@ -1392,14 +1558,14 @@ export function SaleAndLeasebackPage() {
               const isOpen = openFaqIndex === idx;
               const panelId = `slb-faq-panel-${idx}`;
               return (
-                <div key={idx} className="border border-gray-200 bg-[#f8fafc]">
+                <div key={idx} className="border border-gray-200 bg-white">
                   <h3 className="m-0">
                     <button
                       type="button"
                       onClick={() => toggleFaq(idx)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-white transition-colors cursor-pointer bg-white"
+                      className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-gray-50/70 transition-colors cursor-pointer bg-white"
                     >
                       <span className="text-sm sm:text-base font-serif text-gray-900 font-normal">
                         {faq.question}
@@ -1435,28 +1601,27 @@ export function SaleAndLeasebackPage() {
         <div className="max-w-5xl mx-auto px-6 md:px-12 text-center">
           <div className="inline-flex items-center gap-2 text-[#c59b27] uppercase tracking-widest text-xs font-semibold mb-3">
             <TrendingUp className="w-4 h-4" />
-            <span>{isPt ? 'Atendimento Direto' : 'Direct Partner Advisory'}</span>
+            <span>{isPt ? 'Atendimento Direto' : 'Direct Advisory'}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-white mb-4 font-normal">
             {isPt
-              ? 'Quer calcular quanto caixa o seu imóvel próprio pode liberar?'
-              : 'Want to see how much cash your owned property can unlock?'}
+              ? 'Quer testar quanto caixa o seu imóvel próprio pode liberar?'
+              : 'Want to test how much cash your owned property can unlock?'}
           </h2>
           <p className="text-gray-300 text-sm md:text-base font-light mb-8 max-w-2xl mx-auto leading-relaxed">
             {isPt
-              ? 'Converse com a Octis Real Estate para receber uma análise preliminar confidencial de Sale & Leaseback em escritórios, galpões logísticos ou fábricas.'
-              : 'Talk to Octis Real Estate for a confidential preliminary Sale & Leaseback review across corporate offices, warehouses, or industrial plants.'}
+              ? 'Converse com a Octis Real Estate para uma análise preliminar confidencial de Sale & Leaseback em escritórios, galpões logísticos, fábricas ou imóveis comerciais.'
+              : 'Talk to Octis Real Estate for a confidential preliminary Sale & Leaseback review across corporate offices, warehouses, plants, or commercial buildings.'}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-            <Link
-              to="/contato"
-              state={{ servico: 'sale-and-leaseback' }}
+            <a
+              href="#analise-preliminar"
               className="px-8 py-3.5 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap"
             >
-              {isPt ? 'Iniciar Diagnóstico Confidencial' : 'Start Confidential Assessment'}{' '}
+              {isPt ? 'Solicitar Análise Preliminar' : 'Request Preliminary Review'}{' '}
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
             <Link
               to="/reddit/como-funciona-sale-and-leaseback"
               className="px-7 py-3.5 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap"

@@ -90,7 +90,14 @@ export function Services() {
                     to={`/servicos/${slug}`}
                     className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors inline-flex items-center gap-1.5"
                   >
-                    {language === 'en' ? 'Service Page' : 'Ver Detalhes'} <ArrowRight className="w-3.5 h-3.5" />
+                    {slug === 'sale-and-leaseback'
+                      ? language === 'en'
+                        ? 'Sell & Lease Back Guide'
+                        : 'Venda com Locação de Volta'
+                      : language === 'en'
+                      ? 'Service Page'
+                      : 'Ver Detalhes'}{' '}
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
 
                   <Link

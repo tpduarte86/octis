@@ -52,8 +52,8 @@ const articleSeoMeta: Record<
   'como-funciona-sale-and-leaseback': {
     titlePt: 'Sale & Leaseback: Imóvel em Caixa | Octis Real Estate',
     titleEn: 'Sale & Leaseback in Brazil | Octis Real Estate',
-    descPt: 'Saiba como vender prédios e galpões próprios e continuar ocupando o imóvel com contrato de 5 a 20 anos e opção de recompra definida.',
-    descEn: 'How companies sell owned offices or warehouses and lease them back for 5 to 20 years with operational continuity and a buyback option.',
+    descPt: 'Saiba como vender prédios e galpões próprios e continuar no imóvel com contrato geralmente de 5 a 20 anos e opção de recompra definida.',
+    descEn: 'How companies sell owned offices or warehouses and lease them back, typically for 5 to 20 years, with continuity and a buyback option.',
   },
   'desenvolvimento-imobiliario-residencial-comercial': {
     titlePt: 'Desenvolvimento Imobiliário no Brasil | Octis Real Estate',
@@ -348,6 +348,57 @@ export function ArticleDetailPage() {
                     </div>
                   </div>
                 )}
+                {/* Contextual Sale & Leaseback Advisory Banner between Section 1 and Section 2 */}
+                {article.id === 'como-funciona-sale-and-leaseback' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div className="max-w-2xl">
+                      <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                        {language === 'en'
+                          ? 'Preliminary Property Review'
+                          : 'Análise Preliminar em Sigilo'}
+                      </span>
+                      <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                        {language === 'en'
+                          ? 'Evaluating a Sale & Leaseback for Your Company?'
+                          : 'Avaliando a venda do imóvel com locação de volta?'}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                        {language === 'en' ? (
+                          <>
+                            Check eligible assets, bank-loan comparison, risks, and submit your building on our{' '}
+                            <Link
+                              to="/servicos/sale-and-leaseback"
+                              className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                            >
+                              real estate Sale &amp; Leaseback page
+                            </Link>
+                            .
+                          </>
+                        ) : (
+                          <>
+                            Veja ativos aceitos, critérios de avaliação, comparativo com financiamento e peça uma análise inicial na página de{' '}
+                            <Link
+                              to="/servicos/sale-and-leaseback"
+                              className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                            >
+                              venda do imóvel com locação de volta (Sale &amp; Leaseback)
+                            </Link>
+                            .
+                          </>
+                        )}
+                      </p>
+                    </div>
+                    <Link
+                      to="/servicos/sale-and-leaseback"
+                      className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      {language === 'en'
+                        ? 'Request Preliminary Review'
+                        : 'Análise Preliminar de SLB'}{' '}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                )}
               </React.Fragment>
             ))}
           </div>
@@ -366,25 +417,65 @@ export function ArticleDetailPage() {
                       : 'Serviço Especializado Octis'
                     : language === 'en'
                     ? 'Alternative Capital Release Path'
-                    : 'Alternativa de Liberação de Caixa'}
+                    : 'Alternativa de Liquidez com Imóvel Próprio'}
                 </span>
                 <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
                   {article.id === 'como-funciona-sale-and-leaseback'
                     ? language === 'en'
                       ? 'Evaluate a Sale & Leaseback for Your Owned Facility'
-                      : 'Avalie o Sale & Leaseback para o Imóvel Próprio da Sua Empresa'
+                      : 'Avalie o Sale & Leaseback para o imóvel próprio da sua empresa'
                     : language === 'en'
                     ? 'Own an Occupied Office, Plant, or Logistics Warehouse?'
                     : 'Sua empresa ocupa um escritório, fábrica ou galpão próprio?'}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-                  {article.id === 'como-funciona-sale-and-leaseback'
-                    ? language === 'en'
-                      ? 'Review eligible asset profiles, valuation and cap rate mechanics, atypical lease terms (5 to 20 years), risks, and our qualification checklist.'
-                      : 'Veja quais ativos se enquadram, como valuation e contrato atípico de 5 a 20 anos são estruturados, principais riscos e nosso checklist de qualificação.'
-                    : language === 'en'
-                    ? 'In addition to CRI funding or outright divestment, a corporate Sale & Leaseback unlocks up to 100% of property value in cash while keeping operations in place.'
-                    : 'Além da venda tradicional ou emissão de CRI, o Sale & Leaseback corporativo libera até 100% do valor do imóvel no caixa mantendo a operação no mesmo endereço.'}
+                  {article.id === 'como-funciona-sale-and-leaseback' ? (
+                    language === 'en' ? (
+                      <>
+                        Review eligible asset profiles, financing comparison, risks, and submit details for{' '}
+                        <Link
+                          to="/servicos/sale-and-leaseback"
+                          className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                        >
+                          selling your property and leasing it back
+                        </Link>
+                        .
+                      </>
+                    ) : (
+                      <>
+                        Confira ativos elegíveis, comparativo com financiamento, riscos e os dados usados na análise preliminar da{' '}
+                        <Link
+                          to="/servicos/sale-and-leaseback"
+                          className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                        >
+                          venda do imóvel com locação de volta
+                        </Link>
+                        .
+                      </>
+                    )
+                  ) : language === 'en' ? (
+                    <>
+                      Alongside CRI funding or outright divestment,{' '}
+                      <Link
+                        to="/servicos/sale-and-leaseback"
+                        className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                      >
+                        selling the property with a leaseback
+                      </Link>{' '}
+                      can unlock up to 100% of market value while operations stay in place.
+                    </>
+                  ) : (
+                    <>
+                      Além da emissão de CRI ou da venda comum, a{' '}
+                      <Link
+                        to="/servicos/sale-and-leaseback"
+                        className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                      >
+                        venda do imóvel com locação de volta
+                      </Link>{' '}
+                      pode liberar caixa sem tirar a empresa do endereço atual.
+                    </>
+                  )}
                 </p>
               </div>
               <Link
@@ -392,8 +483,8 @@ export function ArticleDetailPage() {
                 className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
               >
                 {language === 'en'
-                  ? 'Corporate Sale & Leaseback Advisory'
-                  : 'Sale & Leaseback Corporativo'}{' '}
+                  ? 'Sale & Leaseback Review'
+                  : 'Sale & Leaseback Imobiliário'}{' '}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

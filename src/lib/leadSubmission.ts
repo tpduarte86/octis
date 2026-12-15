@@ -17,9 +17,17 @@ export interface LeadSubmissionInput {
 
 export interface LeadSubmissionResult {
   ok: boolean;
-  deliveryChannel?: 'server_api' | 'web3forms' | 'webhook';
+  skipped?: boolean;
+  deliveryChannel?: 'server_api' | 'web3forms' | 'webhook' | 'ignored_internal';
   deliveredVia?: string[];
   error?: string;
+}
+
+const IGNORED_INTERNAL_EMAILS = new Set(['thiago@octis.com.br']);
+
+export function isIgnoredInternalEmail(email?: string): boolean {
+  if (!email) return false;
+  return IGNORED_INTERNAL_EMAILS.has(email.trim().toLowerCase());
 }
 
 const SERVER_LEAD_ENDPOINT = '/api/lead';
@@ -90,6 +98,18 @@ async function fetchWithTimeout(
 export async function submitLead(
   input: LeadSubmissionInput
 ): Promise<LeadSubmissionResult> {
+  if (
+    isIgnoredInternalEmail(input.lead?.email) ||
+    isIgnoredInternalEmail(input.replyTo)
+  ) {
+    return {
+      ok: true,
+      skipped: true,
+      deliveryChannel: 'ignored_internal',
+      deliveredVia: [],
+    };
+  }
+
   const attribution = getAttributionFields();
   const mergedFields: Record<string, string> = {
     ...input.fields,

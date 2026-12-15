@@ -251,18 +251,58 @@ export function ServiceDetailPage({ slug: propSlug }: ServiceDetailPageProps) {
         service.slug === 'compra-e-venda-de-imoveis') && (
         <section className="py-8 bg-[#f8fafc] border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
+            <div className="max-w-3xl">
               <span className="text-[11px] uppercase tracking-wider font-semibold text-[#0a1d37] block mb-1">
                 {isPt ? 'Imóvel Próprio em Operação?' : 'Own an Operating Property?'}
               </span>
-              <p className="text-sm text-gray-700 font-light">
-                {service.slug === 'funding-imobiliario-antecipacao-recebiveis-cri'
-                  ? isPt
-                    ? 'Se a sua empresa ocupa um escritório, fábrica ou galpão próprio e quer liberar até 100% do valor do ativo sem aumentar o endividamento, compare também o Sale & Leaseback corporativo.'
-                    : 'If your company occupies an owned office, plant, or warehouse and wants to unlock up to 100% of its market value without adding bank debt, evaluate corporate Sale & Leaseback.'
-                  : isPt
-                    ? 'Deseja vender um prédio corporativo, galpão logístico ou fábrica mantendo a empresa operando no mesmo endereço por 5 a 20 anos? Conheça nossa estruturação de Sale & Leaseback.'
-                    : 'Looking to divest an owned office, warehouse, or industrial plant while keeping operations on site for 5 to 20 years? Explore our corporate Sale & Leaseback practice.'}
+              <p className="text-sm text-gray-700 font-light leading-relaxed">
+                {service.slug === 'funding-imobiliario-antecipacao-recebiveis-cri' ? (
+                  isPt ? (
+                    <>
+                      Se a sua empresa ocupa um escritório, fábrica ou galpão próprio e quer comparar a emissão de CRI com a{' '}
+                      <Link
+                        to="/servicos/sale-and-leaseback"
+                        className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                      >
+                        venda do imóvel com locação de volta
+                      </Link>
+                      , veja critérios, prazos e riscos do Sale &amp; Leaseback imobiliário.
+                    </>
+                  ) : (
+                    <>
+                      If your company occupies an owned office, plant, or warehouse and wants to compare CRI debt with{' '}
+                      <Link
+                        to="/servicos/sale-and-leaseback"
+                        className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                      >
+                        selling the property and leasing it back
+                      </Link>
+                      , review our corporate Sale &amp; Leaseback criteria and terms.
+                    </>
+                  )
+                ) : isPt ? (
+                  <>
+                    Precisa levantar caixa sem interromper a operação no endereço atual? Conheça a{' '}
+                    <Link
+                      to="/servicos/sale-and-leaseback"
+                      className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                    >
+                      venda do imóvel com locação de volta
+                    </Link>{' '}
+                    com contrato atípico, geralmente de 5 a 20 anos.
+                  </>
+                ) : (
+                  <>
+                    Need to raise cash without moving out of your current site? Explore{' '}
+                    <Link
+                      to="/servicos/sale-and-leaseback"
+                      className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                    >
+                      selling your property and leasing it back
+                    </Link>{' '}
+                    under an atypical lease, typically for 5 to 20 years.
+                  </>
+                )}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -270,7 +310,7 @@ export function ServiceDetailPage({ slug: propSlug }: ServiceDetailPageProps) {
                 to="/servicos/sale-and-leaseback"
                 className="px-5 py-2.5 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
               >
-                {isPt ? 'Sale & Leaseback Corporativo' : 'Corporate Sale & Leaseback'}{' '}
+                {isPt ? 'Sale & Leaseback Imobiliário' : 'Corporate Sale & Leaseback'}{' '}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
@@ -475,21 +515,36 @@ export function ServiceDetailPage({ slug: propSlug }: ServiceDetailPageProps) {
               {isPt ? 'Conversar via WhatsApp' : 'Contact via WhatsApp'}
             </a>
           </div>
-          {service.slug === 'compra-e-venda-de-imoveis' && (
+          {(service.slug === 'compra-e-venda-de-imoveis' ||
+            service.slug === 'funding-imobiliario-antecipacao-recebiveis-cri') && (
             <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-300">
-              <span>{isPt ? 'Prefere levantar capital sem vender o ativo?' : 'Prefer to raise capital without divesting?'}</span>
-              <Link
-                to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
-                className="text-[#c59b27] hover:text-white font-semibold underline underline-offset-4 transition-colors"
-              >
-                {isPt ? 'Emissão de CRI Imobiliário' : 'Real Estate CRI Debt Issuance'}
-              </Link>
-              <span aria-hidden="true">·</span>
+              <span>
+                {service.slug === 'funding-imobiliario-antecipacao-recebiveis-cri'
+                  ? isPt
+                    ? 'Tem imóvel próprio ocupado pela empresa?'
+                    : 'Own the building your company operates in?'
+                  : isPt
+                  ? 'Quer avaliar outras rotas de liquidez para o imóvel?'
+                  : 'Evaluating other liquidity options for your asset?'}
+              </span>
+              {service.slug === 'compra-e-venda-de-imoveis' && (
+                <>
+                  <Link
+                    to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
+                    className="text-[#c59b27] hover:text-white font-semibold underline underline-offset-4 transition-colors"
+                  >
+                    {isPt ? 'Emissão de CRI Imobiliário' : 'Real Estate CRI Debt Issuance'}
+                  </Link>
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
               <Link
                 to="/servicos/sale-and-leaseback"
                 className="text-[#c59b27] hover:text-white font-semibold underline underline-offset-4 transition-colors"
               >
-                Sale &amp; Leaseback
+                {isPt
+                  ? 'Venda do imóvel com locação de volta (Sale & Leaseback)'
+                  : 'Sell and lease back your property (Sale & Leaseback)'}
               </Link>
             </div>
           )}

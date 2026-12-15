@@ -313,7 +313,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           description: 'A empresa vende o imóvel próprio onde opera e permanece no mesmo local em contrato de longo prazo, transformando o ativo em caixa, com possibilidade de opção de recompra.',
           points: [
             'Transformar o imóvel próprio em dinheiro no caixa da empresa',
-            'Contratos de aluguel de 5 a 20 anos para manter a operação no mesmo endereço',
+            'Contratos de aluguel geralmente de 5 a 20 anos para manter a operação no mesmo endereço',
             'Opção de recompra do ativo pelo ocupante a preço pré-determinado',
             'Recursos livres para expansão, compra de máquinas ou pagamento de dívidas',
             'Apresentação direta a investidores e fundos imobiliários capitalizados',
@@ -413,7 +413,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           takeaways: [
             'Área de Carpete x Área BOMA: o fit-out incide sobre a área útil (carpete), enquanto aluguel, condomínio e IPTU incidem sobre a área BOMA.',
             'Custo de reforma por m² de carpete em 2027: R$ 4.000/m² (Simples), R$ 5.500/m² (Médio) e a partir de R$ 7.000/m² (Alto Padrão).',
-            'Na prática (80 pessoas, 80% híbrido, 823 m² BOMA em prédio Padrão A), a diferença entre Faria Lima (~R$ 3.306/pessoa/mês) e Berrini / Chucri Zaidan (~R$ 2.226/pessoa/mês) chega a R$ 1.080 por colaborador todos os meses.',
+            'Na prática (80 pessoas, 80% híbrido, 823 m² BOMA em prédio Padrão A), a diferença entre Faria Lima (~R$ 3.306/pessoa/mês) e Berrini / Chucri Zaidan (~R$ 2.080/pessoa/mês) chega a R$ 1.226 por colaborador todos os meses.',
             'Negociar com 9 a 12 meses de antecedência usando LOIs simultâneas, test-fit prévio e comparativo ficar vs. mudar reduz drasticamente o TCO em 5 anos.',
           ],
           content: {
@@ -458,8 +458,8 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
               {
                 heading: '5. Quanto custa na prática?',
                 paragraphs: [
-                  'Vamos colocar os números lado a lado para a mesma empresa (80 pessoas, 80% híbrido, 576 m² de carpete, 823 m² BOMA, obra padrão Médio de R$ 5.500/m² e 3 meses de carência de aluguel) em dois eixos distintos, ambos em edifícios Padrão A. Na Faria Lima, o custo total efetivo pode passar dos R$ 3.306 por pessoa/mês, enquanto na Berrini / Chucri Zaidan o custo em um prédio padrão alto-médio (A) ficaria na casa dos R$ 2.226 por pessoa/mês.',
-                  'Conclusão: com exatamente a mesma metragem e o mesmo padrão de acabamento, a escolha do eixo corporativo gera uma diferença de R$ 1.080 por colaborador todos os meses.',
+                  'Vamos colocar os números lado a lado para a mesma empresa (80 pessoas, 80% híbrido, 576 m² de carpete, 823 m² BOMA, obra padrão Médio de R$ 5.500/m² e 3 meses de carência de aluguel) em dois eixos distintos, ambos em edifícios Padrão A. Na Faria Lima, o custo total efetivo pode passar dos R$ 3.306 por pessoa/mês, enquanto na Berrini / Chucri Zaidan o custo em um prédio padrão alto-médio (A) ficaria na casa dos R$ 2.080 por pessoa/mês.',
+                  'Conclusão: com exatamente a mesma metragem e o mesmo padrão de acabamento, a escolha do eixo corporativo gera uma diferença de R$ 1.226 por colaborador todos os meses.',
                   '(Os valores acima são estimativas preliminares de referência para planejamento; o orçamento final depende do edifício, estado de entrega da laje, projeto executivo e negociação contratual.)',
                 ],
               },
@@ -714,7 +714,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           date: '28 de Fevereiro de 2026',
           summary: 'Descubra como empresas desmobilizam prédios e galpões próprios para obter liquidez imediata sem sair do local e com opção de recompra do ativo.',
           takeaways: [
-            'A empresa vende seu imóvel operacional e assina no mesmo instante um aluguel de 5 a 20 anos.',
+            'A empresa vende seu imóvel operacional e assina no mesmo instante um aluguel geralmente de 5 a 20 anos.',
             'O proprietário pode obter uma opção de recompra do ativo ao final do prazo a um preço pré-determinado.',
             'A operação continua no mesmo endereço, sem interrupção de produção ou atendimento a clientes.',
             'Libera milhões de reais imobilizados em tijolos para investir em maquinário, filiais ou capital de giro.',
@@ -985,9 +985,9 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           question: 'Nossa empresa precisa de caixa livre e temos galpão próprio. Como funciona o Sale & Leaseback sem risco de perder o ponto?',
           context: 'Temos uma fábrica e centro de distribuição com valor estimado em R$ 35 milhões. Manter esse capital imobilizado está travando nossa expansão. Vale a pena vender para um investidor e continuar pagando aluguel? Como fica a segurança do contrato e o prazo?',
           octisAnswer: {
-            title: 'Segurança operacional, prazo flexível de 5 a 20 anos e opção de recompra',
+            title: 'Segurança operacional, prazo geralmente de 5 a 20 anos e opção de recompra',
             paragraphs: [
-              'Na operação de Sale & Leaseback, a empresa vende o imóvel e assina no mesmo instante um contrato de locação de longo prazo (de 5 a 20 anos), com opção de recompra do ativo pelo proprietário ao final do período por um preço pré-determinado, além de cláusulas atípicas que garantem a posse ininterrupta do espaço.',
+              'Na operação de Sale & Leaseback, a empresa vende o imóvel e assina no mesmo instante um contrato de locação de longo prazo (geralmente de 5 a 20 anos), com opção de recompra do ativo pelo proprietário ao final do período por um preço pré-determinado, além de cláusulas atípicas que garantem a posse ininterrupta do espaço.',
               'Sua empresa não altera a rotina produtiva, mantém a mesma equipe no mesmo local e transforma dezenas de milhões de reais em caixa livre para aplicar na atividade principal, gerar margem ou quitar passivos caros.',
             ],
             whyOctis: 'A Octis Real Estate trabalha de perto com os principais fundos imobiliários e family offices compradores do Brasil, buscando bom preço de venda, opção de recompra bem definida e aluguel compatível com o caixa da empresa.',
@@ -1107,7 +1107,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
         {
           category: 'Sale & Leaseback',
           question: 'Como funciona a operação de Sale & Leaseback?',
-          answer: 'A empresa vende o imóvel próprio onde já opera para um investidor e permanece no mesmo local como locatária em contrato de longo prazo (5 a 20 anos), com possibilidade de opção de recompra do ativo a preço pré-determinado. O capital antes imobilizado no imóvel vai para o caixa da companhia para expansão ou novos investimentos.',
+          answer: 'A empresa vende o imóvel próprio onde já opera para um investidor e permanece no mesmo local como locatária em contrato de longo prazo (geralmente de 5 a 20 anos), com possibilidade de opção de recompra do ativo a preço pré-determinado. O capital antes imobilizado no imóvel vai para o caixa da companhia para expansão ou novos investimentos.',
         },
         {
           category: 'Atuação Geográfica',
@@ -1279,7 +1279,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           description: 'Your company sells its operational property and leases it back long term, freeing capital for operations, with an optional pre-agreed repurchase clause.',
           points: [
             'Turn owned real estate into liquid cash for business operations',
-            '5 to 20-year leases keeping operations at the same site',
+            'Leases typically ranging from 5 to 20 years keeping operations at the same site',
             'Optional pre-determined buyback clause to repurchase the property',
             'Capital freed for expansion, equipment, or debt reduction',
             'Direct placement with Brazilian REITs (FIIs) and institutional buyers',
@@ -1379,7 +1379,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           takeaways: [
             'Carpet Area vs. BOMA Area: fit-out applies to usable carpet area, while rent, condo fees, and property tax (IPTU) apply to BOMA area.',
             '2027 fit-out CapEx benchmarks per carpet sqm: R$ 4,000/sqm (Simple), R$ 5,500/sqm (Mid-Range), and from R$ 7,000/sqm (High-End).',
-            'In practice (80 people, 80% hybrid, 823 sqm BOMA in Class A towers), effective monthly cost shifts from ~R$ 3,306/person in Faria Lima to ~R$ 2,226/person in Berrini / Chucri Zaidan—a R$ 1,080 difference per employee every month.',
+            'In practice (80 people, 80% hybrid, 823 sqm BOMA in Class A towers), effective monthly cost shifts from ~R$ 3,306/person in Faria Lima to ~R$ 2,080/person in Berrini / Chucri Zaidan, a R$ 1,226 difference per employee every month.',
             'Starting 9 to 12 months ahead with concurrent LOIs, pre-lease test-fits, and stay-vs-move analysis materially lowers 5-year TCO.',
           ],
           content: {
@@ -1424,8 +1424,8 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
               {
                 heading: '5. Real-World 5-Year Comparison',
                 paragraphs: [
-                  'Comparing the same company (80 employees, 80% hybrid, 576 sqm carpet, 823 sqm BOMA, Mid-Range fit-out at R$ 5,500/sqm, and 3 rent-free months) in Class A buildings across two submarkets: Faria Lima can exceed R$ 3,306 per employee/month in effective TCO, while Berrini / Chucri Zaidan sits around R$ 2,226 per employee/month.',
-                  'Bottom line: with identical space and finish quality, submarket selection alone creates a R$ 1,080 monthly difference per employee.',
+                  'Comparing the same company (80 employees, 80% hybrid, 576 sqm carpet, 823 sqm BOMA, Mid-Range fit-out at R$ 5,500/sqm, and 3 rent-free months) in Class A buildings across two submarkets: Faria Lima can exceed R$ 3,306 per employee/month in effective TCO, while Berrini / Chucri Zaidan sits around R$ 2,080 per employee/month.',
+                  'Bottom line: with identical space and finish quality, submarket selection alone creates a R$ 1,226 monthly difference per employee.',
                   '(All figures above are preliminary planning estimates; final budgets depend on building specs, floor delivery condition, executive design, and lease negotiations.)',
                 ],
               },
@@ -1676,7 +1676,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           date: 'February 28, 2026',
           summary: 'Learn how corporate enterprises monetize corporate buildings and industrial plants for immediate liquidity while maintaining operational continuity, with a buyback repurchase option.',
           takeaways: [
-            'The enterprise sells its facility and concurrently signs a 5 to 20-year lease.',
+            'The enterprise sells its facility and concurrently signs a lease, typically for 5 to 20 years.',
             'The contract can include a pre-determined buyback option for the owner to repurchase the property.',
             'Business operations remain uninterrupted at the exact same location.',
             'Frees up tens of millions tied up in bricks and mortar for core business growth.',
@@ -1947,9 +1947,9 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
           question: 'Our company needs working capital and we own our warehouse. How does Sale & Leaseback work without operational risk?',
           context: 'We own an industrial plant and distribution facility valued at R$ 35 million. Holding this capital tied up is hampering our growth. Is it wise to sell to an investor and lease back? How secure is the lease contract and the term?',
           octisAnswer: {
-            title: 'Operational continuity, flexible 5 to 20-year term, and pre-agreed repurchase option',
+            title: 'Operational continuity, lease typically 5 to 20 years, and repurchase option',
             paragraphs: [
-              'In a Sale & Leaseback transaction, the company sells the real estate asset and simultaneously signs a long-term lease (from 5 to 20 years), with a contractual option for the owner to repurchase the asset at the end of the term at a pre-determined price, backed by atypical commercial clauses guaranteeing continuous occupancy.',
+              'In a Sale & Leaseback transaction, the company sells the real estate asset and simultaneously signs a long-term lease (typically 5 to 20 years), with a contractual option for the owner to repurchase the asset at the end of the term at a pre-determined price, backed by atypical commercial clauses guaranteeing continuous occupancy.',
               'Your company keeps the exact same team, machinery, and operations in place while freeing up tens of millions in cash to reinvest in core activities, grow margins, or pay down expensive debt.',
             ],
             whyOctis: 'Octis Real Estate is a recognized leader in this deal structure. We maintain direct dialogue with Brazil’s top REITs and family offices, ensuring maximum asset valuation, structured buyback options, and balanced lease terms for your balance sheet.',
@@ -2079,7 +2079,7 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
         {
           category: 'Sale & Leaseback',
           question: 'How does a Sale & Leaseback transaction work?',
-          answer: 'An operating company sells its real estate to an institutional investor and concurrently enters into a long-term lease (5 to 20 years), with the option to structure a pre-agreed buyback repurchase option. The capital previously tied up in real estate is freed up as cash for business expansion or balance sheet optimization.',
+          answer: 'An operating company sells its real estate to an institutional investor and concurrently enters into a long-term lease (typically 5 to 20 years), with the option to structure a pre-agreed buyback repurchase option. The capital previously tied up in real estate is freed up as cash for business expansion or balance sheet optimization.',
         },
         {
           category: 'Geographic Reach',

@@ -45,6 +45,7 @@ export function getStaticRoutes(): string[] {
     '/reddit',
     '/duvidas-reddit',
     '/contato',
+    '/estudos/paulista-2000m2',
   ];
 
   const corridorRoutes = corridorsData.map((c) => `/${c.slug}`);

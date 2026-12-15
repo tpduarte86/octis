@@ -90,16 +90,32 @@ export function TrackRecordPage() {
               </p>
             </div>
 
-            <div className="p-7 bg-white border border-gray-200 hover:border-[#0a1d37] hover:shadow-md transition-all">
-              <Building2 className="w-8 h-8 text-[#0a1d37] mb-4 stroke-[1.8]" />
-              <h3 className="text-lg font-serif text-gray-900 mb-2 font-normal">
-                {language === 'en' ? 'Sale & Leaseback' : 'Sale & Leaseback'}
-              </h3>
-              <p className="text-xs text-gray-600 font-light leading-relaxed">
+            <div className="p-7 bg-white border border-gray-200 hover:border-[#0a1d37] hover:shadow-md transition-all flex flex-col justify-between">
+              <div>
+                <Building2 className="w-8 h-8 text-[#0a1d37] mb-4 stroke-[1.8]" />
+                <h3 className="text-lg font-serif text-gray-900 mb-2 font-normal">
+                  <Link
+                    to="/servicos/sale-and-leaseback"
+                    className="hover:text-[#c59b27] transition-colors"
+                  >
+                    {language === 'en' ? 'Sale & Leaseback' : 'Sale & Leaseback'}
+                  </Link>
+                </h3>
+                <p className="text-xs text-gray-600 font-light leading-relaxed mb-4">
+                  {language === 'en'
+                    ? 'Unlocking operating liquidity from owned warehouses and offices with long-term atypical leases while preserving daily operations.'
+                    : 'Venda do imóvel com locação de volta em galpões e sedes próprias, liberando caixa com contrato atípico de longo prazo.'}
+                </p>
+              </div>
+              <Link
+                to="/servicos/sale-and-leaseback"
+                className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors"
+              >
                 {language === 'en'
-                  ? 'Unlocking tens of millions in operating liquidity for industrial corporations while preserving 100% operational continuity.'
-                  : 'Desmobilização de galpões e sedes corporativas com aluguel atípico de longo prazo para liberar caixa imediato.'}
-              </p>
+                  ? 'Sell & Lease Back Advisory'
+                  : 'Venda do imóvel com locação de volta'}{' '}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
             <div className="p-7 bg-white border border-gray-200 hover:border-[#0a1d37] hover:shadow-md transition-all">

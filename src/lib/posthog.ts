@@ -1,7 +1,7 @@
 import type { PostHog } from 'posthog-js';
 
 const viteEnv =
-  (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env ?? {};
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 
 export const POSTHOG_PROJECT_TOKEN =
   viteEnv.VITE_POSTHOG_KEY ||
@@ -16,10 +16,21 @@ export const POSTHOG_PROJECT_ID =
 export const POSTHOG_ORG_ID =
   viteEnv.VITE_POSTHOG_ORG_ID || '019ef986-cb3c-0000-3670-d18894c49271';
 
+export function isAnalyticsDisabledHost(): boolean {
+  if (typeof window === 'undefined') return true;
+  const host = (window.location.hostname || '').toLowerCase();
+  return (
+    host === 'run.app' ||
+    host.endsWith('.run.app') ||
+    host === 'localhost' ||
+    host === '127.0.0.1'
+  );
+}
+
 let clientPromise: Promise<PostHog | null> | null = null;
 
 export function initPostHog(): Promise<PostHog | null> {
-  if (typeof window === 'undefined' || !POSTHOG_PROJECT_TOKEN) {
+  if (isAnalyticsDisabledHost() || !POSTHOG_PROJECT_TOKEN) {
     return Promise.resolve(null);
   }
 
@@ -42,7 +53,7 @@ export function initPostHog(): Promise<PostHog | null> {
 }
 
 export function capturePageView(url: string): void {
-  if (typeof window === 'undefined') return;
+  if (isAnalyticsDisabledHost()) return;
   void initPostHog().then((client) => {
     client?.capture('$pageview', { $current_url: url });
   });
@@ -52,7 +63,7 @@ export function captureEvent(
   eventName: string,
   properties?: Record<string, unknown>
 ): void {
-  if (typeof window === 'undefined') return;
+  if (isAnalyticsDisabledHost()) return;
   void initPostHog().then((client) => {
     client?.capture(eventName, properties);
   });

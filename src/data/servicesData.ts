@@ -640,18 +640,18 @@ export const servicesData: ServiceDetail[] = [
     titleEn: 'Corporate Sale & Leaseback (Sell and Stay)',
     shortTitlePt: 'Sale & Leaseback',
     shortTitleEn: 'Sale & Leaseback',
-    seoTitlePt: 'Sale & Leaseback no Brasil | Octis Real Estate',
-    seoTitleEn: 'Corporate Sale & Leaseback in Brazil | Octis Real Estate',
-    seoDescriptionPt: 'Venda seu escritório, fábrica ou galpão próprio e siga operando via Sale & Leaseback. Valuation, contrato atípico de 5 a 20 anos, opção de recompra e FIIs.',
-    seoDescriptionEn: 'Unlock capital from owned offices, plants, and warehouses via Sale & Leaseback in Brazil. Market valuation, 5 to 20-year atypical leases, and buyback options.',
+    seoTitlePt: 'Sale and Leaseback Imobiliário: Análise Preliminar | Octis',
+    seoTitleEn: 'Corporate Sale and Leaseback in Brazil | Octis Real Estate',
+    seoDescriptionPt: 'Sale and Leaseback imobiliário: venda do imóvel com locação de volta. Veja ativos aceitos, riscos, prazos e solicite uma análise preliminar.',
+    seoDescriptionEn: 'Corporate Sale and Leaseback in Brazil: sell owned property and lease it back. See eligible assets, risks, terms, and request a first review.',
     heroLeadPt:
-      'Sua empresa vende o imóvel próprio onde já funciona (sede corporativa, fábrica ou centro logístico) para um investidor ou fundo imobiliário e continua no mesmo local pagando aluguel através de um contrato de longo prazo de 5 a 20 anos, mantendo 100% de continuidade operacional. A operação libera milhões de reais antes imobilizados em tijolos diretamente para o caixa da companhia, com a possibilidade de incluir no contrato uma opção de recompra do ativo (buyback) ao término do período por um preço pré-determinado.',
+      'Sua empresa vende o imóvel próprio onde já funciona (sede corporativa, fábrica ou centro logístico) para um investidor ou fundo imobiliário e continua no mesmo local pagando aluguel por meio de um contrato de longo prazo, geralmente de 5 a 20 anos, mantendo 100% de continuidade operacional. A operação libera recursos antes imobilizados em tijolos diretamente para o caixa da companhia, com a possibilidade de incluir no contrato uma opção de recompra do ativo (buyback) ao término do período por um preço pré-determinado.',
     heroLeadEn:
-      'Your enterprise sells its owned operational facility (corporate headquarters, manufacturing plant, or fulfillment hub) to an institutional investor or REIT and concurrently signs a long-term commercial lease for 5 to 20 years, continuing operations completely uninterrupted. The transaction unlocks tens of millions tied up in real estate, with the option to include a pre-determined buyback repurchase clause.',
+      'Your enterprise sells its owned operational facility (corporate headquarters, manufacturing plant, or fulfillment hub) to an institutional investor or REIT and concurrently signs a long-term commercial lease, typically for 5 to 20 years, continuing operations completely uninterrupted. The transaction unlocks equity tied up in real estate, with the option to include a pre-determined buyback repurchase clause.',
     metrics: [
       {
-        titlePt: 'Contratos de 5 a 20 Anos',
-        titleEn: '5 to 20-Year Leases',
+        titlePt: 'Contratos Geralmente de 5 a 20 Anos',
+        titleEn: 'Leases Typically 5 to 20 Years',
         descPt: 'Estabilidade de longo prazo com contratos atípicos para manter a empresa no mesmo endereço.',
         descEn: 'Long-term stability through atypical leases keeping operations at the same address.',
       },
@@ -676,7 +676,7 @@ export const servicesData: ServiceDetail[] = [
     ],
     scopePt: [
       'Transformação do imóvel próprio em dinheiro líquido no caixa sem interrupção de atividades',
-      'Contratos atípicos de locação de 5 a 20 anos para manter a empresa operando no mesmo endereço',
+      'Contratos atípicos de locação, geralmente de 5 a 20 anos, para manter a empresa operando no mesmo endereço',
       'Possibilidade de estipular opção de recompra (buyback) do ativo pelo proprietário a valor pré-determinado',
       'Recursos livres para expansão, compra de equipamentos, novas aquisições ou pagamento de dívidas caras',
       'Apresentação direta a fundos imobiliários (FIIs) e investidores com capital líquido alocado para SLB',
@@ -684,7 +684,7 @@ export const servicesData: ServiceDetail[] = [
     ],
     scopeEn: [
       'Immediate monetization of corporate real estate into liquid cash without operational disruption',
-      'Atypical commercial leases spanning 5 to 20 years securing peaceful and continuous occupancy',
+      'Atypical commercial leases, typically spanning 5 to 20 years, securing peaceful and continuous occupancy',
       'Structuring pre-determined buyback repurchase options allowing the corporate seller to reacquire the asset',
       'Unrestricted capital to fund business growth, acquire competitors, or retire high-cost debt',
       'Direct placement with premier Brazilian REITs and institutional buyers actively acquiring SLB assets',
@@ -702,8 +702,8 @@ export const servicesData: ServiceDetail[] = [
         step: '02',
         titlePt: 'Desenho Contratual & Opção de Recompra',
         titleEn: 'Contract Structuring & Buyback Option',
-        descPt: 'Definição das cláusulas atípicas de 5 a 20 anos, benfeitorias e preço pré-determinado de recompra futura.',
-        descEn: 'Drafting 5 to 20-year atypical lease terms, maintenance covenants, and pre-agreed repurchase pricing.',
+        descPt: 'Definição das cláusulas atípicas (geralmente de 5 a 20 anos), benfeitorias e preço pré-determinado de recompra futura.',
+        descEn: 'Drafting atypical lease terms (typically 5 to 20 years), maintenance covenants, and pre-agreed repurchase pricing.',
       },
       {
         step: '03',

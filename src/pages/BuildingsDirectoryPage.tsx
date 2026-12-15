@@ -1,16 +1,37 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowRight, MapPin, Building2, Search, Calculator } from 'lucide-react';
+import {
+  ChevronRight,
+  ArrowRight,
+  MapPin,
+  Building2,
+  Warehouse,
+  Search,
+  Calculator,
+  Compass,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { buildingsData } from '../data/buildingsData';
+import { corridorsData } from '../data/corridorsData';
 
 export function BuildingsDirectoryPage() {
   const { language } = useLanguage();
   const isPt = language === 'pt';
   const [assetTypeFilter, setAssetTypeFilter] = useState<'ALL' | 'office' | 'logistics'>('ALL');
+  const [intentFilter, setIntentFilter] = useState<'ALL' | 'leasing' | 'reference'>('ALL');
   const [selectedLocation, setSelectedLocation] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const officeCorridors = useMemo(
+    () => corridorsData.filter((c) => c.category === 'office'),
+    []
+  );
+  const logisticsCorridors = useMemo(
+    () => corridorsData.filter((c) => c.category === 'logistics'),
+    []
+  );
 
   const officeCount = useMemo(
     () => buildingsData.filter((b) => b.assetType !== 'logistics').length,
@@ -29,11 +50,27 @@ export function BuildingsDirectoryPage() {
     return buildingsData.filter((b) => b.assetType !== 'logistics');
   }, [assetTypeFilter]);
 
+  const leasingCount = useMemo(
+    () =>
+      buildingsByType.filter(
+        (b) => b.listingMode !== 'profile' && b.commercialRanges.length > 0
+      ).length,
+    [buildingsByType]
+  );
+
+  const referenceCount = useMemo(
+    () => buildingsByType.length - leasingCount,
+    [buildingsByType.length, leasingCount]
+  );
+
   const locationOptions = useMemo(() => {
     if (assetTypeFilter === 'office') {
       return Array.from(new Set<string>(buildingsByType.map((b) => b.neighborhood)))
         .sort((a, b) => a.localeCompare(b, 'pt-BR'))
-        .map((nb) => ({ key: nb, label: nb }));
+        .map((nb) => ({
+          key: nb,
+          label: `${nb} (${buildingsByType.filter((b) => b.neighborhood === nb).length})`,
+        }));
     }
     if (assetTypeFilter === 'logistics') {
       const stateOrder = ['SP', 'MG', 'RJ', 'PE', 'BA', 'PR', 'SC', 'GO'];
@@ -49,18 +86,45 @@ export function BuildingsDirectoryPage() {
         label: `${uf} (${buildingsByType.filter((b) => b.state === uf).length})`,
       }));
     }
+    const spCapital = buildingsByType.filter(
+      (b) => b.state === 'SP' && b.city === 'São Paulo'
+    ).length;
+    const spOther = buildingsByType.filter(
+      (b) => b.state === 'SP' && b.city !== 'São Paulo'
+    ).length;
+    const mgCount = buildingsByType.filter((b) => b.state === 'MG').length;
+    const rjCount = buildingsByType.filter((b) => b.state === 'RJ').length;
+    const otherCount = buildingsByType.filter(
+      (b) => !['SP', 'MG', 'RJ'].includes(b.state)
+    ).length;
+
     return [
-      { key: 'SP_CAPITAL', label: isPt ? 'São Paulo (Capital)' : 'São Paulo City' },
-      { key: 'SP_METRO_INT', label: isPt ? 'Grande SP & Interior SP' : 'Greater SP & Interior' },
-      { key: 'MG', label: 'Minas Gerais (MG)' },
-      { key: 'RJ', label: 'Rio de Janeiro (RJ)' },
-      { key: 'OUTROS', label: isPt ? 'Sul, Nordeste & Centro-Oeste' : 'South, Northeast & Midwest' },
+      {
+        key: 'SP_CAPITAL',
+        label: isPt ? `São Paulo Capital (${spCapital})` : `São Paulo City (${spCapital})`,
+      },
+      {
+        key: 'SP_METRO_INT',
+        label: isPt ? `Grande SP e Interior (${spOther})` : `Greater SP & Interior (${spOther})`,
+      },
+      { key: 'MG', label: `Minas Gerais (${mgCount})` },
+      { key: 'RJ', label: `Rio de Janeiro (${rjCount})` },
+      {
+        key: 'OUTROS',
+        label: isPt ? `Outros Estados (${otherCount})` : `Other States (${otherCount})`,
+      },
     ];
   }, [assetTypeFilter, buildingsByType, isPt]);
 
   const filteredBuildings = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return buildingsByType.filter((b) => {
+      if (intentFilter === 'leasing') {
+        if (b.listingMode === 'profile' || b.commercialRanges.length === 0) return false;
+      } else if (intentFilter === 'reference') {
+        if (b.listingMode !== 'profile' && b.commercialRanges.length > 0) return false;
+      }
+
       let matchesLocation = selectedLocation === 'ALL';
       if (!matchesLocation) {
         if (assetTypeFilter === 'office') {
@@ -92,115 +156,307 @@ export function BuildingsDirectoryPage() {
         b.classificationPt.toLowerCase().includes(q)
       );
     });
-  }, [assetTypeFilter, buildingsByType, selectedLocation, searchQuery]);
+  }, [assetTypeFilter, buildingsByType, intentFilter, selectedLocation, searchQuery]);
+
+  const hasActiveFilters =
+    assetTypeFilter !== 'ALL' ||
+    intentFilter !== 'ALL' ||
+    selectedLocation !== 'ALL' ||
+    searchQuery.trim().length > 0;
 
   const handleAssetTypeChange = (nextType: 'ALL' | 'office' | 'logistics') => {
     setAssetTypeFilter(nextType);
     setSelectedLocation('ALL');
+    setIntentFilter('ALL');
+  };
+
+  const resetFilters = () => {
+    setAssetTypeFilter('ALL');
+    setIntentFilter('ALL');
+    setSelectedLocation('ALL');
+    setSearchQuery('');
+  };
+
+  const intentLinks = isPt
+    ? [
+        {
+          label: 'Alugar escritório em São Paulo',
+          sub: 'Lajes corporativas e conjuntos por região',
+          to: '/alugar-escritorio-sao-paulo',
+        },
+        {
+          label: 'Alugar galpão logístico',
+          sub: 'Condomínios AAA em SP, MG, RJ e outros estados',
+          to: '/alugar-galpao-logistico',
+        },
+        {
+          label: 'Renegociar aluguel vigente',
+          sub: 'Comparar ficar ou mudar na renovação',
+          to: '/servicos/renegociacao-de-contratos-de-aluguel',
+        },
+        {
+          label: 'Representação exclusiva (Tenant Rep)',
+          sub: 'Busca dedicada, test-fit gratuito e LOI',
+          to: '/servicos/tenant-representation',
+        },
+        {
+          label: 'Simular custo de escritório',
+          sub: 'Estimativa de aluguel, obra e pacote mensal',
+          to: '/simulador-escritorio',
+        },
+        {
+          label: 'Venda com locação de volta (SLB)',
+          sub: 'Liquidez a partir de imóvel próprio em uso',
+          to: '/servicos/sale-and-leaseback',
+        },
+      ]
+    : [
+        {
+          label: 'Rent office space in São Paulo',
+          sub: 'Corporate floorplates and suites by district',
+          to: '/alugar-escritorio-sao-paulo',
+        },
+        {
+          label: 'Rent a logistics warehouse',
+          sub: 'Class-A parks across SP, MG, RJ, and Brazil',
+          to: '/alugar-galpao-logistico',
+        },
+        {
+          label: 'Renegotiate an active lease',
+          sub: 'Stay-vs-relocate comps for lease renewals',
+          to: '/servicos/renegociacao-de-contratos-de-aluguel',
+        },
+        {
+          label: 'Exclusive Tenant Representation',
+          sub: 'Dedicated search, free test-fit, and LOI',
+          to: '/servicos/tenant-representation',
+        },
+        {
+          label: 'Office cost calculator',
+          sub: 'Estimate rent, fit-out, and 5-year TCO',
+          to: '/simulador-escritorio',
+        },
+        {
+          label: 'Corporate Sale & Leaseback',
+          sub: 'Unlock cash from owned operating property',
+          to: '/servicos/sale-and-leaseback',
+        },
+      ];
+
+  const schemaJson = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://octis.com.br/edificios#collection',
+        name: isPt
+          ? 'Índice de Edifícios Corporativos e Galpões no Brasil'
+          : 'Corporate Buildings and Warehouses Directory in Brazil',
+        description: isPt
+          ? 'Consulte o índice de edifícios corporativos em São Paulo e galpões logísticos no Brasil por região, tipo de ativo e intenção de locação.'
+          : 'Browse corporate office buildings in São Paulo and logistics warehouses across Brazil by region, asset type, and leasing intent.',
+        url: 'https://octis.com.br/edificios',
+        inLanguage: isPt ? 'pt-BR' : 'en-US',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: isPt ? 'Início' : 'Home',
+            item: 'https://octis.com.br/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: isPt ? 'Índice de Edifícios' : 'Buildings Directory',
+            item: 'https://octis.com.br/edificios',
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Edifícios Corporativos e Galpões Logísticos no Brasil | Octis Real Estate"
-        titleEn="Corporate Buildings & Logistics Warehouses in Brazil | Octis Real Estate"
-        descriptionPt="Diretório de edifícios corporativos em São Paulo e galpões logísticos no Brasil (Pátria, Fulwood e MARQ) com fichas técnicas, plantas e Tenant Representation."
-        descriptionEn="Directory of corporate office buildings in São Paulo and logistics warehouses across Brazil (Pátria, Fulwood, and MARQ) with technical profiles, siteplans, and Tenant Representation."
+        titlePt="Edifícios Corporativos e Galpões no Brasil | Octis"
+        titleEn="Corporate Buildings & Warehouses Directory | Octis"
+        descriptionPt="Consulte o índice de edifícios corporativos em São Paulo e galpões logísticos no Brasil por região, tipo de ativo e intenção de locação."
+        descriptionEn="Browse corporate office buildings in São Paulo and logistics warehouses across Brazil by region, asset type, and leasing intent."
         path="/edificios"
+        schemaJson={schemaJson}
       />
 
-      {/* Hero Header */}
-      <section className="py-14 md:py-20 bg-[#f8fafc] border-b border-gray-200">
+      {/* Compact Directory Header */}
+      <section className="py-12 md:py-16 bg-[#f8fafc] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs text-gray-500 mb-6 uppercase tracking-wider"
+            className="flex items-center gap-2 text-xs text-gray-500 mb-5 uppercase tracking-wider"
           >
             <Link to="/" className="hover:text-[#0a1d37] transition-colors">
               {isPt ? 'Início' : 'Home'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <span className="text-[#0a1d37] font-semibold">
-              {isPt ? 'Edifícios Corporativos' : 'Corporate Buildings'}
+              {isPt ? 'Índice de Edifícios' : 'Buildings Directory'}
             </span>
           </nav>
 
           <div className="inline-flex items-center gap-2 text-[#0a1d37] uppercase tracking-widest text-xs font-semibold mb-3">
             <span className="w-1.5 h-1.5 bg-[#c59b27]" />
-            {isPt ? 'Seleção Corporativa' : 'Corporate Directory'}
+            {isPt ? 'Índice Técnico de Ativos' : 'Asset Reference Index'}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-5 leading-tight max-w-4xl font-normal">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-4 leading-tight max-w-4xl font-normal">
             {isPt
-              ? 'Edifícios Corporativos & Galpões Logísticos'
-              : 'Corporate Office Buildings & Logistics Warehouses'}
+              ? 'Índice de Edifícios Corporativos e Galpões'
+              : 'Corporate Buildings & Warehouses Directory'}
           </h1>
 
-          <p className="text-base sm:text-lg text-gray-600 font-light max-w-3xl leading-relaxed mb-7">
+          <p className="text-sm sm:text-base text-gray-600 font-light max-w-3xl leading-relaxed">
             {isPt
-              ? 'Consulte fichas técnicas de torres corporativas nos principais eixos de São Paulo e galpões logísticos no Brasil, com especificações prediais, plantas e atendimento via Tenant Representation.'
-              : 'Browse technical profiles of corporate office towers across São Paulo and logistics warehouses across Brazil, including building specs, siteplans, and Tenant Representation advisory.'}
+              ? 'Use este índice para consultar fichas técnicas por região e tipo de ativo, ou vá direto para a página específica de locação de escritórios, galpões ou corredores.'
+              : 'Use this directory to browse technical profiles by region and asset type, or jump straight to our dedicated office, warehouse, and corridor pages.'}
           </p>
+        </div>
+      </section>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/simulador-escritorio"
-              data-button-navy="true"
-              style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff' }}
-              className="px-6 py-3 bg-[#0a1d37] hover:bg-[#122b4f] !text-white text-white font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-            >
-              <Calculator className="w-4 h-4 text-[#c59b27]" />
-              {isPt ? 'Simular custo de implantação' : 'Simulate Fit-Out Cost'}
-            </Link>
-            <Link
-              to="/servicos/tenant-representation"
-              className="px-6 py-3 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-            >
-              {isPt ? 'Tenant Representation & Test-Fit' : 'Tenant Representation & Test-Fit'}
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+      {/* Routing Hub: Navigation by Leasing Intent and Specific Region Pages */}
+      <section className="py-8 md:py-10 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-8">
+          {/* 1. By Leasing Intent (routes users to the primary specific pages) */}
+          <div>
+            <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest font-semibold text-[#0a1d37] mb-3.5">
+              <Compass className="w-3.5 h-3.5 text-[#c59b27]" />
+              <span>
+                {isPt
+                  ? 'Ir direto por intenção de locação ou operação'
+                  : 'Go directly by leasing or transaction intent'}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {intentLinks.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="p-4 bg-[#f8fafc] border border-gray-200 hover:border-[#0a1d37] transition-colors flex items-center justify-between gap-3 group"
+                >
+                  <div>
+                    <span className="text-xs sm:text-sm font-medium text-gray-900 group-hover:text-[#0a1d37] block">
+                      {item.label}
+                    </span>
+                    <span className="text-[11px] text-gray-500 font-light block mt-0.5">
+                      {item.sub}
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-[#c59b27] shrink-0 transition-colors" />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Specific Regional Corridor Pages */}
+          <div className="pt-6 border-t border-gray-100 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest font-semibold text-gray-700 mb-3">
+                <Building2 className="w-3.5 h-3.5 text-[#c59b27]" />
+                <span>
+                  {isPt
+                    ? 'Páginas por região de escritórios (SP)'
+                    : 'Dedicated São Paulo office corridor pages'}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {officeCorridors.map((corridor) => (
+                  <Link
+                    key={corridor.slug}
+                    to={`/${corridor.slug}`}
+                    className="px-3.5 py-2 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] text-xs font-medium text-gray-700 inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>{isPt ? corridor.namePt : corridor.nameEn}</span>
+                    <ArrowRight className="w-3 h-3 text-[#c59b27]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest font-semibold text-gray-700 mb-3">
+                <Warehouse className="w-3.5 h-3.5 text-[#c59b27]" />
+                <span>
+                  {isPt
+                    ? 'Páginas por polo logístico'
+                    : 'Dedicated logistics hub pages'}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {logisticsCorridors.map((corridor) => (
+                  <Link
+                    key={corridor.slug}
+                    to={`/${corridor.slug}`}
+                    className="px-3.5 py-2 bg-white border border-gray-200 hover:border-[#0a1d37] hover:text-[#0a1d37] text-xs font-medium text-gray-700 inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>{isPt ? corridor.namePt : corridor.nameEn}</span>
+                    <ArrowRight className="w-3 h-3 text-[#c59b27]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Filter & Search Toolbar */}
-      <section className="py-6 bg-white border-b border-gray-200">
+      <section id="catalogo-ativos" className="py-6 bg-[#f8fafc] border-b border-gray-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-4">
-          {/* Asset Type Filter Row + Search */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-gray-100">
+          {/* Row 1: Asset Type + Search */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-gray-200">
             <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mr-1 flex items-center gap-1.5">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#0a1d37]" />
+                {isPt ? 'Tipo:' : 'Type:'}
+              </span>
               <button
                 type="button"
                 onClick={() => handleAssetTypeChange('ALL')}
-                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
                   assetTypeFilter === 'ALL'
                     ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                     : 'bg-white text-gray-700 border-gray-300 hover:border-[#0a1d37]'
                 }`}
               >
-                {isPt ? `Todos os Ativos (${buildingsData.length})` : `All Assets (${buildingsData.length})`}
+                {isPt
+                  ? `Todos os Ativos (${buildingsData.length})`
+                  : `All Assets (${buildingsData.length})`}
               </button>
               <button
                 type="button"
                 onClick={() => handleAssetTypeChange('office')}
-                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
                   assetTypeFilter === 'office'
                     ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                     : 'bg-white text-gray-700 border-gray-300 hover:border-[#0a1d37]'
                 }`}
               >
-                {isPt ? `Escritórios Corporativos (${officeCount})` : `Corporate Offices (${officeCount})`}
+                {isPt
+                  ? `Escritórios Corporativos (${officeCount})`
+                  : `Corporate Offices (${officeCount})`}
               </button>
               <button
                 type="button"
                 onClick={() => handleAssetTypeChange('logistics')}
-                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
                   assetTypeFilter === 'logistics'
                     ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                     : 'bg-white text-gray-700 border-gray-300 hover:border-[#0a1d37]'
                 }`}
               >
-                {isPt ? `Galpões Logísticos (${logisticsCount})` : `Logistics Warehouses (${logisticsCount})`}
+                {isPt
+                  ? `Galpões Logísticos (${logisticsCount})`
+                  : `Logistics Warehouses (${logisticsCount})`}
               </button>
             </div>
 
@@ -210,32 +466,85 @@ export function BuildingsDirectoryPage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={isPt ? 'Buscar prédio, galpão ou cidade...' : 'Search building, warehouse or city...'}
+                placeholder={
+                  isPt ? 'Buscar prédio, galpão ou cidade...' : 'Search building, warehouse or city...'
+                }
                 aria-label={isPt ? 'Buscar empreendimento' : 'Search property'}
-                className="w-full pl-10 pr-4 py-2 text-sm bg-[#f8fafc] border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#0a1d37]"
+                className="w-full pl-10 pr-4 py-2 text-sm bg-white border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#0a1d37]"
               />
             </div>
           </div>
 
-          {/* Neighborhood / State Filter Row */}
+          {/* Row 2: Listing Profile / Leasing Intent Filter */}
+          {leasingCount > 0 && referenceCount > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-gray-200">
+              <span className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mr-1">
+                {isPt ? 'Perfil de consulta:' : 'Listing view:'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIntentFilter('ALL')}
+                className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  intentFilter === 'ALL'
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
+                }`}
+              >
+                {isPt ? `Todos (${buildingsByType.length})` : `All (${buildingsByType.length})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIntentFilter('leasing')}
+                className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  intentFilter === 'leasing'
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
+                }`}
+              >
+                {isPt
+                  ? `Com referência de aluguel (${leasingCount})`
+                  : `With indicative rent (${leasingCount})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIntentFilter('reference')}
+                className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  intentFilter === 'reference'
+                    ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
+                }`}
+              >
+                {isPt
+                  ? `Fichas técnicas de referência (${referenceCount})`
+                  : `Technical reference profiles (${referenceCount})`}
+              </button>
+            </div>
+          )}
+
+          {/* Row 3: Neighborhood / State Filter */}
           <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mr-1">
+              {isPt ? 'Região:' : 'Region:'}
+            </span>
             <button
               type="button"
               onClick={() => setSelectedLocation('ALL')}
-              className={`px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
                 selectedLocation === 'ALL'
                   ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                   : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
               }`}
             >
-              {isPt ? `Todas as Regiões (${buildingsByType.length})` : `All Regions (${buildingsByType.length})`}
+              {isPt
+                ? `Todas (${buildingsByType.length})`
+                : `All (${buildingsByType.length})`}
             </button>
             {locationOptions.map((opt) => (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => setSelectedLocation(opt.key)}
-                className={`px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                   selectedLocation === opt.key
                     ? 'bg-[#0a1d37] text-white border-[#0a1d37]'
                     : 'bg-white text-gray-700 border-gray-200 hover:border-[#0a1d37]'
@@ -245,11 +554,54 @@ export function BuildingsDirectoryPage() {
               </button>
             ))}
           </div>
+
+          {/* Results Summary + Contextual Route to Specific Commercial Page */}
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
+            <div className="flex items-center gap-3">
+              <span className="tabular-nums">
+                {isPt
+                  ? `Exibindo ${filteredBuildings.length} de ${buildingsData.length} empreendimentos`
+                  : `Showing ${filteredBuildings.length} of ${buildingsData.length} properties`}
+              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-[#0a1d37] font-semibold underline underline-offset-4 hover:text-[#c59b27] cursor-pointer"
+                >
+                  {isPt ? 'Limpar filtros' : 'Clear filters'}
+                </button>
+              )}
+            </div>
+
+            {assetTypeFilter === 'office' && (
+              <Link
+                to="/alugar-escritorio-sao-paulo"
+                className="text-[#0a1d37] font-semibold hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt
+                  ? 'Ir para a página de aluguel de escritórios em SP'
+                  : 'Go to São Paulo office leasing page'}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
+            {assetTypeFilter === 'logistics' && (
+              <Link
+                to="/alugar-galpao-logistico"
+                className="text-[#0a1d37] font-semibold hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt
+                  ? 'Ir para a página de aluguel de galpões logísticos'
+                  : 'Go to logistics warehouse leasing page'}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Buildings Grid */}
-      <section className="py-16 md:py-20 bg-white border-b border-gray-200">
+      <section className="py-14 md:py-18 bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {filteredBuildings.length === 0 ? (
             <div className="p-10 bg-[#f8fafc] border border-gray-200 text-center">
@@ -260,11 +612,7 @@ export function BuildingsDirectoryPage() {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setAssetTypeFilter('ALL');
-                  setSelectedLocation('ALL');
-                  setSearchQuery('');
-                }}
+                onClick={resetFilters}
                 className="px-5 py-2.5 bg-[#0a1d37] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer"
               >
                 {isPt ? 'Limpar Filtros' : 'Reset Filters'}
@@ -278,8 +626,8 @@ export function BuildingsDirectoryPage() {
                 const isLogistics = b.assetType === 'logistics';
                 const formattedLocation =
                   b.neighborhood.toLowerCase() === b.city.toLowerCase()
-                    ? `${b.address} — ${b.city}/${b.state}`
-                    : `${b.address} — ${b.neighborhood}, ${b.city}`;
+                    ? `${b.address}, ${b.city}/${b.state}`
+                    : `${b.address}, ${b.neighborhood}, ${b.city}`;
                 return (
                   <article
                     key={b.slug}
@@ -307,16 +655,18 @@ export function BuildingsDirectoryPage() {
 
                       <div className="p-6">
                         <div className="text-[11px] uppercase tracking-wider text-gray-500 font-medium mb-2">
-                          {isLogistics && (
-                            <>
-                              <span className="text-[#0a1d37] font-semibold">
-                                {isPt ? 'Galpão Logístico' : 'Logistics'}
-                              </span>
-                              <span aria-hidden="true" className="mx-1.5 text-[#c59b27]">
-                                ·
-                              </span>
-                            </>
-                          )}
+                          <span className="text-[#0a1d37] font-semibold">
+                            {isLogistics
+                              ? isPt
+                                ? 'Galpão Logístico'
+                                : 'Logistics'
+                              : isPt
+                              ? 'Escritório'
+                              : 'Office'}
+                          </span>
+                          <span aria-hidden="true" className="mx-1.5 text-[#c59b27]">
+                            ·
+                          </span>
                           <span>{isPt ? b.regionPt : b.regionEn}</span>
                           <span aria-hidden="true" className="mx-1.5">
                             ·
@@ -393,144 +743,40 @@ export function BuildingsDirectoryPage() {
         </div>
       </section>
 
-      {/* Compact Guide: Imóvel Corporativo em São Paulo */}
-      <section className="py-16 bg-[#f8fafc] border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-2xl mb-10">
-            <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 mb-3 font-normal">
-              {isPt
-                ? 'Como escolher um imóvel corporativo em São Paulo'
-                : 'How to evaluate a corporate building in São Paulo'}
-            </h2>
-            <p className="text-sm text-gray-600 font-light">
-              {isPt
-                ? 'Antes de fechar a mudança, compare o pacote mensal completo e a operação do prédio.'
-                : 'Compare total monthly occupancy cost and building operations before committing to a lease.'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-white border border-gray-200">
-              <h3 className="text-lg font-serif text-gray-900 mb-2 font-normal">
-                {isPt ? 'Alugar escritório por região' : 'Renting offices by district'}
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-                {isPt ? (
-                  <>
-                    Faria Lima, Itaim, Vila Olímpia, Paulista e Zona Sul têm preços e vacâncias bem diferentes. Veja nosso resumo prático para{' '}
-                    <Link to="/alugar-escritorio-sao-paulo" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      alugar escritório em São Paulo
-                    </Link>{' '}
-                    ou solicite uma busca dedicada em{' '}
-                    <Link to="/servicos/tenant-representation" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      Tenant Representation
-                    </Link>
-                    .
-                  </>
-                ) : (
-                  <>
-                    Faria Lima, Itaim, Vila Olímpia, Paulista, and Southern SP vary widely in rent and vacancy. Review our guide to{' '}
-                    <Link to="/alugar-escritorio-sao-paulo" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      renting office space in São Paulo
-                    </Link>{' '}
-                    or request{' '}
-                    <Link to="/servicos/tenant-representation" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      Tenant Representation
-                    </Link>
-                    .
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-gray-200">
-              <h3 className="text-lg font-serif text-gray-900 mb-2 font-normal">
-                {isPt ? 'Ficar ou mudar na renovação' : 'Stay vs. relocate at renewal'}
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-                {isPt ? (
-                  <>
-                    Se o proprietário pediu aumento acima do mercado, usar outros prédios desta lista ajuda a sustentar a{' '}
-                    <Link to="/servicos/renegociacao-de-contratos-de-aluguel" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      renegociação do aluguel
-                    </Link>{' '}
-                    e evitar custos de reforma sem necessidade.
-                  </>
-                ) : (
-                  <>
-                    If your landlord is asking above-market renewal terms, benchmarking towers from this list supports{' '}
-                    <Link to="/servicos/renegociacao-de-contratos-de-aluguel" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      lease renegotiation
-                    </Link>{' '}
-                    without unnecessary fit-out spending.
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-gray-200">
-              <h3 className="text-lg font-serif text-gray-900 mb-2 font-normal">
-                {isPt ? 'Compra de laje ou galpão logístico' : 'Buying space or logistics warehouses'}
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-                {isPt ? (
-                  <>
-                    Também assessoramos{' '}
-                    <Link to="/servicos/compra-e-venda-de-imoveis" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      compra e venda de imóveis corporativos
-                    </Link>{' '}
-                    e empresas que buscam{' '}
-                    <Link to="/alugar-galpao-logistico" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      alugar galpão logístico
-                    </Link>{' '}
-                    na Grande São Paulo e em outros estados.
-                  </>
-                ) : (
-                  <>
-                    We also advise on{' '}
-                    <Link to="/servicos/compra-e-venda-de-imoveis" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      corporate property acquisitions
-                    </Link>{' '}
-                    and occupiers looking to{' '}
-                    <Link to="/alugar-galpao-logistico" className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27]">
-                      rent a logistics warehouse
-                    </Link>{' '}
-                    across Greater São Paulo and Brazil.
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tenant Rep Cross-Link */}
-      <section className="py-16 bg-[#0a1d37] text-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
+      {/* Bottom Routing CTA to Dedicated Commercial Pages */}
+      <section className="py-14 bg-[#0a1d37] text-white">
+        <div className="max-w-5xl mx-auto px-6 md:px-12 text-center">
           <h2 className="text-2xl md:text-3xl font-serif text-white mb-4 font-normal">
             {isPt
-              ? 'Precisa comparar múltiplos edifícios na Faria Lima, Itaim ou Paulista?'
-              : 'Need to compare multiple towers across Faria Lima, Itaim, or Paulista?'}
+              ? 'Precisa comparar imóveis ou negociar uma locação corporativa?'
+              : 'Need to compare buildings or negotiate a corporate lease?'}
           </h2>
           <p className="text-gray-200 text-sm md:text-base font-light mb-8 max-w-2xl mx-auto">
             {isPt
-              ? 'Nossa equipe de Tenant Representation realiza pesquisa comparativa, test-fit gratuito e negociação via Carta de Intenção (LOI).'
-              : 'Our Tenant Representation advisors conduct comparative market research, free test-fits, and LOI negotiations.'}
+              ? 'Acesse a página específica da sua necessidade para ver comparativos de mercado, test-fit gratuito e apoio direto na negociação.'
+              : 'Open the dedicated page for your requirement to review market comps, complimentary test-fit, and direct lease negotiation support.'}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
-              to="/servicos/tenant-representation"
-              className="px-8 py-3.5 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+              to="/alugar-escritorio-sao-paulo"
+              className="px-6 py-3.5 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
             >
-              {isPt ? 'Conhecer Tenant Representation' : 'Explore Tenant Representation'}
+              {isPt ? 'Alugar Escritório em SP' : 'Rent Office in SP'}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/alugar-galpao-logistico"
+              className="px-6 py-3.5 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+            >
+              {isPt ? 'Alugar Galpão Logístico' : 'Rent Logistics Warehouse'}
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/simulador-escritorio"
-              className="px-7 py-3.5 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+              className="px-6 py-3.5 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
             >
-              {isPt ? 'Simulador de Custos de Escritório' : 'Office Cost Simulator'}
-              <ArrowRight className="w-4 h-4" />
+              <Calculator className="w-4 h-4 text-[#c59b27]" />
+              {isPt ? 'Simulador de Escritório' : 'Office Simulator'}
             </Link>
           </div>
         </div>

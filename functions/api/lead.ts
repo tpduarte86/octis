@@ -28,6 +28,7 @@ export interface LeadSubmissionPayload {
 const DEFAULT_TO_EMAIL = 'contato@octis.com.br';
 const DEFAULT_FROM_EMAIL = 'Octis Real Estate <onboarding@resend.dev>';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const IGNORED_INTERNAL_EMAILS = new Set(['thiago@octis.com.br']);
 
 const SOURCE_LABELS: Record<LeadSource, { badge: string; footer: string }> = {
   contact_form: {
@@ -117,9 +118,20 @@ export async function handleLeadRequest(
 
   const name = payload?.lead?.name?.trim() || '';
   const email = payload?.lead?.email?.trim().toLowerCase() || '';
+  const replyTo = payload?.replyTo?.trim().toLowerCase() || '';
   const company = payload?.lead?.company?.trim() || '';
   const phone = payload?.lead?.phone?.trim() || '';
   const source: LeadSource = payload?.source || defaultSource;
+
+  if (IGNORED_INTERNAL_EMAILS.has(email) || IGNORED_INTERNAL_EMAILS.has(replyTo)) {
+    return new Response(
+      JSON.stringify({ ok: true, skipped: 'internal_email', deliveredVia: [] }),
+      {
+        status: 200,
+        headers: jsonHeaders,
+      }
+    );
+  }
 
   if (!name || !email || !EMAIL_REGEX.test(email)) {
     return new Response(JSON.stringify({ ok: false, error: 'missing_required_fields' }), {

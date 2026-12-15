@@ -4,7 +4,7 @@
  */
 
 import { Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Header } from './components/Header';
@@ -31,14 +31,18 @@ import { BondedIndustrialZonePage } from './pages/BondedIndustrialZonePage';
 import { SellLandToDeveloperPage } from './pages/SellLandToDeveloperPage';
 import { CorridorHubPage } from './pages/CorridorHubPage';
 import { OfficeSimulatorPage } from './pages/OfficeSimulatorPage';
+import { PaulistaPresentationPage } from './pages/PaulistaPresentationPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export function ServerAppRoutes() {
+  const { pathname } = useLocation();
+  const isStandalonePresentation = pathname.startsWith('/estudos/');
+
   return (
     <LanguageProvider>
       <ScrollToTop />
       <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-[#0a1d37] selection:text-white flex flex-col justify-between">
-        <Header />
+        {!isStandalonePresentation && <Header />}
         <main className="flex-grow">
           <Suspense fallback={<div className="min-h-screen bg-white" />}>
             <Routes>
@@ -133,12 +137,15 @@ export function ServerAppRoutes() {
               {/* Contact Page */}
               <Route path="/contato" element={<ContactPage />} />
 
+              {/* Unlisted Client Presentations (noindex, standalone chrome) */}
+              <Route path="/estudos/paulista-2000m2" element={<PaulistaPresentationPage />} />
+
               {/* Proper 404 Page to prevent Soft-404 and duplicate indexing errors */}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </main>
-        <Footer />
+        {!isStandalonePresentation && <Footer />}
       </div>
     </LanguageProvider>
   );

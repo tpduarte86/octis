@@ -1,4 +1,4 @@
-import { captureEvent } from './posthog';
+import { captureEvent, isAnalyticsDisabledHost } from './posthog';
 
 export const GA_MEASUREMENT_ID = 'G-YP4FJP88RB';
 
@@ -10,7 +10,7 @@ declare global {
 }
 
 function getGtag(): ((...args: unknown[]) => void) | null {
-  if (typeof window === 'undefined') return null;
+  if (isAnalyticsDisabledHost()) return null;
   if (typeof window.gtag === 'function') return window.gtag;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
@@ -52,6 +52,7 @@ export function trackLeadEvent({
   assetType,
   deliveryChannel,
 }: LeadTrackingParams): void {
+  if (isAnalyticsDisabledHost() || deliveryChannel === 'ignored_internal') return;
   const resolvedPath =
     pagePath || (typeof window !== 'undefined' ? window.location.pathname : '/');
   const pageTitle = typeof document !== 'undefined' ? document.title : '';
@@ -86,6 +87,7 @@ export function trackLeadEvent({
  * has updated `document.title`, using beacon transport for mobile reliability.
  */
 export function trackGaPageView(pageLocation: string, pagePath: string): void {
+  if (isAnalyticsDisabledHost()) return;
   const gtag = getGtag();
   if (!gtag) return;
 
