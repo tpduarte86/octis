@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { ImplantationStackingPlan } from '../components/ImplantationStackingPlan';
+import { PaulistaAssetsMap } from '../components/PaulistaAssetsMap';
 import {
   PAULISTA_PRESENTATION_BUILDINGS,
   PAULISTA_STUDY_META,
@@ -209,6 +210,7 @@ interface BuildingDossierCardProps {
   building: PresentationBuilding;
   isShortlisted: boolean;
   onToggleShortlist: (slug: string) => void;
+  onShowOnMap: (slug: string) => void;
   onOpenLightbox: (state: LightboxState) => void;
 }
 
@@ -216,6 +218,7 @@ function BuildingDossierCard({
   building,
   isShortlisted,
   onToggleShortlist,
+  onShowOnMap,
   onOpenLightbox,
 }: BuildingDossierCardProps) {
   const hasRealFloorplans = building.floorplans.length > 0;
@@ -338,6 +341,15 @@ function BuildingDossierCard({
                 Incluir na Shortlist
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onShowOnMap(building.slug)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium text-slate-700 border border-slate-200 hover:border-[#0a1d37] hover:text-[#0a1d37] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <MapPin className="w-3.5 h-3.5" />
+            Ver no mapa
           </button>
 
           <a
@@ -696,6 +708,7 @@ export function PaulistaPresentationPage() {
   const [sortKey, setSortKey] = useState<SortKey>('index');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [shortlist, setShortlist] = useState<string[]>([]);
+  const [focusedMapSlug, setFocusedMapSlug] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   const toggleShortlist = useCallback((slug: string) => {
@@ -849,6 +862,14 @@ export function PaulistaPresentationPage() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  const handleShowOnMap = useCallback(
+    (slug: string) => {
+      setFocusedMapSlug(slug);
+      scrollToSection('mapa-ativos');
+    },
+    [scrollToSection]
+  );
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans">
       <SEOHead
@@ -890,6 +911,13 @@ export function PaulistaPresentationPage() {
               className="hover:text-[#0a1d37] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Quadro comparativo
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('mapa-ativos')}
+              className="hover:text-[#0a1d37] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Mapa dos ativos
             </button>
             <button
               type="button"
@@ -1299,13 +1327,45 @@ export function PaulistaPresentationPage() {
         </div>
       </section>
 
+      {/* Interactive Assets Map (Leaflet + OpenStreetMap · Free, Zero API Key) */}
+      <section id="mapa-ativos" className="scroll-mt-20 border-b border-slate-200 bg-white print:hidden">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium text-slate-500">
+                02. Localização estratégica no eixo Paulista
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0a1d37] mt-1">
+                Mapa interativo dos ativos
+              </h2>
+              <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
+                Visualize a distribuição dos {filteredBuildings.length} edifícios em relação à
+                Avenida Paulista, Jardins, Consolação, Bela Vista e estações de metrô.
+              </p>
+            </div>
+            <p className="text-xs text-slate-500">
+              Clique em um pino numerado ou na lista ao lado para inspecionar o edifício.
+            </p>
+          </div>
+
+          <PaulistaAssetsMap
+            buildings={filteredBuildings}
+            shortlist={shortlist}
+            focusedSlug={focusedMapSlug}
+            onSelectSlug={setFocusedMapSlug}
+            onToggleShortlist={toggleShortlist}
+            onJumpToCard={(slug) => scrollToSection(`imovel-${slug}`)}
+          />
+        </div>
+      </section>
+
       {/* Building Dossiers (Photos + Floorplans + Stacking Plans) */}
       <section id="fichas-imoveis" className="bg-[#f8fafc] py-12 sm:py-16 print:bg-white print:py-0">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-8 print:px-0">
           <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 print:hidden">
             <div>
               <p className="text-xs font-medium text-slate-500">
-                02. Fichas individuais com fotografias, plantas e implantação
+                03. Fichas individuais com fotografias, plantas e implantação
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#0a1d37] mt-1">
                 Análise detalhada por edifício
@@ -1343,6 +1403,7 @@ export function PaulistaPresentationPage() {
                   building={building}
                   isShortlisted={shortlist.includes(building.slug)}
                   onToggleShortlist={toggleShortlist}
+                  onShowOnMap={handleShowOnMap}
                   onOpenLightbox={setLightbox}
                 />
               ))}

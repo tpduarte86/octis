@@ -35,6 +35,10 @@ export interface PresentationBuilding {
   street: string;
   number: string;
   neighborhood: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
   buildingClass: PresentationBuildingClass;
   availableAreaM2: number;
   vacantAreaM2: number;
@@ -93,6 +97,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua da Consolação',
     number: '1601',
     neighborhood: 'Consolação',
+    coordinates: { lat: -23.551358, lng: -46.655526 },
     buildingClass: 'AAA',
     availableAreaM2: 1958,
     vacantAreaM2: 1958,
@@ -169,6 +174,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Pamplona',
     number: '793',
     neighborhood: 'Jardim Paulista',
+    coordinates: { lat: -23.564896, lng: -46.65482 },
     buildingClass: 'A',
     availableAreaM2: 5626,
     vacantAreaM2: 5626,
@@ -261,6 +267,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Avenida Paulista',
     number: '2300',
     neighborhood: 'Consolação',
+    coordinates: { lat: -23.556797, lng: -46.66124 },
     buildingClass: 'A',
     availableAreaM2: 2416,
     vacantAreaM2: 2416,
@@ -334,6 +341,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Avenida Paulista',
     number: '1650',
     neighborhood: 'Bela Vista',
+    coordinates: { lat: -23.56085, lng: -46.65635 },
     buildingClass: 'A',
     availableAreaM2: 5543,
     vacantAreaM2: 5543,
@@ -406,6 +414,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Bela Cintra',
     number: '986',
     neighborhood: 'Consolação',
+    coordinates: { lat: -23.55606, lng: -46.66062 },
     buildingClass: 'A',
     availableAreaM2: 3621,
     vacantAreaM2: 2769,
@@ -481,6 +490,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Alameda Franca',
     number: '303/313',
     neighborhood: 'Jardim Paulista',
+    coordinates: { lat: -23.566697, lng: -46.658015 },
     buildingClass: 'A',
     availableAreaM2: 6064,
     vacantAreaM2: 6064,
@@ -543,6 +553,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Avenida Brigadeiro Luís Antônio',
     number: '1813',
     neighborhood: 'Bela Vista',
+    coordinates: { lat: -23.56414, lng: -46.64636 },
     buildingClass: 'A',
     availableAreaM2: 10243,
     vacantAreaM2: 10243,
@@ -599,6 +610,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Avenida Brigadeiro Luís Antônio',
     number: '1827',
     neighborhood: 'Bela Vista',
+    coordinates: { lat: -23.56445, lng: -46.64658 },
     buildingClass: 'A',
     availableAreaM2: 14804,
     vacantAreaM2: 14804,
@@ -655,6 +667,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Bela Cintra',
     number: '445',
     neighborhood: 'Consolação',
+    coordinates: { lat: -23.553081, lng: -46.656834 },
     buildingClass: 'B',
     availableAreaM2: 3961,
     vacantAreaM2: 3961,
@@ -735,6 +748,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Bela Cintra',
     number: '24',
     neighborhood: 'Consolação',
+    coordinates: { lat: -23.550757, lng: -46.653413 },
     buildingClass: 'B',
     availableAreaM2: 4295,
     vacantAreaM2: 4295,
@@ -791,6 +805,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Bela Cintra',
     number: '151',
     neighborhood: 'Consolação',
+    coordinates: { lat: -23.551712, lng: -46.654348 },
     buildingClass: 'B',
     availableAreaM2: 4089,
     vacantAreaM2: 4089,
@@ -872,6 +887,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Treze de Maio',
     number: '1266',
     neighborhood: 'Bela Vista',
+    coordinates: { lat: -23.564376, lng: -46.645542 },
     buildingClass: 'B',
     availableAreaM2: 8268,
     vacantAreaM2: 8268,
@@ -926,6 +942,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Treze de Maio',
     number: '1633',
     neighborhood: 'Bela Vista',
+    coordinates: { lat: -23.56743, lng: -46.644147 },
     buildingClass: 'BB',
     availableAreaM2: 4872,
     vacantAreaM2: 2913,
@@ -979,6 +996,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     street: 'Rua Haddock Lobo',
     number: '347',
     neighborhood: 'Consolação / Cerqueira César',
+    coordinates: { lat: -23.556578, lng: -46.65999 },
     buildingClass: 'BB',
     availableAreaM2: 2066,
     vacantAreaM2: 2066,
