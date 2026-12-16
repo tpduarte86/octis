@@ -12,11 +12,13 @@ function formatInt(value: number): string {
 interface ImplantationStackingPlanProps {
   buildingName: string;
   plan: ImplantationPlan;
+  baselineFloorplateM2?: number;
 }
 
 export function ImplantationStackingPlan({
   buildingName,
   plan,
+  baselineFloorplateM2,
 }: ImplantationStackingPlanProps) {
   const [activeScenarioIdx, setActiveScenarioIdx] = useState(0);
   const scenario = plan.scenarios[activeScenarioIdx] ?? plan.scenarios[0];
@@ -41,6 +43,21 @@ export function ImplantationStackingPlan({
 
   const floorCount = scenario.floors.length;
   const avgPerFloor = floorCount > 0 ? Math.round(totalAreaM2 / floorCount) : 0;
+
+  const scenarioFloorplateM2 = useMemo(() => {
+    if (scenario.floors.length === 0) return 0;
+    return Math.max(...scenario.floors.map((f) => f.floorplateM2 ?? f.areaM2));
+  }, [scenario.floors]);
+
+  const effectiveBaselineM2 = Math.max(
+    baselineFloorplateM2 ?? scenarioFloorplateM2,
+    scenarioFloorplateM2,
+    1
+  );
+
+  const relativeToBaselinePct = Math.round(
+    (scenarioFloorplateM2 / effectiveBaselineM2) * 100
+  );
 
   const hasPartialFloors = useMemo(
     () =>
@@ -76,8 +93,9 @@ export function ImplantationStackingPlan({
             <span className="text-slate-600 font-medium">{scenario.contiguityLabel}</span>
           </div>
           <p className="text-[11px] print:text-[9.5px] text-slate-500 mt-1 print:mt-0.5">
-            Distribuição vertical proposta no edifício {buildingName} ({plan.totalBuildingFloors}{' '}
-            pavimentos).
+            Distribuição vertical no edifício {buildingName} ({plan.totalBuildingFloors} pavimentos)
+            · Largura em escala proporcional à maior laje do estudo ({formatInt(effectiveBaselineM2)}{' '}
+            m² = 100%).
           </p>
         </div>
 
@@ -107,9 +125,17 @@ export function ImplantationStackingPlan({
         {/* Left: Vertical Stacking Elevation */}
         <div className="lg:col-span-7 print:col-span-7 bg-white border border-slate-200 p-4 sm:p-5 print:p-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3 print:mb-1.5 text-[11px] print:text-[9px] text-slate-500">
-            <span className="font-medium text-[#0a1d37]">
-              Corte esquemático da torre ({plan.totalBuildingFloors}º ao 1º andar)
-            </span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span className="font-medium text-[#0a1d37]">
+                Corte em escala ({plan.totalBuildingFloors}º ao 1º andar)
+              </span>
+              <span className="text-slate-300" aria-hidden="true">
+                ·
+              </span>
+              <span className="font-mono tabular-nums text-slate-600">
+                Laje {formatInt(scenarioFloorplateM2)} m² ({relativeToBaselinePct}% do baseline)
+              </span>
+            </div>
             <div className="flex flex-wrap items-center gap-3 print:gap-2">
               <span className="inline-flex items-center gap-1.5 print:gap-1">
                 <span className="w-2.5 h-2.5 print:w-2 print:h-2 bg-[#0a1d37] inline-block" />
@@ -128,92 +154,181 @@ export function ImplantationStackingPlan({
             </div>
           </div>
 
-          {/* Tower Stack */}
+          {/* Tower Stack with Proportional Reference Grid */}
           <div
-            className="space-y-[3px] print:space-y-[1.5px]"
+            className="relative"
             role="img"
-            aria-label={`Mapa de implantação por andar do edifício ${buildingName}: ${scenario.summaryLine}`}
+            aria-label={`Mapa de implantação por andar do edifício ${buildingName}: ${scenario.summaryLine}, em escala proporcional ao baseline de ${formatInt(
+              effectiveBaselineM2
+            )} m²`}
           >
-            {allTowerFloorsDesc.map((fl) => {
-              const entry = floorLookup[fl];
-              const isAllocated = Boolean(entry);
-              const isPartial =
-                Boolean(entry?.floorplateM2) &&
-                entry !== undefined &&
-                entry.areaM2 < (entry.floorplateM2 ?? entry.areaM2) * 0.96;
-              const widthPct =
-                entry && entry.floorplateM2
-                  ? Math.max(20, Math.min(100, Math.round((entry.areaM2 / entry.floorplateM2) * 100)))
-                  : 100;
+            {/* Vertical Scale Gridlines aligned to the track */}
+            <div
+              className="pointer-events-none absolute top-0 bottom-5 print:bottom-4 left-[2.875rem] print:left-[2.125rem] right-0"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-y-0 left-1/4 border-l border-dashed border-slate-200/90" />
+              <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-slate-200/90" />
+              <div className="absolute inset-y-0 left-3/4 border-l border-dashed border-slate-200/90" />
+              <div className="absolute inset-y-0 right-0 border-l border-dashed border-slate-300/90" />
+            </div>
 
-              const showFloorLabel =
-                isAllocated ||
-                fl === plan.totalBuildingFloors ||
-                fl === 1 ||
-                fl % 5 === 0;
+            <div className="space-y-[3px] print:space-y-[1.5px] relative z-10">
+              {allTowerFloorsDesc.map((fl) => {
+                const entry = floorLookup[fl];
+                const isAllocated = Boolean(entry);
+                const slabFloorplateM2 = entry?.floorplateM2 ?? scenarioFloorplateM2;
+                const towerWidthPct = Math.min(
+                  100,
+                  Math.max(4, (slabFloorplateM2 / effectiveBaselineM2) * 100)
+                );
+                const isPartial =
+                  Boolean(entry?.floorplateM2) &&
+                  entry !== undefined &&
+                  entry.areaM2 < (entry.floorplateM2 ?? entry.areaM2) * 0.96;
 
-              return (
-                <div key={fl} className="flex items-center gap-2.5 print:gap-1.5">
-                  {/* Floor Number */}
-                  <span
-                    className={`w-9 print:w-7 text-right font-mono tabular-nums shrink-0 leading-none ${
-                      isAllocated
-                        ? 'text-[11px] print:text-[9px] font-bold text-[#0a1d37]'
-                        : showFloorLabel
-                          ? 'text-[10px] print:text-[8px] text-slate-400'
-                          : 'text-[10px] print:text-[8px] text-transparent select-none'
-                    }`}
-                  >
-                    {fl}º
-                  </span>
+                const occupiedInsideSlabPct =
+                  entry && slabFloorplateM2 > 0
+                    ? Math.min(100, Math.max(8, (entry.areaM2 / slabFloorplateM2) * 100))
+                    : 100;
 
-                  {/* Architectural Floor Slab */}
-                  <div
-                    className={`flex-1 relative overflow-hidden border transition-colors ${
-                      isAllocated
-                        ? 'h-6 print:h-[15px] border-[#0a1d37]/25 bg-slate-100'
-                        : isTallTower
-                          ? 'h-2 print:h-[4px] border-slate-200/80 bg-slate-100/80'
-                          : 'h-2.5 print:h-[5px] border-slate-200/80 bg-slate-100/80'
-                    }`}
-                  >
-                    {entry && (
+                const allocatedBaselinePct = entry
+                  ? (entry.areaM2 / effectiveBaselineM2) * 100
+                  : 0;
+                const fitsAreaInsideBar = allocatedBaselinePct >= 26;
+                const fitsNoteInsideBar = allocatedBaselinePct >= 52 && !isPartial;
+
+                const showFloorLabel =
+                  isAllocated ||
+                  fl === plan.totalBuildingFloors ||
+                  fl === 1 ||
+                  fl % 5 === 0;
+
+                return (
+                  <div key={fl} className="flex items-center gap-2.5 print:gap-1.5">
+                    {/* Floor Number */}
+                    <span
+                      className={`w-9 print:w-7 text-right font-mono tabular-nums shrink-0 leading-none ${
+                        isAllocated
+                          ? 'text-[11px] print:text-[9px] font-bold text-[#0a1d37]'
+                          : showFloorLabel
+                            ? 'text-[10px] print:text-[8px] text-slate-400'
+                            : 'text-[10px] print:text-[8px] text-transparent select-none'
+                      }`}
+                    >
+                      {fl}º
+                    </span>
+
+                    {/* Full-Width Baseline Track */}
+                    <div className="flex-1 flex items-center min-w-0">
+                      {/* Proportional Architectural Floor Slab */}
                       <div
-                        className={`h-full flex items-center justify-between px-2.5 print:px-1.5 ${
-                          isPartial
-                            ? 'bg-[#c59b27] text-[#0a1d37]'
-                            : 'bg-[#0a1d37] text-white'
+                        className={`relative overflow-hidden border shrink-0 transition-all ${
+                          isAllocated
+                            ? 'h-6 print:h-[15px] border-[#0a1d37]/30 bg-slate-100'
+                            : isTallTower
+                              ? 'h-2 print:h-[4px] border-slate-200 bg-slate-100/90'
+                              : 'h-2.5 print:h-[5px] border-slate-200 bg-slate-100/90'
                         }`}
-                        style={{ width: `${widthPct}%` }}
+                        style={{ width: `${towerWidthPct.toFixed(2)}%` }}
                       >
-                        <span className="font-mono tabular-nums text-[11px] print:text-[8.5px] font-bold whitespace-nowrap leading-none">
-                          {formatInt(entry.areaM2)} m²
-                        </span>
-                        {!isPartial && entry.note && (
-                          <span className="hidden sm:inline print:inline text-[10px] print:text-[8px] opacity-80 truncate ml-2">
-                            {entry.note}
+                        {entry && (
+                          <div
+                            className={`h-full flex items-center justify-between ${
+                              fitsAreaInsideBar ? 'px-2 print:px-1.5' : 'px-0'
+                            } ${
+                              isPartial
+                                ? 'bg-[#c59b27] text-[#0a1d37]'
+                                : 'bg-[#0a1d37] text-white'
+                            }`}
+                            style={{ width: `${occupiedInsideSlabPct.toFixed(2)}%` }}
+                          >
+                            {fitsAreaInsideBar && (
+                              <span className="font-mono tabular-nums text-[11px] print:text-[8.5px] font-bold whitespace-nowrap leading-none">
+                                {formatInt(entry.areaM2)} m²
+                              </span>
+                            )}
+                            {fitsNoteInsideBar && entry.note && (
+                              <span className="hidden sm:inline print:inline text-[10px] print:text-[8px] opacity-80 truncate ml-2">
+                                {entry.note}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Remaining floorplate label inside wide partial slabs (e.g. Sao Luis Gonzaga) */}
+                        {entry && isPartial && towerWidthPct >= 55 && (
+                          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] print:text-[8px] font-mono text-slate-600 whitespace-nowrap">
+                            {!fitsAreaInsideBar ? `${formatInt(entry.areaM2)} m² · ` : ''}
+                            {Math.round((entry.areaM2 / slabFloorplateM2) * 100)}% da laje
                           </span>
                         )}
                       </div>
-                    )}
 
-                    {/* Remaining floorplate label for partial floors */}
-                    {entry && isPartial && entry.floorplateM2 && (
-                      <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] print:text-[8px] font-mono text-slate-500 hidden sm:inline print:inline">
-                        {Math.round((entry.areaM2 / entry.floorplateM2) * 100)}% da laje
-                      </span>
-                    )}
+                      {/* Outside Callout Label for Narrow Proportional Towers (zero clipping) */}
+                      {entry && !fitsAreaInsideBar && !(isPartial && towerWidthPct >= 55) && (
+                        <div className="ml-2 print:ml-1.5 flex items-center gap-1.5 min-w-0 leading-none">
+                          <span className="font-mono tabular-nums text-[11px] print:text-[8.5px] font-bold text-[#0a1d37] whitespace-nowrap">
+                            {formatInt(entry.areaM2)} m²
+                          </span>
+                          {isPartial ? (
+                            <span className="text-[10px] print:text-[8px] font-mono text-[#996515] whitespace-nowrap">
+                              ({Math.round((entry.areaM2 / slabFloorplateM2) * 100)}% da laje)
+                            </span>
+                          ) : (
+                            entry.note && (
+                              <span className="hidden sm:inline print:inline text-[10px] print:text-[8px] text-slate-500 truncate">
+                                · {entry.note}
+                              </span>
+                            )
+                          )}
+                        </div>
+                      )}
+
+                      {/* Outside Percentage / Note for Medium Slabs (26%–52%) */}
+                      {entry && fitsAreaInsideBar && isPartial && towerWidthPct < 55 && (
+                        <span className="ml-2 print:ml-1.5 text-[10px] print:text-[8px] font-mono text-[#996515] whitespace-nowrap leading-none">
+                          {Math.round((entry.areaM2 / slabFloorplateM2) * 100)}% da laje
+                        </span>
+                      )}
+
+                      {entry && fitsAreaInsideBar && !fitsNoteInsideBar && !isPartial && entry.note && (
+                        <span className="ml-2 print:ml-1.5 hidden sm:inline print:inline text-[10px] print:text-[8px] text-slate-500 truncate leading-none">
+                          {entry.note}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
 
-            {/* Ground Baseline */}
-            <div className="flex items-center gap-2.5 print:gap-1.5 pt-1 print:pt-0.5">
-              <span className="w-9 print:w-7 text-right font-mono text-[10px] print:text-[8px] font-semibold text-slate-500 shrink-0">
-                Térreo
-              </span>
-              <div className="flex-1 h-[2px] bg-[#0a1d37]" />
+              {/* Ground Baseline */}
+              <div className="flex items-center gap-2.5 print:gap-1.5 pt-1 print:pt-0.5">
+                <span className="w-9 print:w-7 text-right font-mono text-[10px] print:text-[8px] font-semibold text-slate-500 shrink-0">
+                  Térreo
+                </span>
+                <div className="flex-1 h-[2px] bg-[#0a1d37]" />
+              </div>
+
+              {/* Baseline Scale Ruler */}
+              <div className="flex items-center gap-2.5 print:gap-1.5 pt-0.5">
+                <span className="w-9 print:w-7 shrink-0" aria-hidden="true" />
+                <div className="flex-1 relative h-3.5 print:h-3 font-mono tabular-nums text-[9.5px] print:text-[7.5px] text-slate-400">
+                  <span className="absolute left-0 top-0">0</span>
+                  <span className="absolute left-1/4 -translate-x-1/2 top-0">
+                    {formatInt(Math.round(effectiveBaselineM2 * 0.25))}
+                  </span>
+                  <span className="absolute left-1/2 -translate-x-1/2 top-0">
+                    {formatInt(Math.round(effectiveBaselineM2 * 0.5))}
+                  </span>
+                  <span className="absolute left-3/4 -translate-x-1/2 top-0">
+                    {formatInt(Math.round(effectiveBaselineM2 * 0.75))}
+                  </span>
+                  <span className="absolute right-0 top-0 font-semibold text-[#0a1d37]">
+                    {formatInt(effectiveBaselineM2)} m²
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 

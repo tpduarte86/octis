@@ -20,6 +20,10 @@ import { SEOHead } from '../components/SEOHead';
 import { ImplantationStackingPlan } from '../components/ImplantationStackingPlan';
 import { PaulistaAssetsMap } from '../components/PaulistaAssetsMap';
 import {
+  PAULISTA_STUDY_SESSION_KEY,
+  StudyPinGate,
+} from '../components/StudyPinGate';
+import {
   PAULISTA_PRESENTATION_BUILDINGS,
   PAULISTA_STUDY_META,
   type PresentationBuilding,
@@ -208,6 +212,7 @@ function SchematicFloorplate({ building }: { building: PresentationBuilding }) {
 interface BuildingDossierCardProps {
   key?: string | number;
   building: PresentationBuilding;
+  stackingBaselineM2: number;
   isShortlisted: boolean;
   onToggleShortlist: (slug: string) => void;
   onShowOnMap: (slug: string) => void;
@@ -216,6 +221,7 @@ interface BuildingDossierCardProps {
 
 function BuildingDossierCard({
   building,
+  stackingBaselineM2,
   isShortlisted,
   onToggleShortlist,
   onShowOnMap,
@@ -693,6 +699,7 @@ function BuildingDossierCard({
         <ImplantationStackingPlan
           buildingName={building.name}
           plan={building.implantationPlan}
+          baselineFloorplateM2={stackingBaselineM2}
         />
       )}
     </article>
@@ -700,6 +707,7 @@ function BuildingDossierCard({
 }
 
 export function PaulistaPresentationPage() {
+  const [isUnlocked, setIsUnlocked] = useState(false);
   const [classFilter, setClassFilter] = useState<ClassFilter>('ALL');
   const [onlyWithFloorplan, setOnlyWithFloorplan] = useState(false);
   const [onlyWithImplantation, setOnlyWithImplantation] = useState(false);
@@ -710,6 +718,17 @@ export function PaulistaPresentationPage() {
   const [shortlist, setShortlist] = useState<string[]>([]);
   const [focusedMapSlug, setFocusedMapSlug] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  // Restore unlocked session on the client without leaking data during SSG prerender
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(PAULISTA_STUDY_SESSION_KEY) === '1') {
+        setIsUnlocked(true);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   const toggleShortlist = useCallback((slug: string) => {
     setShortlist((prev) =>
@@ -785,12 +804,20 @@ export function PaulistaPresentationPage() {
     const maxArea = Math.max(
       ...PAULISTA_PRESENTATION_BUILDINGS.map((b) => b.availableAreaM2)
     );
+    const maxStackingFloorplateM2 = Math.max(
+      ...PAULISTA_PRESENTATION_BUILDINGS.flatMap((b) =>
+        (b.implantationPlan?.scenarios ?? []).flatMap((sc) =>
+          sc.floors.map((fl) => fl.floorplateM2 ?? fl.areaM2)
+        )
+      )
+    );
     return {
       totalAvailable,
       totalPhotos,
       buildingsWithFloorplans,
       buildingsWithImplantation,
       maxArea,
+      maxStackingFloorplateM2,
     };
   }, []);
 
@@ -869,6 +896,22 @@ export function PaulistaPresentationPage() {
     },
     [scrollToSection]
   );
+
+  if (!isUnlocked) {
+    return (
+      <>
+        <SEOHead
+          titlePt="Acesso Restrito · Estudo Região Paulista | Octis Real Estate"
+          titleEn="Restricted Study · Paulista District | Octis Real Estate"
+          descriptionPt="Apresentação confidencial de imóveis corporativos preparada pela Octis Real Estate."
+          descriptionEn="Confidential corporate real estate market study prepared by Octis Real Estate."
+          path={PAULISTA_STUDY_META.route}
+          noindex={true}
+        />
+        <StudyPinGate onUnlock={() => setIsUnlocked(true)} />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans">
@@ -1401,6 +1444,7 @@ export function PaulistaPresentationPage() {
                 <BuildingDossierCard
                   key={building.slug}
                   building={building}
+                  stackingBaselineM2={summaryStats.maxStackingFloorplateM2}
                   isShortlisted={shortlist.includes(building.slug)}
                   onToggleShortlist={toggleShortlist}
                   onShowOnMap={handleShowOnMap}
