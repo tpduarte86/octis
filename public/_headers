@@ -1,0 +1,15 @@
+# Force immediate revalidation on private client study pages so deploys reflect right away on octis.com.br
+/estudos/*
+  Cache-Control: no-cache, no-store, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
+# Revalidate HTML documents on custom domain so new JS/CSS bundles load immediately after deploy
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Long-term immutable cache for fingerprinted Vite assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
