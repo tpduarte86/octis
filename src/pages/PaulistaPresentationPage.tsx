@@ -36,6 +36,7 @@ type SortKey =
   | 'index'
   | 'name'
   | 'buildingClass'
+  | 'standardFloorplateM2'
   | 'availableAreaM2'
   | 'vacancyRatePct'
   | 'askingRentM2'
@@ -741,7 +742,9 @@ export function PaulistaPresentationPage() {
       setSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'));
     } else {
       setSortKey(key);
-      setSortDir(key === 'availableAreaM2' ? 'desc' : 'asc');
+      setSortDir(
+        key === 'availableAreaM2' || key === 'standardFloorplateM2' ? 'desc' : 'asc'
+      );
     }
   };
 
@@ -801,8 +804,8 @@ export function PaulistaPresentationPage() {
     const buildingsWithImplantation = PAULISTA_PRESENTATION_BUILDINGS.filter(
       (b) => Boolean(b.implantationPlan)
     ).length;
-    const maxArea = Math.max(
-      ...PAULISTA_PRESENTATION_BUILDINGS.map((b) => b.availableAreaM2)
+    const maxFloorplateM2 = Math.max(
+      ...PAULISTA_PRESENTATION_BUILDINGS.map((b) => b.standardFloorplateM2)
     );
     const maxStackingFloorplateM2 = Math.max(
       ...PAULISTA_PRESENTATION_BUILDINGS.flatMap((b) =>
@@ -816,7 +819,7 @@ export function PaulistaPresentationPage() {
       totalPhotos,
       buildingsWithFloorplans,
       buildingsWithImplantation,
-      maxArea,
+      maxFloorplateM2,
       maxStackingFloorplateM2,
     };
   }, []);
@@ -846,6 +849,9 @@ export function PaulistaPresentationPage() {
           break;
         case 'buildingClass':
           cmp = CLASS_ORDER[a.buildingClass] - CLASS_ORDER[b.buildingClass];
+          break;
+        case 'standardFloorplateM2':
+          cmp = a.standardFloorplateM2 - b.standardFloorplateM2;
           break;
         case 'availableAreaM2':
           cmp = a.availableAreaM2 - b.availableAreaM2;
@@ -1173,7 +1179,7 @@ export function PaulistaPresentationPage() {
 
           {/* Data Table */}
           <div className="border border-slate-200 overflow-x-auto print:overflow-visible">
-            <table className="w-full text-left border-collapse min-w-[980px] print:min-w-0">
+            <table className="w-full text-left border-collapse min-w-[1060px] print:min-w-0">
               <thead>
                 <tr className="bg-[#f8fafc] border-b border-slate-200 text-[11px] print:text-[8.5px] font-semibold text-slate-600">
                   <th className="py-3 pl-4 pr-2 w-10 print:hidden" aria-label="Shortlist" />
@@ -1194,6 +1200,16 @@ export function PaulistaPresentationPage() {
                       className="inline-flex items-center gap-1 hover:text-[#0a1d37] cursor-pointer"
                     >
                       Classe
+                      <ArrowUpDown className="w-3 h-3 print:hidden" />
+                    </button>
+                  </th>
+                  <th className="py-3 px-3 print:py-1.5 print:px-1.5 text-right">
+                    <button
+                      type="button"
+                      onClick={() => handleSort('standardFloorplateM2')}
+                      className="inline-flex items-center gap-1 hover:text-[#0a1d37] cursor-pointer ml-auto whitespace-nowrap"
+                    >
+                      Laje padrão (m²)
                       <ArrowUpDown className="w-3 h-3 print:hidden" />
                     </button>
                   </th>
@@ -1245,16 +1261,16 @@ export function PaulistaPresentationPage() {
               <tbody className="divide-y divide-slate-200 text-xs print:text-[9px]">
                 {filteredBuildings.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="py-10 text-center text-slate-500">
+                    <td colSpan={11} className="py-10 text-center text-slate-500">
                       Nenhum imóvel encontrado com os filtros aplicados.
                     </td>
                   </tr>
                 ) : (
                   filteredBuildings.map((b) => {
                     const selected = shortlist.includes(b.slug);
-                    const widthPct = Math.max(
-                      8,
-                      Math.round((b.availableAreaM2 / summaryStats.maxArea) * 100)
+                    const floorplateWidthPct = Math.max(
+                      6,
+                      Math.round((b.standardFloorplateM2 / summaryStats.maxFloorplateM2) * 100)
                     );
                     return (
                       <tr
@@ -1316,14 +1332,17 @@ export function PaulistaPresentationPage() {
                         </td>
                         <td className="py-3.5 px-3 print:py-1.5 print:px-1.5 text-right">
                           <div className="font-mono tabular-nums font-semibold text-[#0a1d37]">
-                            {formatInt(b.availableAreaM2)}
+                            {formatInt(b.standardFloorplateM2)}
                           </div>
-                          <div className="mt-1 h-1 w-20 ml-auto bg-slate-100 overflow-hidden print:hidden">
+                          <div className="mt-1 h-1.5 print:h-1 w-20 print:w-12 ml-auto bg-slate-100 overflow-hidden">
                             <div
-                              className="h-full bg-[#0a1d37]/70"
-                              style={{ width: `${widthPct}%` }}
+                              className="h-full bg-[#0a1d37]/75"
+                              style={{ width: `${floorplateWidthPct}%` }}
                             />
                           </div>
+                        </td>
+                        <td className="py-3.5 px-3 print:py-1.5 print:px-1.5 text-right font-mono tabular-nums font-semibold text-[#0a1d37]">
+                          {formatInt(b.availableAreaM2)}
                         </td>
                         <td className="py-3.5 px-3 print:hidden text-right font-mono tabular-nums text-slate-600">
                           {formatInt(b.vacantAreaM2)}

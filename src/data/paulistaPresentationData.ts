@@ -51,6 +51,7 @@ export interface PresentationBuilding {
   totalNote?: string;
   // Architectural & technical context
   floors: string;
+  standardFloorplateM2: number;
   typicalFloorplate: string;
   divisibility: string;
   deliveryOrRetrofit: string;
@@ -108,6 +109,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     iptuM2: 13.97,
     totalM2: 206.03,
     floors: '21 pavimentos',
+    standardFloorplateM2: 1957,
     typicalFloorplate: '1.876 m² (torre) a 3.751 m² (embasamento)',
     divisibility: 'Laje única contínua ou módulos amplos',
     deliveryOrRetrofit: 'Entrega 2022',
@@ -185,6 +187,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     iptuM2: 11.0,
     totalM2: 217.0,
     floors: '16 pavimentos',
+    standardFloorplateM2: 700,
     typicalFloorplate: '456 m² a 742 m² por andar',
     divisibility: '1 conjunto por andar (ocupação multiandar contígua)',
     deliveryOrRetrofit: 'Entrega 2025',
@@ -226,21 +229,20 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     },
     implantationPlan: {
       totalBuildingFloors: 16,
-      shortLabel: '2º ao 5º (700 m²) ou 5º ao 9º (500 m²)',
+      shortLabel: '3º ao 5º (2.100 m²) ou 5º ao 9º (500 m²)',
       scenarios: [
         {
-          id: 'band-2-5',
-          label: '2º ao 5º andar (700 m²/andar)',
-          summaryLine: '2º ao 5º andar · 4 andares de 700 m² (2.800 m²)',
+          id: 'band-3-5',
+          label: '3º ao 5º andar (2.100 m²)',
+          summaryLine: '3º ao 5º andar · 3 andares de 700 m² (2.100 m²)',
           contiguityLabel: 'Andares contíguos · Embasamento',
           floors: [
             { floor: 5, areaM2: 700, floorplateM2: 700, note: 'Laje inteira' },
             { floor: 4, areaM2: 700, floorplateM2: 700, note: 'Laje inteira' },
             { floor: 3, areaM2: 700, floorplateM2: 700, note: 'Laje inteira' },
-            { floor: 2, areaM2: 700, floorplateM2: 700, note: 'Laje inteira' },
           ],
           footnote:
-            'Faixa de lajes maiores (700 m² por andar): 3 andares já somam 2.100 m² e o bloco completo do 2º ao 5º totaliza 2.800 m². Também disponível faixa do 5º ao 9º andar com 500 m² cada.',
+            'Faixa de lajes maiores (700 m² por andar): bloco contíguo do 3º ao 5º andar somando exatamente 2.100 m². Também disponível faixa do 5º ao 9º andar com 500 m² cada.',
         },
         {
           id: 'band-5-9',
@@ -255,7 +257,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
             { floor: 5, areaM2: 500, floorplateM2: 500, note: 'Laje inteira' },
           ],
           footnote:
-            'Faixa de pavimentos mais altos (500 m² por andar): 4 andares entregam exatos 2.000 m² e o bloco completo do 5º ao 9º soma 2.500 m². Também disponível faixa do 2º ao 5º andar com 700 m² cada.',
+            'Faixa de pavimentos mais altos (500 m² por andar): 4 andares entregam exatos 2.000 m² e o bloco completo do 5º ao 9º soma 2.500 m². Também disponível faixa do 3º ao 5º andar somando 2.100 m².',
         },
       ],
     },
@@ -279,6 +281,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 162.76,
     totalNote: 'IPTU não discriminado na base (verificar incidência na proposta)',
     floors: '24 pavimentos',
+    standardFloorplateM2: 1973,
     typicalFloorplate: '1.973 m² (84,5 m x 24,6 m)',
     divisibility: 'Até 4 salões autônomos por pavimento (~450 a 500 m²)',
     deliveryOrRetrofit: 'Entrega 2000',
@@ -352,6 +355,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     iptuM2: 15.0,
     totalM2: 182.0,
     floors: '16 pavimentos',
+    standardFloorplateM2: 552,
     typicalFloorplate: '416 m² a 552 m² por andar',
     divisibility: 'Laje open space contínua com opção de múltiplos andares',
     deliveryOrRetrofit: 'Retrofit corporativo · LEED Gold',
@@ -426,6 +430,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 35.68,
     totalNote: 'Valor de aluguel sob consulta; total informado corresponde apenas a Condomínio + IPTU',
     floors: '15 pavimentos',
+    standardFloorplateM2: 852,
     typicalFloorplate: '852 m² por andar',
     divisibility: 'Laje única de 852 m² ou até 4 conjuntos',
     deliveryOrRetrofit: 'Retrofit integral Barzel Properties (2026)',
@@ -502,6 +507,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 219.92,
     totalNote: 'IPTU não discriminado na base (empreendimento em fase inicial de ocupação)',
     floors: '20 pavimentos (uso misto, lajes corporativas do 2º ao 13º)',
+    standardFloorplateM2: 880,
     typicalFloorplate: '786 m² a 970 m² (lajes corporativas duplex)',
     divisibility: 'Módulos corporativos duplex com mezanino e pé-direito duplo',
     deliveryOrRetrofit: 'Projeto Jacobsen Arquitetura + Idea!Zarvos',
@@ -565,6 +571,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 147.32,
     totalNote: 'Condomínio não informado na base (edifício 100% vago / potencial monousuário)',
     floors: '20 pavimentos',
+    standardFloorplateM2: 1200,
     typicalFloorplate: 'Aprox. 1.200 m² por andar',
     divisibility: 'Lajes amplas ou ocupação integral da torre',
     deliveryOrRetrofit: 'Complexo corporativo em reposicionamento',
@@ -622,6 +629,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 147.32,
     totalNote: 'Condomínio não informado na base (edifício 100% vago / potencial monousuário)',
     floors: '21 pavimentos',
+    standardFloorplateM2: 718,
     typicalFloorplate: 'Aprox. 718 m² por andar',
     divisibility: 'Andares inteiros contíguos ou locação de bloco corporativo',
     deliveryOrRetrofit: 'Retrofit / Entrega 2026',
@@ -679,6 +687,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 86.02,
     totalNote: 'Condomínio não informado na base (perfil monousuário / gestão direta)',
     floors: '13 pavimentos',
+    standardFloorplateM2: 284,
     typicalFloorplate: '268 m² a 284 m² por andar',
     divisibility: 'Prédio inteiro monousuário ou conjunto de pavimentos',
     deliveryOrRetrofit: 'Retrofit integral 2015',
@@ -760,6 +769,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 12.11,
     totalNote: 'Aluguel e condomínio sob consulta; total informado corresponde apenas ao IPTU',
     floors: '11 pavimentos',
+    standardFloorplateM2: 390,
     typicalFloorplate: '341 m² a 440 m² por andar',
     divisibility: 'Prédio inteiro (4.295 m²) ou blocos de andares',
     deliveryOrRetrofit: 'Entrega 1992',
@@ -817,6 +827,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 45.98,
     totalNote: 'Condomínio não informado na base (edifício 100% vago / monousuário)',
     floors: '15 pavimentos',
+    standardFloorplateM2: 258,
     typicalFloorplate: '195 m² a 258 m² por andar',
     divisibility: 'Prédio inteiro monousuário ou conjunto de pavimentos',
     deliveryOrRetrofit: 'Entrega 1986',
@@ -899,6 +910,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     totalM2: 16.94,
     totalNote: 'Aluguel e condomínio sob consulta; total informado corresponde apenas ao IPTU',
     floors: '17 pavimentos',
+    standardFloorplateM2: 488,
     typicalFloorplate: '488 m² por andar',
     divisibility: 'Andar inteiro de 488 m² ou módulos (243 vagas totais)',
     deliveryOrRetrofit: 'Modernizado 2014',
@@ -953,6 +965,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     iptuM2: 14.36,
     totalM2: 127.33,
     floors: '14 pavimentos',
+    standardFloorplateM2: 800,
     typicalFloorplate: '681 m² a 925 m² por andar',
     divisibility: 'Laje ampla com núcleo deslocado aos fundos e 3 pilares internos',
     deliveryOrRetrofit: 'Entrega 1994 · Sistemas atualizados',
@@ -1007,6 +1020,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
     iptuM2: 10.0,
     totalM2: 129.0,
     floors: '14 pavimentos',
+    standardFloorplateM2: 500,
     typicalFloorplate: '480 m² a 527 m² por andar',
     divisibility: 'Laje livre divisível em 2 conjuntos (~260 m²)',
     deliveryOrRetrofit: 'Retrofit integral 2022',
