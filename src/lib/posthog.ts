@@ -19,6 +19,7 @@ export const POSTHOG_ORG_ID =
 export const IGNORED_POSTHOG_IDS = [
   '01a28525-f340-7cb6-8d75-8ed39d116ed2',
   '019ef9a5-f17b-7786-aa97-d3b6581551d6',
+  '01a257f6-7e86-7908-ba73-7e340fbf7e90',
 ] as const;
 
 const IGNORED_POSTHOG_ID_SET = new Set<string>(IGNORED_POSTHOG_IDS);
