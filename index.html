@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Tag Manager / Google tag (GTM-MFLVBM43) - disabled on *.run.app preview hosts -->
+    <!-- Google Tag Manager / Google tag (GTM-MFLVBM43) - disabled on *.run.app preview hosts & ignored internal visitors -->
     <script>
       (function () {
         var host = (window.location.hostname || '').toLowerCase();
@@ -14,8 +14,56 @@
           host === 'localhost' ||
           host === '127.0.0.1';
 
-        if (isBlockedHost) {
+        var ignoredPostHogIds = [
+          '01a28525-f340-7cb6-8d75-8ed39d116ed2',
+          '019ef9a5-f17b-7786-aa97-d3b6581551d6',
+        ];
+        var isIgnoredVisitor = false;
+
+        try {
+          if (window.localStorage && window.localStorage.getItem('octis_ignore_analytics') === '1') {
+            isIgnoredVisitor = true;
+          }
+
+          if (!isIgnoredVisitor && typeof document !== 'undefined' && document.cookie) {
+            var decodedCookies = '';
+            try {
+              decodedCookies = decodeURIComponent(document.cookie);
+            } catch (e) {
+              decodedCookies = document.cookie;
+            }
+            for (var i = 0; i < ignoredPostHogIds.length; i++) {
+              if (decodedCookies.indexOf(ignoredPostHogIds[i]) !== -1) {
+                isIgnoredVisitor = true;
+                break;
+              }
+            }
+          }
+
+          if (!isIgnoredVisitor && window.localStorage) {
+            for (var k = 0; k < window.localStorage.length; k++) {
+              var key = window.localStorage.key(k) || '';
+              if (key.indexOf('ph_') === 0 && key.indexOf('_posthog') !== -1) {
+                var val = window.localStorage.getItem(key) || '';
+                for (var j = 0; j < ignoredPostHogIds.length; j++) {
+                  if (val.indexOf(ignoredPostHogIds[j]) !== -1) {
+                    isIgnoredVisitor = true;
+                    break;
+                  }
+                }
+              }
+              if (isIgnoredVisitor) break;
+            }
+          }
+
+          if (isIgnoredVisitor && window.localStorage) {
+            window.localStorage.setItem('octis_ignore_analytics', '1');
+          }
+        } catch (e) {}
+
+        if (isBlockedHost || isIgnoredVisitor) {
           window['ga-disable-G-YP4FJP88RB'] = true;
+          window.__OCTIS_ANALYTICS_BLOCKED__ = true;
           return;
         }
 

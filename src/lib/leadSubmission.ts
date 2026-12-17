@@ -1,3 +1,5 @@
+import { markCurrentVisitorAsIgnored } from './posthog';
+
 export type LeadSource = 'contact_form' | 'building_inquiry' | 'office_simulator';
 
 export interface LeadSubmissionInput {
@@ -102,6 +104,7 @@ export async function submitLead(
     isIgnoredInternalEmail(input.lead?.email) ||
     isIgnoredInternalEmail(input.replyTo)
   ) {
+    markCurrentVisitorAsIgnored();
     return {
       ok: true,
       skipped: true,
