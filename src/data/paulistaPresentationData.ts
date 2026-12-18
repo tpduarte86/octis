@@ -317,6 +317,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
         caption: 'Planta do pavimento tipo (84,5 m x 24,6 m · Salões 1 a 4 · Frente Av. Paulista)',
       },
     ],
+    octisDetailSlug: 'sao-luis-gonzaga',
     implantationPlan: {
       totalBuildingFloors: 24,
       shortLabel: '2º (1.024 m²), 17º e 18º (464 m²)',
@@ -383,6 +384,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'paulista-1650',
     schematicLayout: {
       shape: 'rect',
       modules: 1,
@@ -461,6 +463,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'citadel',
     schematicLayout: {
       shape: 'rect',
       modules: 4,
@@ -551,6 +554,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
         caption: 'Corte arquitetônico longitudinal (pavimentos duplex e subsolos)',
       },
     ],
+    octisDetailSlug: 'franca-303',
   },
   {
     index: 7,
@@ -602,6 +606,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'hassib-mofarrej-torre-a',
     schematicLayout: {
       shape: 'rect',
       modules: 2,
@@ -660,6 +665,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'hassib-mofarrej-torre-b',
     schematicLayout: {
       shape: 'rect',
       modules: 1,
@@ -723,6 +729,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
         caption: 'Planta arquitetônica completa (Térreo, Pavimento Tipo 1/11 e Cobertura)',
       },
     ],
+    octisDetailSlug: 'bela-cintra-445',
     implantationPlan: {
       totalBuildingFloors: 13,
       shortLabel: '9 andares × 284 m² (2.556 m²)',
@@ -800,6 +807,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'ouro-negro',
     schematicLayout: {
       shape: 'rect',
       modules: 1,
@@ -858,6 +866,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'sharp-consorcio',
     schematicLayout: {
       shape: 'rect',
       modules: 1,
@@ -946,6 +955,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
         caption: 'Planta ilustrativa com layout corporativo (estações, diretoria e reuniões)',
       },
     ],
+    octisDetailSlug: 'transatlantico-office-center',
   },
   {
     index: 13,
@@ -1001,6 +1011,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
         caption: 'Planta arquitetônica do 11º andar (escala 1:125 · núcleo posterior e 4 elevadores)',
       },
     ],
+    octisDetailSlug: 'fujitsu',
   },
   {
     index: 14,
@@ -1051,6 +1062,7 @@ export const PAULISTA_PRESENTATION_BUILDINGS: PresentationBuilding[] = [
       },
     ],
     floorplans: [],
+    octisDetailSlug: 'haddock-347',
     schematicLayout: {
       shape: 'rect',
       modules: 2,

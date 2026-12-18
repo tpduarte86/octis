@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
 import type L from 'leaflet';
 import {
@@ -484,7 +485,16 @@ export function PaulistaAssetsMap({
                     <span className="truncate">{selectedBuilding.neighborhood}</span>
                   </div>
                   <h3 className="text-base font-semibold text-[#0a1d37] mt-0.5 leading-snug">
-                    {selectedBuilding.name}
+                    <Link
+                      to={`/edificios/${selectedBuilding.octisDetailSlug || selectedBuilding.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 text-[#0a1d37] hover:underline underline-offset-2 transition-colors"
+                      title={`Abrir página dedicada de ${selectedBuilding.name}`}
+                    >
+                      <span>{selectedBuilding.name}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#996515] shrink-0 transition-colors" />
+                    </Link>
                   </h3>
                   <a
                     href={buildMapsUrl(selectedBuilding)}

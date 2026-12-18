@@ -308,7 +308,16 @@ function BuildingDossierCard({
             )}
           </div>
           <h3 className="text-2xl sm:text-3xl print:text-xl font-semibold text-[#0a1d37] mt-1.5 print:mt-0.5 tracking-tight">
-            {building.name}
+            <Link
+              to={`/edificios/${building.octisDetailSlug || building.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-baseline gap-2 text-[#0a1d37] hover:text-[#122b4f] underline decoration-slate-300/80 hover:decoration-[#0a1d37] print:decoration-[#0a1d37]/50 underline-offset-4 transition-colors"
+              title={`Abrir página dedicada de ${building.name}`}
+            >
+              <span>{building.name}</span>
+              <ExternalLink className="w-4 h-4 print:w-3 print:h-3 text-slate-400 group-hover:text-[#996515] print:text-[#996515] shrink-0 self-center transition-colors" />
+            </Link>
           </h3>
           <a
             href={buildMapsUrl(building)}
@@ -685,9 +694,12 @@ function BuildingDossierCard({
               {building.octisDetailSlug && (
                 <Link
                   to={`/edificios/${building.octisDetailSlug}`}
-                  className="font-medium text-slate-600 hover:text-[#0a1d37] underline underline-offset-4 transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-slate-600 hover:text-[#0a1d37] underline underline-offset-4 transition-colors inline-flex items-center gap-1"
                 >
-                  Ficha completa
+                  <span>Ficha completa</span>
+                  <ExternalLink className="w-3 h-3" />
                 </Link>
               )}
             </div>
@@ -1299,18 +1311,29 @@ export function PaulistaPresentationPage() {
                         </td>
                         <td className="py-3.5 px-3 print:py-1.5 print:px-1.5">
                           <div>
-                            <button
-                              type="button"
-                              onClick={() => scrollToSection(`imovel-${b.slug}`)}
-                              className="text-left group cursor-pointer"
-                            >
-                              <div className="font-semibold text-[#0a1d37] group-hover:underline underline-offset-2">
-                                <span className="font-mono text-slate-400 mr-1.5">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                              <Link
+                                to={`/edificios/${b.octisDetailSlug || b.slug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex items-center gap-1 font-semibold text-[#0a1d37] hover:underline underline-offset-2 print:underline print:decoration-[#0a1d37]/50"
+                                title={`Abrir página dedicada de ${b.name}`}
+                              >
+                                <span className="font-mono text-slate-400 mr-0.5">
                                   {padIndex(b.index)}
                                 </span>
-                                {b.name}
-                              </div>
-                            </button>
+                                <span>{b.name}</span>
+                                <ExternalLink className="w-3 h-3 print:w-2.5 print:h-2.5 text-slate-400 group-hover:text-[#996515] print:text-[#996515] shrink-0 transition-colors" />
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => scrollToSection(`imovel-${b.slug}`)}
+                                className="text-[10.5px] font-medium text-slate-400 hover:text-[#0a1d37] transition-colors cursor-pointer print:hidden"
+                                title={`Ir para a ficha de ${b.name} abaixo`}
+                              >
+                                ver ficha ↓
+                              </button>
+                            </div>
                             <a
                               href={buildMapsUrl(b)}
                               target="_blank"
