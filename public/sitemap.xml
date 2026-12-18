@@ -97,9 +97,21 @@
   <!-- Edifícios Corporativos Selecionados -->
   <url>
     <loc>https://octis.com.br/edificios</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://octis.com.br/edificios/paulista-j-safra-corporate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+  </url>
+  <url>
+    <loc>https://octis.com.br/edificios/franca-303</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://octis.com.br/edificios/alto-das-nacoes</loc>
@@ -1046,5 +1058,19 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
+  </url>
+
+  <!-- Páginas Institucionais & LGPD -->
+  <url>
+    <loc>https://octis.com.br/politica-de-privacidade</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://octis.com.br/termos-de-uso</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
   </url>
 </urlset>

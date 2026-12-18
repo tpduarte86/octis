@@ -32,6 +32,8 @@ import { SellLandToDeveloperPage } from './pages/SellLandToDeveloperPage';
 import { CorridorHubPage } from './pages/CorridorHubPage';
 import { OfficeSimulatorPage } from './pages/OfficeSimulatorPage';
 import { PaulistaPresentationPage } from './pages/PaulistaPresentationPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsOfUsePage } from './pages/TermsOfUsePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export function ServerAppRoutes() {
@@ -136,6 +138,14 @@ export function ServerAppRoutes() {
 
               {/* Contact Page */}
               <Route path="/contato" element={<ContactPage />} />
+
+              {/* Legal & LGPD Pages */}
+              <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
+              <Route path="/privacidade" element={<Navigate to="/politica-de-privacidade" replace />} />
+              <Route path="/privacy-policy" element={<Navigate to="/politica-de-privacidade" replace />} />
+              <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
+              <Route path="/termos" element={<Navigate to="/termos-de-uso" replace />} />
+              <Route path="/terms-of-use" element={<Navigate to="/termos-de-uso" replace />} />
 
               {/* Unlisted Client Presentations (noindex, standalone chrome) */}
               <Route path="/estudos/paulista-2000m2" element={<PaulistaPresentationPage />} />

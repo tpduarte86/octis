@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Mail,
   ArrowUpRight,
@@ -187,7 +187,10 @@ export function Contact() {
               </div>
               <div>
                 <h3 className="text-xs uppercase tracking-wider font-semibold text-gray-500 mb-1">{t.locationLabel}</h3>
-                <p className="text-gray-800 font-light text-sm">{t.locationVal}</p>
+                <p className="text-gray-900 font-medium text-sm">Av. Brigadeiro Faria Lima, 1811, Sala 1119 - São Paulo, SP</p>
+                <p className="text-gray-600 font-light text-xs mt-1">
+                  {t.locationVal} | CNPJ 69.877.239/0001-40 | CRECI nº 56115-J
+                </p>
               </div>
             </div>
 
@@ -367,6 +370,34 @@ export function Contact() {
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {isSubmitting ? (isPt ? 'Enviando...' : 'Sending...') : t.submitBtn}
             </button>
+
+            <p className="text-[11px] text-gray-500 font-light leading-relaxed text-center pt-1">
+              {isPt ? (
+                <>
+                  Ao enviar seus dados, você concorda com nossa{' '}
+                  <Link to="/politica-de-privacidade" className="text-[#0a1d37] underline hover:text-[#c59b27]">
+                    Política de Privacidade
+                  </Link>{' '}
+                  e{' '}
+                  <Link to="/termos-de-uso" className="text-[#0a1d37] underline hover:text-[#c59b27]">
+                    Termos de Uso
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  By submitting your details, you agree to our{' '}
+                  <Link to="/politica-de-privacidade" className="text-[#0a1d37] underline hover:text-[#c59b27]">
+                    Privacy Policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link to="/termos-de-uso" className="text-[#0a1d37] underline hover:text-[#c59b27]">
+                    Terms of Use
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </form>
         </div>
 

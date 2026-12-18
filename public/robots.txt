@@ -1,10 +1,12 @@
 # robots.txt for https://octis.com.br
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 # Google Search, Image & Favicon Crawlers
 User-agent: Googlebot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Googlebot-Image
 Allow: /

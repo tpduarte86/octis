@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, PhoneCall } from 'lucide-react';
+import { Building2, Mail, MapPin, PhoneCall } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/content';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -54,9 +54,16 @@ export function Footer() {
               {t.description}
             </p>
             <div className="flex flex-col gap-2.5 text-xs text-gray-300 mb-6">
+              <span className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#c59b27] shrink-0 mt-0.5" />
+                <span>
+                  Av. Brigadeiro Faria Lima, 1811, Sala 1119 - São Paulo, SP{' '}
+                  <span className="text-slate-400">({t.location})</span>
+                </span>
+              </span>
               <span className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#c59b27] shrink-0" />
-                {t.location}
+                <Building2 className="w-4 h-4 text-[#c59b27] shrink-0" />
+                <span>CNPJ: 69.877.239/0001-40 | CRECI nº 56115-J</span>
               </span>
               <span className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#c59b27] shrink-0" />
@@ -165,9 +172,26 @@ export function Footer() {
         </div>
         
         {/* Bottom bar */}
-        <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400 font-light">
-          <p>© {new Date().getFullYear()} {t.copyright}</p>
-          <p>{t.locationDetail}</p>
+        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-light">
+          <p>
+            © {new Date().getFullYear()} {t.copyright} | CNPJ 69.877.239/0001-40 | CRECI 56115-J
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link
+              to="/politica-de-privacidade"
+              className="text-slate-300 hover:text-[#c59b27] transition-colors"
+            >
+              {language === 'en' ? 'Privacy Policy (LGPD)' : 'Política de Privacidade'}
+            </Link>
+            <Link
+              to="/termos-de-uso"
+              className="text-slate-300 hover:text-[#c59b27] transition-colors"
+            >
+              {language === 'en' ? 'Terms of Use' : 'Termos de Uso'}
+            </Link>
+            <span className="text-slate-500 hidden sm:inline">|</span>
+            <span>{t.locationDetail}</span>
+          </div>
         </div>
       </div>
     </footer>

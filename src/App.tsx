@@ -104,6 +104,12 @@ const OfficeSimulatorPage = lazyWithPreload(() =>
 const PaulistaPresentationPage = lazyWithPreload(() =>
   import('./pages/PaulistaPresentationPage').then((m) => ({ default: m.PaulistaPresentationPage }))
 );
+const PrivacyPolicyPage = lazyWithPreload(() =>
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsOfUsePage = lazyWithPreload(() =>
+  import('./pages/TermsOfUsePage').then((m) => ({ default: m.TermsOfUsePage }))
+);
 const NotFoundPage = lazyWithPreload(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -215,6 +221,18 @@ export async function preloadRoute(pathname: string): Promise<void> {
     await ContactPage.preload();
   } else if (normalized === '/estudos/paulista-2000m2') {
     await PaulistaPresentationPage.preload();
+  } else if (
+    normalized === '/politica-de-privacidade' ||
+    normalized === '/privacidade' ||
+    normalized === '/privacy-policy'
+  ) {
+    await PrivacyPolicyPage.preload();
+  } else if (
+    normalized === '/termos-de-uso' ||
+    normalized === '/termos' ||
+    normalized === '/terms-of-use'
+  ) {
+    await TermsOfUsePage.preload();
   } else {
     await NotFoundPage.preload();
   }
@@ -323,6 +341,14 @@ export function AppRoutes() {
 
               {/* Contact Page */}
               <Route path="/contato" element={<ContactPage />} />
+
+              {/* Legal & LGPD Pages */}
+              <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
+              <Route path="/privacidade" element={<Navigate to="/politica-de-privacidade" replace />} />
+              <Route path="/privacy-policy" element={<Navigate to="/politica-de-privacidade" replace />} />
+              <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
+              <Route path="/termos" element={<Navigate to="/termos-de-uso" replace />} />
+              <Route path="/terms-of-use" element={<Navigate to="/termos-de-uso" replace />} />
 
               {/* Unlisted Client Presentations (noindex, standalone chrome) */}
               <Route path="/estudos/paulista-2000m2" element={<PaulistaPresentationPage />} />

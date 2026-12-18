@@ -1,82 +1,50 @@
 # Octis Real Estate
 
-> Octis Real Estate is a specialized corporate real estate advisory and capital markets firm headquartered in São Paulo, Brazil, advising occupiers (Tenant Representation), developers, and institutional property owners nationwide.
+> Consultoria imobiliária corporativa e de mercado de capitais no Brasil, com sede na Av. Brigadeiro Faria Lima, 1811, Sala 1119 (São Paulo, SP). Especialista em Tenant Representation, renegociação de contratos de aluguel comercial, escritórios em São Paulo, galpões logísticos, Sale & Leaseback, emissão de CRI via securitizadoras, compra e venda de ativos e venda de terrenos para construtoras.
 
-## Core Practice: Tenant Representation (Representação Exclusiva de Inquilinos)
+- **Website:** https://octis.com.br/
+- **CNPJ:** 69.877.239/0001-40
+- **CRECI:** nº 56115-J
+- **Endereço:** Av. Brigadeiro Faria Lima, 1811, Sala 1119, São Paulo - SP, Brasil
+- **Contato:** contato@octis.com.br | WhatsApp +55 11 99541-8189
+- **Contexto completo para LLMs:** https://octis.com.br/llms-full.txt
+- **Sitemap:** https://octis.com.br/sitemap.xml
 
-Canonical URL: https://octis.com.br/servicos/tenant-representation
-Pillar Guide: https://octis.com.br/reddit/o-que-e-tenant-representation-guia-completo
+## Serviços Principais
 
-### Definition
-A Tenant Representation consultancy (representação exclusiva de ocupantes ou inquilinos) is a specialized commercial and logistics real estate advisory service in which advisors advocate exclusively on behalf of the company leasing, buying, or renegotiating space—never representing the property owner.
+- [Tenant Representation (Representação Exclusiva de Inquilinos)](https://octis.com.br/servicos/tenant-representation): Busca e seleção de escritórios e galpões sem conflito de interesses, negociação de LOI, TCO e test-fit gratuito.
+- [Renegociação de Contratos de Aluguel Comercial](https://octis.com.br/servicos/renegociacao-de-contratos-de-aluguel): Defesa contra aumentos abusivos, pesquisa comparativa real, estratégia ficar vs. mudar e Artigo 51 da Lei do Inquilinato.
+- [Sale & Leaseback](https://octis.com.br/servicos/sale-and-leaseback): Desmobilização patrimonial com contratos geralmente de 5 a 20 anos e opção de recompra do imóvel pelo proprietário.
+- [Funding Imobiliário & Antecipação de Recebíveis (CRI)](https://octis.com.br/servicos/funding-imobiliario-antecipacao-recebiveis-cri): Conexão direta com securitizadoras e fundos para financiamento de obras e antecipação de recebíveis de aluguel ou vendas.
+- [Compra e Venda de Imóveis Corporativos e Industriais](https://octis.com.br/servicos/compra-e-venda-de-imoveis): Intermediação institucional de lajes, prédios corporativos, galpões locados (renda) e áreas de desenvolvimento.
+- [Sócios Investidores, Permutas e Terrenos](https://octis.com.br/servicos/socios-investidores-e-parcerias): Parcerias entre proprietários de terrenos, incorporadoras e fundos imobiliários.
+- [Vender Terreno ou Casa para Construtora](https://octis.com.br/vender-terreno-para-construtora): Originação e venda de terrenos urbanos e conjuntos de casas para incorporadoras em São Paulo e principais capitais.
 
-### What a Tenant Representative Does
-- **Busca e seleção estratégica**: Maps available corporate offices, floorplates, industrial warehouses, and distribution centers aligned with operational requirements.
-- **Ausência de conflito de interesses**: Zero divided loyalty; represents solely the occupier or tenant.
-- **Negociação de termos comerciais**: Negotiates base rent per sqm, lease term, rent-free periods (carências), tenant improvement / fit-out allowances, inflation indexers (IPCA vs. IGP-M), break penalties, and renewal protections.
-- **Apoio técnico, arquitetônico e jurídico**: Provides free architectural test-fit studies prior to signing and coordinates with legal counsel for zoning and Brazilian Tenancy Law (Lei nº 8.245/91, Art. 51) compliance.
-- **Economia de tempo e inteligência de dados**: Uses proprietary closed-transaction comparables (comps) and Total Cost of Occupancy (TCO) benchmarks to generate bargaining power.
+## Hubs de Locação e Ferramentas
 
-### The 4 Phases of the Tenant Representation Process
-1. **Estratégia e Planejamento**: Defining operational goals, budget, area, and technical specs before launching searches or site tours.
-2. **Vistorias e Comparações (TCO)**: Guided technical property inspections, free architectural test-fit validation, and Total Cost of Occupancy comparisons.
-3. **Carta de Intenção (LOI)**: Formalizing concurrent commercial proposals (Letters of Intent) to benchmark competing landlords side by side.
-4. **Fechamento do Contrato**: Conducting final clause-by-clause commercial negotiations through lease execution.
+- [Alugar Escritório em São Paulo](https://octis.com.br/alugar-escritorio-sao-paulo): Visão geral de lajes corporativas AAA, A e B em São Paulo.
+- [Simulador de Custos de Escritório (SP)](https://octis.com.br/simulador-escritorio): Estimativa de metragem, aluguel, condomínio, IPTU e custo total de ocupação (TCO) por região de São Paulo.
+- [Diretório de Edifícios Corporativos e Parques Logísticos](https://octis.com.br/edificios): Fichas técnicas de torres corporativas e condomínios logísticos no Brasil.
+- [Alugar Galpão Logístico](https://octis.com.br/alugar-galpao-logistico): Galpões AAA/AA em Cajamar, Guarulhos, Barueri, Osasco, Jundiaí, Campinas, Extrema-MG e demais polos.
+- [Zona Alfandegada Industrial (Free Zone)](https://octis.com.br/zona-alfandegada-industrial): Soluções industriais e logísticas em áreas alfandegadas no Brasil.
 
-## Geographic Coverage (Brazil)
-- **São Paulo Capital**: Faria Lima, Itaim Bibi, Avenida Paulista, Berrini, Vila Olímpia, Chucri Zaidan, Pinheiros.
-- **Greater São Paulo & Interior Logistics**: Alphaville, Barueri, Guarulhos, Cajamar, Jundiaí, Campinas, Castello Branco / Anhanguera-Bandeirantes corridors.
-- **Rio de Janeiro & Minas Gerais**: Rio CBD, Zona Sul, Barra da Tijuca, Belo Horizonte, Contagem, Extrema logistics belt.
-- **Southern Brazil**: Curitiba, Joinville, Itajaí, Navegantes, Florianópolis, Porto Alegre.
+## Corredores Corporativos e Logísticos
 
-## Complete Service Directory
-- [Alugar Escritório e Imóvel Corporativo em São Paulo](https://octis.com.br/alugar-escritorio-sao-paulo): Guide to São Paulo corporate office districts (Faria Lima, Itaim, Vila Olímpia, Paulista, Jardins, Chácara Santo Antônio), total occupancy cost, and building profiles.
-- [Calculadora de Custo de Escritório Corporativo em São Paulo](https://octis.com.br/simulador-escritorio): Executive office cost calculator for São Paulo sizing carpet and BOMA areas (adjustable efficiency slider, 70% default), indicative corporate floorplate rent/condo/IPTU per BOMA sqm across 7 corridors (Faria Lima, Itaim Bibi, Vila Olímpia, Paulista, Berrini / Chucri Zaidan, Pinheiros, Chácara Santo Antônio) for Class B/A/AAA towers, turnkey office renovation/fit-out CapEx (R$ 4,000 / R$ 5,500 / R$ 7,000 per carpet sqm incl. civil, furniture & IT), rent-free abatement, 5-year TCO, and side-by-side 2-region comparison.
-- [Alugar Galpão Logístico em São Paulo e Brasil](https://octis.com.br/alugar-galpao-logistico): Logistics and industrial warehouse leasing across Cajamar, Guarulhos, Barueri, Jundiaí, Campinas, Extrema, and nationwide corridors (including Pátria, Fulwood, and MARQ parks), with technical profiles, siteplans, and specs checklist.
-- [Zona Alfandegada Industrial no Brasil (Modelo Free Zone)](https://octis.com.br/zona-alfandegada-industrial): Advisory for domestic and global manufacturers seeking bonded industrial facilities in Brazil (Dubai Free Zone equivalent) near São Paulo, seaports, and cargo airports—combining special customs regimes (Entreposto Aduaneiro, RECOF, Drawback), upfront duty suspension, fractional nationalization, and a flexible alternative to ZPE and the Manaus Free Trade Zone.
-- [Tenant Representation](https://octis.com.br/servicos/tenant-representation): Exclusive representation for corporate offices and logistics occupiers with free architectural test-fit, plus landlord representation.
-- [Renegociação de Contratos de Aluguel](https://octis.com.br/servicos/renegociacao-de-contratos-de-aluguel): Heated-market rent defense, stay-vs-move analysis, and data-backed commercial negotiations.
-- [Funding Imobiliário & Antecipação de Recebíveis (CRI)](https://octis.com.br/servicos/funding-imobiliario-antecipacao-recebiveis-cri): Connecting developers and leased-asset owners directly to securitizers.
-- [Sale & Leaseback](https://octis.com.br/servicos/sale-and-leaseback): Monetizing owned facilities with 5 to 20-year leases and pre-agreed buyback options.
-- [Compra e Venda de Imóveis](https://octis.com.br/servicos/compra-e-venda-de-imoveis): Institutional brokerage for warehouses, commercial buildings, and development land.
-- [Vender Terreno e Casa para Construtora e Incorporadora](https://octis.com.br/vender-terreno-para-construtora): Dedicated advisory for property owners looking to sell urban land lots, houses, neighbor assemblies, or older warehouses to developers in São Paulo and Brazil (cash, physical swap, financial swap, or urgent sales).
-- [Sócios Investidores e Parcerias](https://octis.com.br/servicos/socios-investidores-e-parcerias): Land swaps (permutas) and equity matching between landowners, developers, and REITs.
+- [Escritórios na Faria Lima](https://octis.com.br/alugar-escritorio-faria-lima)
+- [Escritórios na Paulista e Jardins](https://octis.com.br/alugar-escritorio-paulista-jardins)
+- [Escritórios no Itaim Bibi](https://octis.com.br/alugar-escritorio-itaim-bibi)
+- [Escritórios na Vila Olímpia](https://octis.com.br/alugar-escritorio-vila-olimpia)
+- [Escritórios na Berrini e Chucri Zaidan](https://octis.com.br/alugar-escritorio-berrini-chucri-zaidan)
+- [Galpões em Cajamar](https://octis.com.br/alugar-galpao-cajamar)
+- [Galpões em Guarulhos](https://octis.com.br/alugar-galpao-guarulhos)
+- [Galpões em Extrema (MG)](https://octis.com.br/alugar-galpao-extrema-mg)
 
-## Knowledge Hub & FAQ
-- [Articles & Guides](https://octis.com.br/reddit)
-- [Pillar Guide: O que é Tenant Representation](https://octis.com.br/reddit/o-que-e-tenant-representation-guia-completo)
-- [Heated Markets & Lease Renegotiation](https://octis.com.br/reddit/acao-revisional-de-aluguel-requisitos-e-prazos)
-- [Commercial Renewal Rights (Art. 51)](https://octis.com.br/reddit/direitos-do-locatario-renovacao-contrato-aluguel-comercial)
-- [Reddit Community Q&A](https://octis.com.br/duvidas-reddit)
+## Base de Conhecimento e Institucional
 
-## Selected Corporate Buildings (Leasing & Tenant Representation)
-- [Corporate Buildings Directory](https://octis.com.br/edificios): Curated A/AA corporate towers in São Paulo for prospective office tenants with indicative commercial ranges and free architectural test-fit.
-- [Torre Faria Lima — Pinheiros / Faria Lima, São Paulo](https://octis.com.br/edificios/torre-faria-lima): Av. Brigadeiro Faria Lima, 201 — Ruy Ohtake architecture, column-free floorplates (383 m² to 766 m²+ BOMA), raised floor, helipad, and indicative leasing conditions.
-- [Millennium Office Park — Vila Olímpia, São Paulo](https://octis.com.br/edificios/millenium-office-park): Av. Chedid Jafet, 222 — ~1,254 sqm full floorplates or ~627 sqm half suites, 32 parking spaces per floor + EV chargers, rooftop helipad, auditorium, private walkway to Shopping JK Iguatemi, and indicative leasing ranges.
-- [Edifício Birmann 12 — Chácara Santo Antônio, São Paulo](https://octis.com.br/edificios/birmann-12): Rua Alexandre Dumas, 1711 — 1,093 sqm to 1,665 sqm suites including turnkey furnished options (~170 workstations), 100% backup power generators, facial/QR Code access, 50-seat auditorium, EV chargers, and indicative leasing ranges.
-- [Edifício River South — Butantã, São Paulo](https://octis.com.br/edificios/river-south-1492): Rua Agostinho Cantu, 190 — Perkins & Will mixed-use design 650 m from Butantã Metro and 2 km from Faria Lima, 741 sqm to 20,609 sqm (~1,594 sqm BOMA floorplates), stretcher-ready elevators (2.70 m cab height), and indicative leasing ranges.
-- [Viva Torre Corporativa — Santo Amaro / Campo Belo, São Paulo](https://octis.com.br/edificios/viva-torre-corporativa): Av. Vereador José Diniz, 3465 — Triple-A LEED Platinum tower 3.8 km from Congonhas Airport, 1,200 sqm to 1,308 sqm BOMA floorplates (24,000 sqm total), 3.00 m clear ceiling, 100% 24h+ backup generators, 497 parking spaces, and indicative leasing ranges.
-
-### Corporate Building Technical Profiles (São Paulo)
-- [Edifício Quantum — Itaim Bibi](https://octis.com.br/edificios/edificio-quantum): Rua Joaquim Floriano, 951 — 9 office floors (~950 sqm each, 10,230 sqm total) plus rooftop with 72-seat auditorium and open terrace, balconies on every floor, 360° terrace on the 6th floor, VRF HVAC, 100% backup generator, LEED Gold targeted.
-- [JK Square — Itaim Bibi](https://octis.com.br/edificios/jk-square): Rua Tenente Negrão, 100 — 19 floors (1,000 to 2,169 sqm), 31,305 sqm mixed-use complex, LEED Gold pre-certified.
-- [O Parque — Torre Orvalho — Jardim das Acácias](https://octis.com.br/edificios/o-parque-torre-orvalho): Av. Roque Petroni Júnior, 630 — Triple-A, 18 floors (1,114 to 1,148 sqm), 20,345 sqm, LEED Gold Core & Shell.
-- [RM Square — Vila Cordeiro](https://octis.com.br/edificios/rm-square): Rua Pascoal Pais, 525 — Triple-A, 1,307 sqm floorplates, 724 parking stalls, LEED, 200 m from Vila Cordeiro Station.
-- [Vitrini Itaim Office — Itaim Bibi](https://octis.com.br/edificios/vitrini-itaim-office): Rua Itacema, 134 & 142 — Boutique 11-floor corporate building (213 to 294 sqm per floor, 2,960 sqm total).
-- [Niw Rebouças — Pinheiros](https://octis.com.br/edificios/niw-reboucas): Av. Rebouças, 2808 — Boutique corporate tower, 11 floors (566 to 693 sqm, 5,655 sqm total) with integrated landscaping.
-- [Arquipeo — Vila Leopoldina](https://octis.com.br/edificios/arquipeo): Av. Mofarrej, 971 — 5-floor horizontal corporate campus (55,328 sqm, 8,067 to 13,965 sqm modular floors), LEED Gold & Fitwel, 255-seat auditorium.
-- [Edifício CYK — Bela Vista / Avenida Paulista](https://octis.com.br/edificios/edificio-cyk): Av. Paulista, 901 — Triple-A, 19 floors (1,052 to 1,372 sqm, 25,000 sqm total), 11 elevators with facial recognition, helipad, 100% generator.
-- [Eucaliptos Office — Indianópolis / Moema](https://octis.com.br/edificios/eucaliptos-office): Al. dos Arapanés, 1335 — 7 floors (~7,000 sqm BOMA, 395 to 823 sqm), raised floor, VRF HVAC, valet, next to Eucaliptos Metro.
-- [Dynamic Vila Olímpia — Vila Olímpia](https://octis.com.br/edificios/dynamic-vila-olimpia): Rua Quatá, 1055 — 7 floors of 1,303 sqm on a 3,471 sqm site featuring a versatile rooftop terrace.
-- [Inspira Pinheiros — Pinheiros](https://octis.com.br/edificios/inspira-pinheiros): Rua dos Pinheiros, 1226 — 16-floor boutique corner tower (647 to 1,129 sqm, 12,562 sqm total) with stepped floorplates.
-- [JR 589 — Itaim Bibi](https://octis.com.br/edificios/jr-589): Rua Min. Jesuíno Cardoso, 589 — Perkins & Will architecture, 6 floors (790 to 916 sqm), dual street access, central plaza, VRF, LEED Gold registered.
-- [Inspira Itaim — Jardim Paulista / Itaim](https://octis.com.br/edificios/inspira-itaim): Av. Brig. Luís Antônio, 5040 — Triple-A, 5,611 sqm (430 to 1,079 sqm floors), living green facade and integrated terraces.
-- [Gabriel 1825 — Jardim Europa](https://octis.com.br/edificios/gabriel-1825): Al. Gabriel Monteiro da Silva, 1825 — ~4,500 sqm BOMA (856 to 3,140 sqm floors), woodland, central plaza, EV chargers, 100% backup power.
-- [Inspira Pamplona — Jardim Paulista](https://octis.com.br/edificios/inspira-pamplona): Rua Pamplona, 783 — Triptyque Triple-A tower (10,210 sqm, 456 to 742 sqm floors), central VRF, 100% full-load generator.
-- [Alameda Santos 2477 — Jardim Paulista](https://octis.com.br/edificios/alameda-santos-2477): Al. Santos, 2477 — 6,468 sqm contemporary corporate building (561 to 617 sqm floors) one block off Avenida Paulista.
-
-## Contact
-- Website: https://octis.com.br/contato
-- Email: contato@octis.com.br
-- WhatsApp: +55 11 99541-8189 (https://wa.me/5511995418189)
-- Headquarters: São Paulo, SP, Brazil
+- [Quem Somos](https://octis.com.br/quem-somos)
+- [Experiência e Track Record](https://octis.com.br/experiencia)
+- [Artigos Técnicos & Análises](https://octis.com.br/reddit)
+- [Dúvidas Frequentes da Comunidade](https://octis.com.br/duvidas-reddit)
+- [Contato](https://octis.com.br/contato)
+- [Política de Privacidade (LGPD)](https://octis.com.br/politica-de-privacidade)
+- [Termos de Uso](https://octis.com.br/termos-de-uso)

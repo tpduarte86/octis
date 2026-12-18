@@ -45,6 +45,8 @@ export function getStaticRoutes(): string[] {
     '/reddit',
     '/duvidas-reddit',
     '/contato',
+    '/politica-de-privacidade',
+    '/termos-de-uso',
     '/estudos/paulista-2000m2',
   ];
 

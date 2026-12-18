@@ -219,6 +219,8 @@ export const corridorsData: CorridorHub[] = [
     negotiationNoteEn:
       'Across Paulista and Jardins, floorplate efficiency and CAM charges vary sharply between older stock and retrofitted or Triple-A towers. We benchmark true BOMA usable space and HVAC efficiency to minimize net cost per workstation.',
     featuredSlugs: [
+      'paulista-j-safra-corporate',
+      'franca-303',
       'edificio-cyk',
       'santos-2101',
       'alameda-santos-2477',
