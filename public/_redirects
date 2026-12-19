@@ -27,6 +27,10 @@
 /servicos/sale-leaseback           /servicos/sale-and-leaseback 301
 /servicos/slb                      /servicos/sale-and-leaseback 301
 /servicos/vender-e-alugar          /servicos/sale-and-leaseback 301
+/built-to-suit                     /servicos/built-to-suit 301
+/build-to-suit                     /servicos/built-to-suit 301
+/servicos/build-to-suit            /servicos/built-to-suit 301
+/servicos/bts                      /servicos/built-to-suit 301
 /servicos/parcerias-terrenos       /servicos/socios-investidores-e-parcerias 301
 
 # Bonded Industrial Zone Aliases

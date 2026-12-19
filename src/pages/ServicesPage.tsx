@@ -148,6 +148,48 @@ export function ServicesPage() {
             <div className="max-w-3xl">
               <span className="text-[11px] uppercase tracking-widest text-[#c59b27] font-semibold block mb-1">
                 {language === 'en'
+                  ? 'Custom-Built Corporate Facilities (BTS)'
+                  : 'Imóvel Sob Medida sem Imobilizar CapEx'}
+              </span>
+              <p className="text-sm text-gray-700 font-light leading-relaxed">
+                {language === 'en' ? (
+                  <>
+                    Need a factory, logistics warehouse, retail unit, or headquarters built to your exact specs without tying up capital? Explore our{' '}
+                    <Link
+                      to="/servicos/built-to-suit"
+                      className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                    >
+                      Built to Suit (BTS) structuring
+                    </Link>{' '}
+                    under a 10 to 20-year atypical lease with 100% deductible rent under Lucro Real.
+                  </>
+                ) : (
+                  <>
+                    Precisa de fábrica, galpão, loja ou sede construída sob medida sem imobilizar CapEx? Conheça nossa estruturação de{' '}
+                    <Link
+                      to="/servicos/built-to-suit"
+                      className="text-[#0a1d37] font-medium underline underline-offset-4 hover:text-[#c59b27] transition-colors"
+                    >
+                      Built to Suit (BTS)
+                    </Link>{' '}
+                    com contrato atípico de 10 a 20 anos e aluguel 100% dedutível no Lucro Real.
+                  </>
+                )}
+              </p>
+            </div>
+            <Link
+              to="/servicos/built-to-suit"
+              className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              {language === 'en' ? 'Built to Suit (BTS)' : 'Estruturar Built to Suit'}{' '}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="mt-5 bg-white border border-gray-200 px-8 py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div className="max-w-3xl">
+              <span className="text-[11px] uppercase tracking-widest text-[#c59b27] font-semibold block mb-1">
+                {language === 'en'
                   ? 'Industrial Expansion · Free Zone Model'
                   : 'Expansão Fabril · Modelo Free Zone no Brasil'}
               </span>

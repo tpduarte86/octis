@@ -43,6 +43,13 @@ const servicesNavList = [
     path: '/servicos/sale-and-leaseback',
   },
   {
+    namePt: 'Built to Suit (BTS)',
+    nameEn: 'Built to Suit (BTS)',
+    descPt: 'Galpão, fábrica ou sede sob medida sem imobilizar CapEx',
+    descEn: 'Custom warehouse, plant, or HQ with zero upfront CapEx',
+    path: '/servicos/built-to-suit',
+  },
+  {
     namePt: 'Sócios Investidores e Parcerias',
     nameEn: 'Equity Partners & Land Swaps',
     descPt: 'Conexão entre donos de terrenos, fundos e incorporadoras',

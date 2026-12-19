@@ -1633,6 +1633,13 @@ export function SaleAndLeasebackPage() {
 
           <div className="pt-8 border-t border-white/15 flex flex-wrap items-center justify-center gap-5 text-xs text-gray-300 font-light">
             <Link
+              to="/servicos/built-to-suit"
+              className="hover:text-[#c59b27] transition-colors"
+            >
+              Built to Suit (BTS)
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link
               to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
               className="hover:text-[#c59b27] transition-colors"
             >

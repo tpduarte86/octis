@@ -59,6 +59,9 @@ const TenantRepresentationPage = lazyWithPreload(() =>
 const SaleAndLeasebackPage = lazyWithPreload(() =>
   import('./pages/SaleAndLeasebackPage').then((m) => ({ default: m.SaleAndLeasebackPage }))
 );
+const BuiltToSuitPage = lazyWithPreload(() =>
+  import('./pages/BuiltToSuitPage').then((m) => ({ default: m.BuiltToSuitPage }))
+);
 const PropertiesPage = lazyWithPreload(() =>
   import('./pages/PropertiesPage').then((m) => ({ default: m.PropertiesPage }))
 );
@@ -144,6 +147,14 @@ const SALE_LEASEBACK_PATHS = new Set([
   '/servicos/vender-e-alugar',
 ]);
 
+const BUILT_TO_SUIT_PATHS = new Set([
+  '/servicos/built-to-suit',
+  '/built-to-suit',
+  '/build-to-suit',
+  '/servicos/build-to-suit',
+  '/servicos/bts',
+]);
+
 /**
  * Preloads the matching lazy route chunk prior to React hydration so direct
  * landings on prerendered subpages hydrate synchronously without a Suspense flash.
@@ -160,6 +171,8 @@ export async function preloadRoute(pathname: string): Promise<void> {
     await TenantRepresentationPage.preload();
   } else if (SALE_LEASEBACK_PATHS.has(normalized)) {
     await SaleAndLeasebackPage.preload();
+  } else if (BUILT_TO_SUIT_PATHS.has(normalized)) {
+    await BuiltToSuitPage.preload();
   } else if (normalized.startsWith('/servicos/')) {
     await ServiceDetailPage.preload();
   } else if (normalized === '/imoveis') {
@@ -266,6 +279,7 @@ export function AppRoutes() {
               <Route path="/servicos/renegociacao-de-contratos-de-aluguel" element={<ServiceDetailPage slug="renegociacao-de-contratos-de-aluguel" />} />
               <Route path="/servicos/compra-e-venda-de-imoveis" element={<ServiceDetailPage slug="compra-e-venda-de-imoveis" />} />
               <Route path="/servicos/sale-and-leaseback" element={<SaleAndLeasebackPage />} />
+              <Route path="/servicos/built-to-suit" element={<BuiltToSuitPage />} />
               <Route path="/servicos/socios-investidores-e-parcerias" element={<ServiceDetailPage slug="socios-investidores-e-parcerias" />} />
 
               {/* SEO Aliases & Short Redirects for Services */}
@@ -285,6 +299,10 @@ export function AppRoutes() {
               <Route path="/servicos/sale-leaseback" element={<Navigate to="/servicos/sale-and-leaseback" replace />} />
               <Route path="/servicos/slb" element={<Navigate to="/servicos/sale-and-leaseback" replace />} />
               <Route path="/servicos/vender-e-alugar" element={<Navigate to="/servicos/sale-and-leaseback" replace />} />
+              <Route path="/built-to-suit" element={<Navigate to="/servicos/built-to-suit" replace />} />
+              <Route path="/build-to-suit" element={<Navigate to="/servicos/built-to-suit" replace />} />
+              <Route path="/servicos/build-to-suit" element={<Navigate to="/servicos/built-to-suit" replace />} />
+              <Route path="/servicos/bts" element={<Navigate to="/servicos/built-to-suit" replace />} />
               <Route path="/servicos/parcerias-terrenos" element={<Navigate to="/servicos/socios-investidores-e-parcerias" replace />} />
 
               {/* Dynamic Fallback for /servicos/:slug */}

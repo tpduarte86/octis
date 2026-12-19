@@ -17,6 +17,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { TenantRepresentationPage } from './pages/TenantRepresentationPage';
 import { SaleAndLeasebackPage } from './pages/SaleAndLeasebackPage';
+import { BuiltToSuitPage } from './pages/BuiltToSuitPage';
 import { PropertiesPage } from './pages/PropertiesPage';
 import { TrackRecordPage } from './pages/TrackRecordPage';
 import { RedditArticlesPage } from './pages/RedditArticlesPage';
@@ -63,6 +64,7 @@ export function ServerAppRoutes() {
               <Route path="/servicos/renegociacao-de-contratos-de-aluguel" element={<ServiceDetailPage slug="renegociacao-de-contratos-de-aluguel" />} />
               <Route path="/servicos/compra-e-venda-de-imoveis" element={<ServiceDetailPage slug="compra-e-venda-de-imoveis" />} />
               <Route path="/servicos/sale-and-leaseback" element={<SaleAndLeasebackPage />} />
+              <Route path="/servicos/built-to-suit" element={<BuiltToSuitPage />} />
               <Route path="/servicos/socios-investidores-e-parcerias" element={<ServiceDetailPage slug="socios-investidores-e-parcerias" />} />
 
               {/* SEO Aliases & Short Redirects for Services */}
@@ -82,6 +84,10 @@ export function ServerAppRoutes() {
               <Route path="/servicos/sale-leaseback" element={<Navigate to="/servicos/sale-and-leaseback" replace />} />
               <Route path="/servicos/slb" element={<Navigate to="/servicos/sale-and-leaseback" replace />} />
               <Route path="/servicos/vender-e-alugar" element={<Navigate to="/servicos/sale-and-leaseback" replace />} />
+              <Route path="/built-to-suit" element={<Navigate to="/servicos/built-to-suit" replace />} />
+              <Route path="/build-to-suit" element={<Navigate to="/servicos/built-to-suit" replace />} />
+              <Route path="/servicos/build-to-suit" element={<Navigate to="/servicos/built-to-suit" replace />} />
+              <Route path="/servicos/bts" element={<Navigate to="/servicos/built-to-suit" replace />} />
               <Route path="/servicos/parcerias-terrenos" element={<Navigate to="/servicos/socios-investidores-e-parcerias" replace />} />
 
               {/* Dynamic Fallback for /servicos/:slug */}

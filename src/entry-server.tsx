@@ -34,6 +34,7 @@ export function getStaticRoutes(): string[] {
     '/',
     '/quem-somos',
     '/servicos',
+    '/servicos/built-to-suit',
     '/imoveis',
     '/alugar-escritorio-sao-paulo',
     '/alugar-galpao-logistico',

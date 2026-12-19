@@ -157,6 +157,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/servicos/built-to-suit" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  Built to Suit (BTS)
+                </Link>
+              </li>
+              <li>
                 <Link to="/servicos/socios-investidores-e-parcerias" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
                   {language === 'en' ? 'Equity Partners & Land Swaps' : 'Sócios Investidores & Permutas'}
                 </Link>
