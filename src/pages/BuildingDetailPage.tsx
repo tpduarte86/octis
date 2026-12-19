@@ -469,12 +469,33 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                 >
                   {isProfileOnly
                     ? isPt
-                      ? 'Solicitar Ficha Técnica'
-                      : 'Request Technical Profile'
+                      ? 'Consultar Disponibilidade & Plantas'
+                      : 'Request Availability & Floorplans'
                     : isPt
                       ? 'Consultar Unidades & Valores'
                       : 'Request Availability & Pricing'}
                   <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={buildingWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackLeadEvent({
+                      method: 'whatsapp',
+                      linkUrl: buildingWhatsappUrl,
+                      mandateType: isLogistics
+                        ? 'Locação de Galpão Logístico'
+                        : 'Locação Corporativa & Tenant Rep',
+                      buildingSlug: building.slug,
+                      buildingName: building.name,
+                      assetType: isLogistics ? 'logistics' : 'office',
+                    })
+                  }
+                  className="px-5 py-3.5 bg-white border border-[#0a1d37] text-[#0a1d37] hover:bg-[#0a1d37] hover:text-white font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <PhoneCall className="w-4 h-4 text-[#c59b27]" />
+                  {isPt ? 'Falar no WhatsApp' : 'WhatsApp Now'}
                 </a>
                 <Link
                   to="/servicos/tenant-representation"

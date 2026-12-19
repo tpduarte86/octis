@@ -717,9 +717,9 @@ export const importedBuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '8,067 sqm to 13,965 sqm per floor (modular)',
     packageRangeSummaryPt: '5 pavimentos · 55.328 m² · Auditório 255 lugares',
     packageRangeSummaryEn: '5 floors · 55,328 sqm · 255-seat auditorium',
-    seoTitlePt: 'Arquipeo (Vila Leopoldina) — Alugar Lajes e Plantas | Octis',
+    seoTitlePt: 'Arquipeo: escritórios para alugar na Vila Leopoldina | Octis',
     seoTitleEn: 'Arquipeo (Av. Mofarrej, 971): Vila Leopoldina Campus | Octis',
-    seoDescriptionPt: 'Alugar escritório no Arquipeo (Av. Mofarrej, 971 — Vila Leopoldina): lajes modulares de 8.067 a 13.965 m², LEED Gold e Fitwel. Disponibilidade e test-fit grátis.',
+    seoDescriptionPt: 'Conheça as opções de escritórios na Vila Leopoldina e em toda a cidade. Consulte áreas, plantas e disponibilidade com a Octis.',
     seoDescriptionEn: 'Arquipeo at Av. Mofarrej, 971 (Vila Leopoldina): 55,328 sqm horizontal campus with 8,067–13,965 sqm plates, LEED Gold & Fitwel. Inquire for leasing.',
     overviewPt: [
       'Na Avenida Mofarrej, 971, na Vila Leopoldina, o Arquipeo propõe um modelo de campus corporativo horizontal raro na capital paulista. São 55.328 m² distribuídos em apenas cinco pavimentos, com lajes modulares entre 8.067 m² e 13.965 m² que também comportam divisões em conjuntos menores.',

@@ -701,9 +701,9 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     areaRangeSummaryEn: '558 sqm to 910 sqm per floor',
     scaleSummaryPt: '12 pavimentos · 10.557 m² ABL',
     scaleSummaryEn: '12 floors · 10,557 sqm GLA',
-    seoTitlePt: 'Alameda Santos 2101 — Alugar Lajes, Plantas e m² | Octis',
+    seoTitlePt: 'Alameda Santos 2101: escritórios para alugar | Octis',
     seoTitleEn: 'Alameda Santos 2101 (Santos 2101): Class A Offices | Octis',
-    seoDescriptionPt: 'Alugar escritório na Alameda Santos, 2101 (Ed. Jorge Salomão — Jardins): lajes Classe A de 558 a 910 m², LEED Silver, a 1 quadra da Paulista. Plantas e test-fit.',
+    seoDescriptionPt: 'Conheça as opções de escritórios na Região da Paulista. Consulte áreas, plantas e disponibilidade com a Octis.',
     seoDescriptionEn: 'Santos 2101 at Alameda Santos, 2101 (Jardim Paulista): Class A floors from 558 to 910 sqm, LEED Silver, one block off Paulista. View specs & leasing.',
     overviewPt: [
       'Situado na Alameda Santos, 2101, em paralelo à Avenida Paulista no Jardim Paulista, o Edifício Santos 2101 (Jorge Salomão) passou por um retrofit abrangente que preservou a racionalidade arquitetônica original e incorporou sistemas prediais contemporâneos.',
