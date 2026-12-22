@@ -64,6 +64,7 @@
 
         if (isBlockedHost || isIgnoredVisitor) {
           window['ga-disable-G-YP4FJP88RB'] = true;
+          window['ga-disable-AW-18630143184'] = true;
           window.__OCTIS_ANALYTICS_BLOCKED__ = true;
           return;
         }
@@ -74,11 +75,17 @@
           window.dataLayer.push(arguments);
         };
         window.gtag('js', new Date());
+        window.gtag('config', 'AW-18630143184');
 
         var gtmScript = document.createElement('script');
         gtmScript.async = true;
         gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MFLVBM43';
         document.head.appendChild(gtmScript);
+
+        var gadsScript = document.createElement('script');
+        gadsScript.async = true;
+        gadsScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18630143184';
+        document.head.appendChild(gadsScript);
       })();
     </script>
 

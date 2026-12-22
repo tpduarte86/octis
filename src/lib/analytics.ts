@@ -1,6 +1,8 @@
 import { captureEvent, isAnalyticsDisabled } from './posthog';
 
 export const GA_MEASUREMENT_ID = 'G-YP4FJP88RB';
+export const GOOGLE_ADS_ID = 'AW-18630143184';
+export const GOOGLE_ADS_LEAD_SEND_TO = 'AW-18630143184/swicCNubwNIdENDZxbNF';
 
 declare global {
   interface Window {
@@ -39,8 +41,9 @@ export interface LeadTrackingParams {
 }
 
 /**
- * Fires the `qualify_lead` conversion event to both GA4 (using sendBeacon
- * transport for mobile handoff reliability) and PostHog.
+ * Fires the `qualify_lead` conversion event to GA4, native Google Ads
+ * conversion tracking (using sendBeacon transport for mobile handoff
+ * reliability), and PostHog.
  */
 export function trackLeadEvent({
   method,
@@ -76,6 +79,10 @@ export function trackLeadEvent({
       send_to: GA_MEASUREMENT_ID,
       transport_type: 'beacon',
       ...sharedParams,
+    });
+    gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_LEAD_SEND_TO,
+      transport_type: 'beacon',
     });
   }
 
