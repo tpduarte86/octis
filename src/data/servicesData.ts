@@ -54,8 +54,8 @@ export const servicesData: ServiceDetail[] = [
     titleEn: 'Real Estate Funding & Receivables Monetization (CRI)',
     shortTitlePt: 'Funding & Emissão de CRI',
     shortTitleEn: 'CRI Funding & Debt',
-    seoTitlePt: 'CRI Imobiliário: Emissão de CRI para Obras e Recebíveis | Octis',
-    seoTitleEn: 'Real Estate CRI Funding & Receivables Securitization | Octis',
+    seoTitlePt: 'CRI Imobiliário: Emissão para Obras e Recebíveis | Octis',
+    seoTitleEn: 'Real Estate CRI Funding & Securitization | Octis',
     seoDescriptionPt: 'Estruture CRI imobiliário via securitizadoras para financiar obras, loteamentos ou antecipar recebíveis de aluguel. Assessoria completa em todo o Brasil.',
     seoDescriptionEn: 'Connect property owners and developers directly to securitization firms for CRI construction debt and rental receivables monetization in Brazil.',
     heroLeadPt:
@@ -214,7 +214,7 @@ export const servicesData: ServiceDetail[] = [
     seoTitlePt: 'Tenant Representation em São Paulo e Brasil | Octis Real Estate',
     seoTitleEn: 'Tenant Representation in São Paulo & Brazil | Octis Real Estate',
     seoDescriptionPt: 'Consultoria de Tenant Representation para escritórios e galpões comerciais: representação exclusiva de inquilinos, negociação de carências e test-fit gratuito.',
-    seoDescriptionEn: 'Exclusive Tenant Representation advisory to find and lease prime corporate office towers and logistics warehouses across Brazil with free architectural test-fit.',
+    seoDescriptionEn: 'Exclusive Tenant Representation advisory to find and lease corporate offices and logistics warehouses across Brazil with free architectural test-fit.',
     heroLeadPt:
       'Apoiamos empresas e indústrias a encontrar, selecionar e negociar os melhores escritórios corporativos e galpões logísticos em todo o Brasil. Atuamos com representação exclusiva do inquilino (Tenant Representation) oferecendo test-fit gratuito (estudo prévio de layout arquitetônico e ocupação sem custo) para avaliar a adequação do espaço antes de assinar o contrato, além de representação de proprietários na busca por inquilinos.',
     heroLeadEn:

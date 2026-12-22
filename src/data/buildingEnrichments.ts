@@ -1485,41 +1485,168 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
   },
 };
 
+function normalizeBuildingSeoTitle(
+  raw: string,
+  b: BuildingDetail,
+  lang: 'pt' | 'en'
+): string {
+  const MAX_LEN = 60;
+  let title = raw.replace(/\s+/g, ' ').trim();
+  if (title.length <= MAX_LEN) return title;
+
+  // 1. Replace verbose brand suffix with compact "| Octis"
+  title = title.replace(/\s*\|\s*Octis Real Estate$/i, ' | Octis');
+  if (title.length <= MAX_LEN) return title;
+
+  // 2. Remove redundant developer/parenthetical tags if still over 60
+  title = title
+    .replace(/\s*\(Fulwood\)/gi, '')
+    .replace(/\s*—\s*Alugar Lajes e Plantas/i, ': Lajes')
+    .replace(/\s*—\s*Alugar Salas e Lajes/i, ': Lajes')
+    .replace(/\s*—\s*Alugar Lajes Triple A/i, ': Lajes AAA')
+    .replace(/\s*—\s*Alugar Lajes AAA/i, ': Lajes AAA')
+    .replace(/\s*—\s*Alugar Lajes/i, ': Lajes')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (title.length <= MAX_LEN) return title;
+
+  // 3. Clean front-loaded fallback built from building name + primary location + "| Octis"
+  const primaryArea =
+    b.assetType === 'logistics'
+      ? `${b.city}/${b.state}`
+      : (b.neighborhood || b.city).split('/')[0].trim();
+
+  const cleanName = b.name.replace(/\s*—\s*.*$/, '').trim();
+  const withLoc = `${cleanName} (${primaryArea}) | Octis`;
+  if (withLoc.length <= MAX_LEN) return withLoc;
+
+  const nameOnly = `${cleanName} | Octis`;
+  if (nameOnly.length <= MAX_LEN) return nameOnly;
+
+  const fallbackPrefix = lang === 'pt' ? ' | Octis' : ' | Octis';
+  return `${cleanName.slice(0, MAX_LEN - fallbackPrefix.length).trim()}${fallbackPrefix}`;
+}
+
+function normalizeBuildingSeoDescription(
+  raw: string,
+  b: BuildingDetail,
+  lang: 'pt' | 'en'
+): string {
+  const MAX_LEN = 158;
+  let text = raw.replace(/\s+/g, ' ').trim();
+  if (text.length <= MAX_LEN) return text;
+
+  // 1. Tighten recurring verbose boilerplate cleanly while keeping full meaning and CTA
+  if (lang === 'pt') {
+    text = text
+      .replace(/\s*Assessoria Octis Real Estate\.?$/i, ' Consulte a Octis.')
+      .replace(/^Ficha técnica, (\d+ )?fotos e planta do /i, 'Galpão ')
+      .replace(/^Ficha técnica e planta do /i, 'Galpão ')
+      .replace(/^Ficha técnica do /i, '')
+      .replace(/, classificação /gi, ', Classe ')
+      .replace(/ de área bruta locável/gi, ' ABL')
+      .replace(/ de ABL/gi, ' ABL')
+      .replace(/pé-direito /gi, 'PD ')
+      .replace(/\s*\(Fulwood\)/g, '')
+      .replace(/\s*\(fração [^)]+\)\s*\/\s*/gi, ' / ')
+      .replace(/\s+—\s+/g, ' - ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  } else {
+    text = text
+      .replace(/\s*Octis Real Estate advisory\.?$/i, ' Contact Octis.')
+      .replace(/^Technical profile, (\d+ )?photos, and site plan of /i, '')
+      .replace(/^Technical profile and site plan of /i, '')
+      .replace(/^Technical profile of /i, '')
+      .replace(/ clear ceiling height/gi, ' clear height')
+      .replace(/ clear height/gi, ' clear')
+      .replace(/ slab load/gi, ' floor')
+      .replace(/\s*\(Fulwood\)/g, '')
+      .replace(/\s*\(fund share\)\s*\/\s*/gi, ' / ')
+      .replace(/\s+—\s+/g, ' - ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  if (text.length <= MAX_LEN) return text;
+
+  // 2. Structured fallback built directly from the building's core specs + CTA (never mid-word cut)
+  const isLogistics = b.assetType === 'logistics';
+  const loc =
+    b.neighborhood && b.neighborhood.toLowerCase() !== b.city.toLowerCase()
+      ? `${b.neighborhood}, ${b.city}/${b.state}`
+      : `${b.city}/${b.state}`;
+  const area = (lang === 'pt' ? b.areaRangeSummaryPt : b.areaRangeSummaryEn)
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
+
+  const candidate =
+    lang === 'pt'
+      ? isLogistics
+        ? `Galpão logístico ${b.name} (${loc}): ${area}. Consulte ficha técnica, módulos e disponibilidade com a Octis.`
+        : `Alugar escritório no ${b.name} (${loc}): ${area}. Consulte ficha técnica, plantas e disponibilidade com a Octis.`
+      : isLogistics
+        ? `${b.name} logistics park (${loc}): ${area}. Check specs, available modules, and lease terms with Octis.`
+        : `Lease office space at ${b.name} (${loc}): ${area}. Check specs, floorplans, and availability with Octis.`;
+
+  if (candidate.length <= MAX_LEN) return candidate;
+
+  const shortCandidate =
+    lang === 'pt'
+      ? isLogistics
+        ? `${b.name} (${b.city}/${b.state}): ficha técnica, módulos e disponibilidade de locação. Consulte a Octis.`
+        : `${b.name} (${b.neighborhood}, ${b.city}): ficha técnica, plantas e disponibilidade. Consulte a Octis.`
+      : isLogistics
+        ? `${b.name} (${b.city}/${b.state}): logistics specs, modules, and leasing availability. Contact Octis.`
+        : `${b.name} (${b.neighborhood}, ${b.city}): office specs, floorplans, and leasing terms. Contact Octis.`;
+
+  return shortCandidate.length <= MAX_LEN
+    ? shortCandidate
+    : `${shortCandidate.slice(0, MAX_LEN - 1).trim()}.`;
+}
+
 export function applyBuildingEnrichments(buildings: BuildingDetail[]): BuildingDetail[] {
   return buildings.map((b) => {
     const enrichment = buildingEnrichments[b.slug];
-    if (!enrichment) return b;
 
-    // Insert the new photo right before the first floorplan image (or at the end if all are photos)
-    const alreadyHasImage = b.images.some((img) => img.src === enrichment.extraImage.src);
     let nextImages = b.images;
-    if (!alreadyHasImage) {
-      const firstFloorplanIdx = b.images.findIndex((img) => img.category === 'floorplan');
-      if (firstFloorplanIdx >= 0) {
-        nextImages = [
-          ...b.images.slice(0, firstFloorplanIdx),
-          enrichment.extraImage,
-          ...b.images.slice(firstFloorplanIdx),
-        ];
-      } else {
-        nextImages = [...b.images, enrichment.extraImage];
+    let nextSpecs = b.specs;
+    let nextHighlightsPt = b.highlightsPt;
+    let nextHighlightsEn = b.highlightsEn;
+
+    if (enrichment) {
+      // Insert the new photo right before the first floorplan image (or at the end if all are photos)
+      const alreadyHasImage = b.images.some((img) => img.src === enrichment.extraImage.src);
+      if (!alreadyHasImage) {
+        const firstFloorplanIdx = b.images.findIndex((img) => img.category === 'floorplan');
+        if (firstFloorplanIdx >= 0) {
+          nextImages = [
+            ...b.images.slice(0, firstFloorplanIdx),
+            enrichment.extraImage,
+            ...b.images.slice(firstFloorplanIdx),
+          ];
+        } else {
+          nextImages = [...b.images, enrichment.extraImage];
+        }
+      }
+
+      if (enrichment.extraSpecs) {
+        nextSpecs = [...b.specs, ...enrichment.extraSpecs];
+      }
+      if (enrichment.extraHighlightsPt) {
+        nextHighlightsPt = [...b.highlightsPt, ...enrichment.extraHighlightsPt];
+      }
+      if (enrichment.extraHighlightsEn) {
+        nextHighlightsEn = [...b.highlightsEn, ...enrichment.extraHighlightsEn];
       }
     }
 
-    const nextSpecs = enrichment.extraSpecs
-      ? [...b.specs, ...enrichment.extraSpecs]
-      : b.specs;
-
-    const nextHighlightsPt = enrichment.extraHighlightsPt
-      ? [...b.highlightsPt, ...enrichment.extraHighlightsPt]
-      : b.highlightsPt;
-
-    const nextHighlightsEn = enrichment.extraHighlightsEn
-      ? [...b.highlightsEn, ...enrichment.extraHighlightsEn]
-      : b.highlightsEn;
-
     return {
       ...b,
+      seoTitlePt: normalizeBuildingSeoTitle(b.seoTitlePt, b, 'pt'),
+      seoTitleEn: normalizeBuildingSeoTitle(b.seoTitleEn, b, 'en'),
+      seoDescriptionPt: normalizeBuildingSeoDescription(b.seoDescriptionPt, b, 'pt'),
+      seoDescriptionEn: normalizeBuildingSeoDescription(b.seoDescriptionEn, b, 'en'),
       images: nextImages,
       specs: nextSpecs,
       highlightsPt: nextHighlightsPt,

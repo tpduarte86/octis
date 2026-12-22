@@ -297,8 +297,8 @@ export function SellLandToDeveloperPage() {
   const receivedOfferChecklist = isPt
     ? [
         {
-          title: 'Não assine exclusividade nem opção de compra no primeiro encontro',
-          desc: 'Algumas construtoras pedem uma carta de exclusividade de 90 a 180 dias para "estudar o terreno" sem pagar sinal. Enquanto essa carta vale, você fica preso e não pode ouvir ofertas maiores de concorrentes.',
+          title: 'Ouça diversas propostas antes de assinar a carta de exclusividade',
+          desc: 'Assinar uma carta de exclusividade (ou opção de compra) é importante para realizar o negócio, pois dá segurança para a construtora investir em estudos técnicos, projetos e aprovações. O cuidado é não assinar logo no primeiro encontro, sem antes ouvir diversas propostas e comparar valores e condições de mercado. É exatamente nisso que a Octis ajuda: colocamos várias incorporadoras para avaliar o terreno em paralelo e só avançamos para a exclusividade com quem apresentar a melhor oferta.',
         },
         {
           title: 'Descubra se o seu lote faz parte de um englobamento com vizinhos',
@@ -315,8 +315,8 @@ export function SellLandToDeveloperPage() {
       ]
     : [
         {
-          title: 'Do not sign exclusivity or an option agreement on the first meeting',
-          desc: 'Some developers ask for a 90 to 180-day exclusivity letter to study the site with no deposit. While it is active, you cannot entertain higher offers from competing builders.',
+          title: 'Hear multiple offers before signing an exclusivity letter',
+          desc: 'Signing an exclusivity letter (or purchase option) is an important step to close the deal, as it allows the developer to fund engineering studies, design, and city approvals with confidence. The key is not signing on the very first meeting before hearing multiple proposals and comparing market terms. That is exactly how Octis helps: we invite several qualified developers to review your site in parallel and only move into exclusivity with the strongest offer.',
         },
         {
           title: 'Check if your property is part of a neighbor assembly',

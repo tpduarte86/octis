@@ -57,9 +57,9 @@ export const corridorsData: CorridorHub[] = [
     seoTitlePt: 'Alugar Escritório na Faria Lima: Lajes e Prédios AAA | Octis',
     seoTitleEn: 'Rent Office Space on Faria Lima, São Paulo | Octis Real Estate',
     seoDescriptionPt:
-      'Alugue lajes corporativas e conjuntos na Av. Brigadeiro Faria Lima e Pinheiros (SP). Compare edifícios Triple A (B32, Torre Faria Lima, Eldorado), valores por m² e test-fit gratuito.',
+      'Alugue lajes corporativas na Faria Lima e Pinheiros (SP). Compare torres Triple A (B32, Eldorado), valores por m² e test-fit gratuito com a Octis.',
     seoDescriptionEn:
-      'Lease Triple-A floorplates and corporate suites on Faria Lima Avenue & Pinheiros in São Paulo. Compare flagship towers, rent per sqm benchmarks, and free test-fits.',
+      'Lease Triple-A offices on Faria Lima & Pinheiros, São Paulo. Compare flagship towers, rent per sqm benchmarks, and free test-fits with Octis.',
     introPt:
       'A Avenida Brigadeiro Faria Lima e seu prolongamento em Pinheiros formam o principal centro financeiro e de tecnologia da América Latina. Com vacância historicamente baixa e alta disputa por lajes Triple A e edifícios boutique, a assessoria exclusiva de Tenant Representation da Octis mapeia disponibilidades off-market, compara o TCO real em 5 anos e negocia carência e benfeitorias via Carta de Intenção (LOI).',
     introEn:
@@ -167,7 +167,7 @@ export const corridorsData: CorridorHub[] = [
     seoTitlePt: 'Alugar Escritório na Av. Paulista e Jardins: Lajes | Octis',
     seoTitleEn: 'Rent Office Space on Paulista Avenue & Jardins | Octis',
     seoDescriptionPt:
-      'Alugue escritórios e lajes corporativas na Avenida Paulista, Alameda Santos e Jardins (SP). Veja Edifício CYK, Santos 2101, Alameda Santos 2477, Inspira Pamplona e Gabriel 1825.',
+      'Alugue escritórios e lajes corporativas na Av. Paulista, Al. Santos e Jardins (SP). Compare edifícios Triple A, metrô e plantas com a Octis.',
     seoDescriptionEn:
       'Lease corporate offices and floorplates on Paulista Avenue, Alameda Santos, and Jardins in São Paulo. Compare top buildings, subway access, and TCO.',
     introPt:
@@ -273,9 +273,9 @@ export const corridorsData: CorridorHub[] = [
     seoTitlePt: 'Alugar Escritório no Itaim Bibi e JK: Lajes Triple A | Octis',
     seoTitleEn: 'Rent Office Space in Itaim Bibi & JK, São Paulo | Octis',
     seoDescriptionPt:
-      'Alugue lajes Triple A e conjuntos corporativos no Itaim Bibi e Av. Juscelino Kubitschek (SP): Infinity Tower, São Paulo Corporate Towers, B32, JK Square e Condomínio São Luiz.',
+      'Alugue lajes Triple A no Itaim Bibi e Av. JK (SP): Infinity Tower, São Paulo Corporate Towers, B32 e JK Square. Consulte plantas com a Octis.',
     seoDescriptionEn:
-      'Lease Triple-A offices in Itaim Bibi and Juscelino Kubitschek Avenue in São Paulo: Infinity Tower, São Paulo Corporate Towers, B32, JK Square, and Condomínio São Luiz.',
+      'Lease Triple-A offices in Itaim Bibi & JK Avenue, São Paulo: Infinity Tower, SP Corporate Towers, B32 & JK Square. Check availability with Octis.',
     introPt:
       'O Itaim Bibi e a Avenida Presidente Juscelino Kubitschek concentram algumas das torres troféu mais valorizadas do país — como Infinity Tower, São Paulo Corporate Towers, Birmann 32 (B32), JK Square e Condomínio São Luiz. A Octis assessora empresas na busca de lajes e renegociação de contratos nesse eixo de altíssima demanda.',
     introEn:
@@ -369,9 +369,9 @@ export const corridorsData: CorridorHub[] = [
     seoTitlePt: 'Alugar Escritório na Vila Olímpia: Lajes e Conjuntos | Octis',
     seoTitleEn: 'Rent Office Space in Vila Olímpia, São Paulo | Octis',
     seoDescriptionPt:
-      'Alugue lajes corporativas e conjuntos comerciais na Vila Olímpia (SP): Millennium Office Park, Vila Olímpia Corporate, Dynamic Vila Olímpia e entorno do Shopping JK.',
+      'Alugue lajes corporativas e conjuntos na Vila Olímpia (SP): Millennium Office Park, Vila Olímpia Corporate e Dynamic. Consulte opções com a Octis.',
     seoDescriptionEn:
-      'Lease corporate offices and full floorplates in Vila Olímpia, São Paulo: Millennium Office Park, Vila Olímpia Corporate, Dynamic Vila Olímpia, and JK corridor towers.',
+      'Lease corporate offices and floorplates in Vila Olímpia, São Paulo: Millennium Office Park, Vila Olímpia Corporate & Dynamic. Ask Octis for options.',
     introPt:
       'A Vila Olímpia combina acesso direto à Marginal Pinheiros, Estação Vila Olímpia da CPTM (Linha 9-Esmeralda), Shopping JK Iguatemi e Shopping Vila Olímpia com uma das maiores ofertas de lajes corporativas eficientes de São Paulo — unindo padrão alto, boa proporção de vagas e valores mais competitivos que o miolo da Faria Lima.',
     introEn:
@@ -462,9 +462,9 @@ export const corridorsData: CorridorHub[] = [
     seoTitlePt: 'Alugar Escritório na Berrini e Chucri Zaidan: Lajes | Octis',
     seoTitleEn: 'Rent Office Space in Berrini & Chucri Zaidan, SP | Octis',
     seoDescriptionPt:
-      'Alugue lajes Triple A na Berrini, Brooklin e Av. Dr. Chucri Zaidan (SP): Rochaverá Corporate Towers, WT Morumbi, CENU, EZ Towers, Parque da Cidade e Continental Tower.',
+      'Alugue lajes Triple A na Berrini, Brooklin e Chucri Zaidan (SP): Rochaverá, WT Morumbi, CENU, EZ Towers e Parque da Cidade. Fale com a Octis.',
     seoDescriptionEn:
-      'Lease Triple-A floorplates in Berrini, Brooklin, and Chucri Zaidan in São Paulo: Rochaverá Corporate Towers, WT Morumbi, CENU, EZ Towers, Parque da Cidade, and Continental Tower.',
+      'Lease Triple-A floorplates in Berrini, Brooklin & Chucri Zaidan, SP: Rochaverá, WT Morumbi, CENU, EZ Towers & Parque da Cidade. Contact Octis.',
     introPt:
       'O corredor Berrini, Brooklin e Avenida Doutor Chucri Zaidan é o maior polo de grandes lajes Triple A modernas de São Paulo — abrigando complexos de classe mundial como Rochaverá Corporate Towers, WT Morumbi, CENU (Torre Norte), EZ Towers, Parque da Cidade e Continental Tower, com forte oferta para médias e grandes corporações e excelente relação custo-benefício.',
     introEn:
@@ -559,8 +559,8 @@ export const corridorsData: CorridorHub[] = [
     h1HighlightPt: 'Cajamar e Eixo Anhanguera–Bandeirantes',
     h1MainEn: 'Rent a Logistics Warehouse in',
     h1HighlightEn: 'Cajamar & Anhanguera–Bandeirantes',
-    seoTitlePt: 'Alugar Galpão Logístico em Cajamar (SP) — Módulos AAA | Octis',
-    seoTitleEn: 'Rent a Logistics Warehouse in Cajamar, SP — Class AAA | Octis',
+    seoTitlePt: 'Alugar Galpão Logístico em Cajamar (SP) | Octis',
+    seoTitleEn: 'Rent a Logistics Warehouse in Cajamar, SP | Octis',
     seoDescriptionPt:
       'Alugue galpão logístico em Cajamar (R$ 26–36/m², módulos de 1.500 a 50.000 m²) na Anhanguera e Bandeirantes. Condomínios AAA, pé-direito 12 m e Tenant Rep.',
     seoDescriptionEn:
@@ -658,8 +658,8 @@ export const corridorsData: CorridorHub[] = [
     h1HighlightPt: 'Guarulhos (Dutra, Fernão Dias e Aeroporto GRU)',
     h1MainEn: 'Rent a Logistics Warehouse in',
     h1HighlightEn: 'Guarulhos (Dutra, Fernão Dias & GRU Airport)',
-    seoTitlePt: 'Alugar Galpão Logístico em Guarulhos (SP) — Dutra e GRU | Octis',
-    seoTitleEn: 'Rent a Logistics Warehouse in Guarulhos, SP — Dutra & GRU | Octis',
+    seoTitlePt: 'Alugar Galpão Logístico em Guarulhos (SP) | Octis',
+    seoTitleEn: 'Rent a Logistics Warehouse in Guarulhos, SP | Octis',
     seoDescriptionPt:
       'Alugue galpão logístico AAA em Guarulhos (R$ 29–42/m², pé-direito 12 m) junto à Dutra, Fernão Dias e Aeroporto GRU. Consultoria gratuita ao inquilino.',
     seoDescriptionEn:
@@ -752,8 +752,8 @@ export const corridorsData: CorridorHub[] = [
     h1HighlightPt: 'Extrema (MG) — Rodovia Fernão Dias',
     h1MainEn: 'Rent a Logistics Warehouse in',
     h1HighlightEn: 'Extrema (MG) — Fernão Dias Corridor',
-    seoTitlePt: 'Alugar Galpão Logístico em Extrema (MG) — Módulos AAA | Octis',
-    seoTitleEn: 'Rent a Logistics Warehouse in Extrema, MG — Class AAA | Octis',
+    seoTitlePt: 'Alugar Galpão Logístico em Extrema (MG) | Octis',
+    seoTitleEn: 'Rent a Logistics Warehouse in Extrema, MG | Octis',
     seoDescriptionPt:
       'Alugue galpão logístico em Extrema (MG) a ~100 km de SP (R$ 22–30/m²): condomínios AAA na Fernão Dias, benefício fiscal de ICMS e assessoria sem conflito.',
     seoDescriptionEn:

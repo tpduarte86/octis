@@ -189,7 +189,7 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["FinancialService", "RealEstateAgent"],
+          "@type": ["Organization", "LocalBusiness", "RealEstateAgent", "FinancialService"],
           "@id": "https://octis.com.br/#organization",
           "name": "Octis Real Estate",
           "legalName": "Octis Real Estate",
@@ -257,7 +257,8 @@
             "Test-Fit Arquitetônico Corporativo",
             "Lei do Inquilinato (Lei 8.245/91)",
             "Certificado de Recebíveis Imobiliários (CRI)",
-            "Sale & Leaseback"
+            "Sale & Leaseback",
+            "Built to Suit (BTS)"
           ],
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
@@ -306,6 +307,15 @@
                   "name": "Sale & Leaseback",
                   "description": "Desmobilização patrimonial para liberar caixa com contratos de locação geralmente de 5 a 20 anos e opção de recompra do ativo pelo proprietário.",
                   "url": "https://octis.com.br/servicos/sale-and-leaseback"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Built to Suit (BTS)",
+                  "description": "Estruturação de fábricas, galpões, lojas e sedes construídas sob medida sem imobilizar CapEx, com contrato atípico de 10 a 20 anos (Art. 54-A) e aluguel dedutível no Lucro Real.",
+                  "url": "https://octis.com.br/servicos/built-to-suit"
                 }
               },
               {

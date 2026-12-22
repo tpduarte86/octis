@@ -10,7 +10,7 @@ const articleSeoMeta: Record<
   { titlePt: string; titleEn: string; descPt: string; descEn: string }
 > = {
   'quanto-custa-implantar-escritorio-corporativo-2027': {
-    titlePt: 'Preço de Reforma de Escritório por m² em SP (Guia 2027) | Octis',
+    titlePt: 'Reforma de Escritório por m² em SP (Guia 2027) | Octis',
     titleEn: 'Office Renovation & Fit-Out Cost per sqm in SP (2027 Guide)',
     descPt:
       'Quanto custa reformar e implantar escritório corporativo em SP (100 m² a 1.000 m²): tabela de preço por m² de obra, mobiliário, TI e aluguel para 2027.',
@@ -32,7 +32,7 @@ const articleSeoMeta: Record<
     descEn: 'How to spot excessive landlord rent hikes in offices and warehouses, challenge IGP-M spikes, and use certified market appraisals in negotiations.',
   },
   'acao-revisional-de-aluguel-requisitos-e-prazos': {
-    titlePt: 'Aluguel em Mercado Aquecido: Ficar ou Mudar? | Octis Real Estate',
+    titlePt: 'Aluguel em Mercado Aquecido: Ficar ou Mudar? | Octis',
     titleEn: 'Heated Market Rent: Stay or Relocate? | Octis Real Estate',
     descPt: 'Proprietário pediu aumento alto ou o dobro do aluguel? Veja como comparar o custo de ficar ou mudar e negociar com base em contratos reais.',
     descEn: 'Landlord asking double the rent in a heated market? Compare stay vs. relocation costs and negotiate commercial leases with real closed comps.',

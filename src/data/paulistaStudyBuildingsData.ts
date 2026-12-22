@@ -487,6 +487,14 @@ function toBuildingDetail(b: PresentationBuilding): BuildingDetail {
     b.certification ? ` · ${b.certification}` : ''
   }`;
 
+  const primaryNeighborhood = b.neighborhood.split('/')[0].trim();
+  const baseTitlePt = `${b.name} (${primaryNeighborhood}): Escritórios | Octis`;
+  const seoTitlePt =
+    baseTitlePt.length <= 60 ? baseTitlePt : `${b.name} (${primaryNeighborhood}) | Octis`;
+  const baseTitleEn = `${b.name} (${primaryNeighborhood}): Offices | Octis`;
+  const seoTitleEn =
+    baseTitleEn.length <= 60 ? baseTitleEn : `${b.name} (${primaryNeighborhood}) | Octis`;
+
   return {
     slug: b.slug,
     name: b.name,
@@ -522,13 +530,14 @@ function toBuildingDetail(b: PresentationBuilding): BuildingDetail {
     )} sqm typical)`,
     packageRangeSummaryPt: `${b.floors} · ${b.deliveryOrRetrofit}`,
     packageRangeSummaryEn: `${b.floors.replace('pavimentos', 'floors')} · ${b.deliveryOrRetrofit}`,
-    seoTitlePt: `${b.name} (${fullAddress} — ${b.neighborhood}) | Octis Real Estate`,
-    seoTitleEn: `${b.name} (${fullAddress} — ${b.neighborhood}, São Paulo) | Octis Real Estate`,
-    seoDescriptionPt: `Conheça o edifício corporativo ${b.name} na ${fullAddress} (${b.neighborhood}, São Paulo). Classe ${b.buildingClass}, lajes de ${b.typicalFloorplate}, ficha técnica, fotos e consultoria da Octis Real Estate.`,
-    seoDescriptionEn: `Explore ${b.name} corporate office building at ${fullAddress} (${b.neighborhood}, São Paulo). Class ${b.buildingClass}, ${b.typicalFloorplate.replace(
-      /m²/g,
-      'sqm'
-    )} floorplates, specs, photos, and Octis Tenant Representation.`,
+    seoTitlePt,
+    seoTitleEn,
+    seoDescriptionPt: `Alugar escritório no ${b.name} (${b.neighborhood}, SP): Classe ${b.buildingClass}, lajes de ~${formatIntPt(
+      b.standardFloorplateM2
+    )} m². Consulte plantas e disponibilidade com a Octis.`,
+    seoDescriptionEn: `Lease office space at ${b.name} (${b.neighborhood}, SP): Class ${b.buildingClass}, ~${formatIntEn(
+      b.standardFloorplateM2
+    )} sqm floors. Check floorplans and availability with Octis.`,
     overviewPt: [
       b.summary,
       `Localizado na ${fullAddress} (${b.neighborhood}), o ${b.name} conta com ${b.floors}, laje padrão de ${b.typicalFloorplate} e ${b.metroAccess.toLowerCase()}. Com a representação exclusiva de inquilinos da Octis Real Estate, sua empresa confirma disponibilidade atualizada em tempo real, recebe plantas técnicas em DWG para estudo de layout (test-fit) gratuito e negocia condições alinhadas aos valores efetivamente fechados na região da Paulista.`,

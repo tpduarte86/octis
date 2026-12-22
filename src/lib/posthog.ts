@@ -8,7 +8,9 @@ export const POSTHOG_PROJECT_TOKEN =
   'phc_m5GLytbYznFio3zS44b46bWAtbjEJYDLnnjPYJZRjkC8';
 
 export const POSTHOG_API_HOST =
-  viteEnv.VITE_POSTHOG_HOST || 'https://us.i.posthog.com';
+  viteEnv.VITE_POSTHOG_HOST || '/octis-data';
+
+export const POSTHOG_UI_HOST = 'https://us.posthog.com';
 
 export const POSTHOG_PROJECT_ID =
   viteEnv.VITE_POSTHOG_PROJECT_ID || '484121';
@@ -139,9 +141,18 @@ export function initPostHog(): Promise<PostHog | null> {
           return null;
         }
 
+        const resolvedApiHost =
+          POSTHOG_API_HOST.startsWith('http://') ||
+          POSTHOG_API_HOST.startsWith('https://')
+            ? POSTHOG_API_HOST
+            : `${window.location.origin}${
+                POSTHOG_API_HOST.startsWith('/') ? '' : '/'
+              }${POSTHOG_API_HOST}`;
+
         posthog.init(POSTHOG_PROJECT_TOKEN, {
-          api_host: POSTHOG_API_HOST,
-          person_profiles: 'identified_only',
+          api_host: resolvedApiHost,
+          ui_host: POSTHOG_UI_HOST,
+          person_profiles: 'always',
           capture_pageview: false,
           capture_pageleave: true,
           autocapture: true,

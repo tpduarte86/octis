@@ -132,12 +132,12 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     areaRangeSummaryEn: '856 to 925 sqm BOMA floorplates (~783 sqm net)',
     packageRangeSummaryPt: '8.656 m² ABL · Vão livre >20 m · Pé-direito 3,05 m · 181 vagas',
     packageRangeSummaryEn: '8,656 sqm GLA · >20 m clear span · 3.05 m ceiling · 181 stalls',
-    seoTitlePt: 'Paulista J. Safra Corporate (Av. Paulista, 1063) — Lajes Triple A | Octis',
-    seoTitleEn: 'Paulista J. Safra Corporate (Av. Paulista, 1063) — Triple-A Offices | Octis',
+    seoTitlePt: 'Paulista J. Safra Corporate: Lajes Triple A | Octis',
+    seoTitleEn: 'Paulista J. Safra Corporate: Triple-A Offices | Octis',
     seoDescriptionPt:
-      'Alugar laje no Paulista J. Safra Corporate (Av. Paulista, 1063, esquina Al. Campinas): Triple A LEED Gold da J. Safra Properties, lajes de 856 a 925 m², vão livre de 20 m, heliponto e plantas.',
+      'Alugar laje no Paulista J. Safra Corporate (Av. Paulista, 1063): Triple A LEED Gold, lajes de 856 a 925 m² e heliponto. Consulte com a Octis.',
     seoDescriptionEn:
-      'Lease Triple-A offices at Paulista J. Safra Corporate (Av. Paulista, 1063): LEED Gold tower by J. Safra Properties & Aflalo/Gasperini, 856–925 sqm plates, 20 m clear span, helipad & floorplans.',
+      'Lease Triple-A offices at Paulista J. Safra Corporate (Av. Paulista, 1063): LEED Gold, 856–925 sqm plates & helipad. Check floorplans with Octis.',
     overviewPt: [
       'Localizado na esquina icônica da Avenida Paulista, 1063 com a Alameda Campinas (Bela Vista / eixo Paulista-Jardins), o Paulista J. Safra Corporate é um dos edifícios corporativos Triple A mais exclusivos da Avenida Paulista. Desenvolvido pela J. Safra Properties e assinado pelo escritório aflalo/gasperini arquitetos (entregue em 2019), o projeto combina uma fachada curva em pele de vidro de alta performance solar com volume em pedra natural, esplanada integrada à calçada da Paulista e lobby monumental de pé-direito triplo (~11,5 a 12 metros).',
       'Com cerca de 8.560 a 8.656 m² de área locável total (15.556 m² de área construída e 74 m de altura), a torre oferece pavimentos corporativos de altíssima eficiência: lajes de 856 m² a 925 m² BOMA (aproximadamente 782 m² privativos), pé-direito livre de 3,05 metros e vão livre estrutural superior a 20 metros, sem pilares internos obstruindo a planta. A cobertura ainda conta com rooftop arborizado, pé-direito especial de 7,20 m e infraestrutura de heliponto.',
@@ -404,12 +404,12 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     areaRangeSummaryEn: '441 to 563 sqm suites · 1,125 sqm typical floorplate',
     packageRangeSummaryPt: '6.064 m² ABL · VRF · Piso elevado · BMS · 24h',
     packageRangeSummaryEn: '6,064 sqm GLA · VRF · Raised floor · BMS · 24/7',
-    seoTitlePt: 'Franca 303 (Alameda Franca, 303/313) — Alugar Conjuntos e Lajes | Octis',
-    seoTitleEn: 'Franca 303 (Alameda Franca, 303/313, Jardins) — Offices & Specs | Octis',
+    seoTitlePt: 'Franca 303 (Jardim Paulista): Escritórios | Octis',
+    seoTitleEn: 'Franca 303 (Jardim Paulista): Offices | Octis',
     seoDescriptionPt:
-      'Alugar escritório no Franca 303 (Alameda Franca, 303/313, Jardim Paulista): Classe A entregue em 2026 pela Idea!Zarvos e Jacobsen, laje de 1.125 m², conjuntos de 441 a 563 m² e plantas.',
+      'Alugar escritório no Franca 303 (Al. Franca, 303, Jardim Paulista): Classe A 2026 da Idea!Zarvos, conjuntos de 441 a 563 m². Fale com a Octis.',
     seoDescriptionEn:
-      'Lease Class A office space at Franca 303 (Alameda Franca, 303/313, Jardim Paulista): 2026 delivery by Idea!Zarvos & Jacobsen Arquitetura, 1,125 sqm plates and 441–563 sqm suites.',
+      'Lease Class A offices at Franca 303 (Jardim Paulista): 2026 delivery by Idea!Zarvos & Jacobsen, 441–563 sqm suites. Check options with Octis.',
     overviewPt: [
       'O Franca 303 é um edifício corporativo Classe A localizado na Alameda Franca, 303/313, esquina com a Avenida Nove de Julho, no coração do Jardim Paulista (região Jardim Paulista / Sul). Entregue em 2026 com incorporação e administração da Idea!Zarvos, projeto autoral da Jacobsen Arquitetura e construção da Rocontec (Rocha Construção e Tecnologia), o empreendimento combina arquitetura contemporânea, fachada com painéis metálicos e terraços ajardinados em um dos endereços mais valorizados dos Jardins.',
       'Sua ala corporativa multiusuário reúne 6.064 m² de área locável total distribuídos em 6 andares corporativos, com laje tipo de 1.125 m² e 9 vagas de garagem. Para dimensionamento de equipe, uma laje tipo de 1.125 m² comporta entre 112 e 140 postos de trabalho na régua de 8 a 10 m² por pessoa, atendendo também operações em conjuntos duplex com mezanino de 441 m² a 563 m².',
@@ -1314,8 +1314,8 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     areaRangeSummaryEn: '627 sqm to 1,254 sqm',
     packageRangeSummaryPt: 'R$ 225 mil a R$ 270 mil/mês (laje ~1.254 m²)',
     packageRangeSummaryEn: 'R$ 225k – R$ 270k/month (floor ~1,254 sqm)',
-    seoTitlePt: 'Millennium Office Park (Vila Olímpia): Aluguel de Lajes | Octis',
-    seoTitleEn: 'Millennium Office Park (Vila Olímpia): Office Leasing | Octis',
+    seoTitlePt: 'Millennium Office Park (Vila Olímpia): Lajes | Octis',
+    seoTitleEn: 'Millennium Office Park (Vila Olímpia): Offices | Octis',
     seoDescriptionPt: 'Alugue lajes de 1.254 m² ou conjuntos de 627 m² no Millennium Office Park (Av. Chedid Jafet, 222 — Vila Olímpia). Acesso ao JK Iguatemi e test-fit grátis.',
     seoDescriptionEn: 'Lease 1,254 sqm floors or ~627 sqm suites at Millennium Office Park (Av. Chedid Jafet, 222 — Vila Olímpia). Direct JK Iguatemi link and free test-fit.',
     overviewPt: [
@@ -2434,12 +2434,12 @@ export const buildingsData: BuildingDetail[] = applyBuildingEnrichments([
     areaRangeSummaryEn: '950 sqm per floor (10,230 sqm total)',
     packageRangeSummaryPt: '9 andares + rooftop · Entrega 2026',
     packageRangeSummaryEn: '9 floors + rooftop · 2026 delivery',
-    seoTitlePt: 'Edifício Quantum (Joaquim Floriano, 951 — Itaim Bibi) | Octis Real Estate',
-    seoTitleEn: 'Edifício Quantum (Rua Joaquim Floriano, 951 — Itaim Bibi) | Octis Real Estate',
+    seoTitlePt: 'Edifício Quantum (Itaim Bibi): Escritórios | Octis',
+    seoTitleEn: 'Edifício Quantum (Itaim Bibi): Offices | Octis',
     seoDescriptionPt:
-      'Conheça o Edifício Quantum na Rua Joaquim Floriano, 951 (Itaim Bibi). Lajes de cerca de 950 m², varandas em todos os andares, rooftop com auditório e consultoria da Octis.',
+      'Edifício Quantum na Rua Joaquim Floriano, 951 (Itaim Bibi): lajes de ~950 m², varandas e rooftop com auditório. Consulte plantas com a Octis.',
     seoDescriptionEn:
-      'Explore Edifício Quantum at Rua Joaquim Floriano, 951 in Itaim Bibi, São Paulo. Roughly 950 sqm floorplates, balconies on every floor, rooftop auditorium, and Octis advisory.',
+      'Edifício Quantum at Rua Joaquim Floriano, 951 (Itaim Bibi): ~950 sqm floorplates, balconies & rooftop auditorium. Check availability with Octis.',
     overviewPt: [
       'O Quantum fica na esquina da Rua Joaquim Floriano com a Rua Clodomiro Amazonas, no miolo do Itaim Bibi e a poucos minutos a pé da Avenida Faria Lima. Diferente das torres gigantes da região, o prédio tem porte mais reservado: são 9 andares de escritório mais o rooftop, com projeto assinado pela Athié Wohnrath em parceria com a Collaço e Monteiro Arquitetos.',
       'Cada laje tem cerca de 950 m² e formato bem reto, com os elevadores e banheiros concentrados nos fundos do pavimento. Na prática, isso ajuda muito na hora de desenhar o escritório, porque sobra mais espaço útil sem colunas atrapalhando. Todos os pavimentos contam com áreas abertas e varandas laterais — e no 6º andar, onde os dois volumes do prédio se encontram, a varanda dá a volta inteira no andar.',

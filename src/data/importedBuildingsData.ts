@@ -1285,8 +1285,8 @@ export const importedBuildingsData: BuildingDetail[] = [
     areaRangeSummaryEn: '647 sqm to 1,129 sqm per floor',
     packageRangeSummaryPt: '16 pavimentos · 12.562 m² totais',
     packageRangeSummaryEn: '16 floors · 12,562 sqm total',
-    seoTitlePt: 'Inspira Pinheiros (R. Pinheiros, 1226) — Alugar Lajes | Octis',
-    seoTitleEn: 'Inspira Pinheiros (Rua dos Pinheiros, 1226): Offices | Octis',
+    seoTitlePt: 'Inspira Pinheiros (Pinheiros): Alugar Lajes | Octis',
+    seoTitleEn: 'Inspira Pinheiros (Pinheiros): Offices | Octis',
     seoDescriptionPt: 'Inspira Pinheiros na Rua dos Pinheiros, 1226: torre boutique com lajes de 647 a 1.129 m² a 3 quadras da Faria Lima. Veja ficha técnica e disponibilidade.',
     seoDescriptionEn: 'Inspira Pinheiros at Rua dos Pinheiros, 1226: boutique tower with 647–1,129 sqm plates near Faria Lima. View technical specs and availability.',
     overviewPt: [
@@ -1717,7 +1717,7 @@ export const importedBuildingsData: BuildingDetail[] = [
     packageRangeSummaryEn: '~4,500 sqm BOMA · 100% Backup · EV Chargers',
     seoTitlePt: 'Gabriel 1825 (Jardim Europa) — Alugar Lajes e m² | Octis',
     seoTitleEn: 'Gabriel 1825 (Al. Gabriel Monteiro da Silva, 1825) | Octis',
-    seoDescriptionPt: 'Alugar escritório no Gabriel 1825 (Al. Gabriel Monteiro da Silva, 1825 — Jardim Europa): lajes de 856 a 3.140 m², bosque e gerador 100%. Plantas e test-fit grátis.',
+    seoDescriptionPt: 'Alugar escritório no Gabriel 1825 (Jardim Europa): lajes de 856 a 3.140 m², bosque e gerador 100%. Consulte plantas e test-fit grátis com a Octis.',
     seoDescriptionEn: 'Gabriel 1825 on Al. Gabriel Monteiro da Silva, 1825 (Jardim Europa): ~4,500 sqm BOMA, woodland plaza, wood terraces & 100% power. View specs & leasing.',
     overviewPt: [
       'Situado na Alameda Gabriel Monteiro da Silva, 1825, no Jardim Europa, o Gabriel 1825 combina arquitetura contemporânea de baixa verticalização com paisagismo marcante. O projeto soma cerca de 4.500 m² BOMA, com pavimentos entre 856 m² e 3.140 m².',

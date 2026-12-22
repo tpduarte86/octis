@@ -387,7 +387,7 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     scaleSummaryEn: '30 floors · 54,000 sqm GLA',
     seoTitlePt: 'B32 Birmann 32 (Faria Lima, 3732) — Alugar Lajes AAA | Octis',
     seoTitleEn: 'B32 — Birmann 32 (Faria Lima, 3732): Triple-A Tower | Octis',
-    seoDescriptionPt: 'Alugar escritório no B32 / Birmann 32 (Av. Faria Lima, 3732 — Itaim): torre Triple A com lajes de ~2.000 m² e LEED Platinum. Consulte disponibilidade e test-fit.',
+    seoDescriptionPt: 'Alugar escritório no B32 / Birmann 32 (Faria Lima, 3732): torre Triple A com lajes de ~2.000 m² e LEED Platinum. Consulte disponibilidade com a Octis.',
     seoDescriptionEn: 'B32 (Birmann 32) at Av. Brigadeiro Faria Lima, 3732 (Itaim Bibi): 30-story Triple-A tower, 54,000 sqm GLA, ~2,000 sqm floorplates & leasing info.',
     overviewPt: [
       'O Birmann 32 (B32) é um dos edifícios corporativos Triple A mais emblemáticos da Avenida Brigadeiro Faria Lima, combinando 54.000 m² de área locável em 30 pavimentos de 125 metros de altura com uma praça pública ativa e teatro integrado.',
@@ -1429,7 +1429,7 @@ const batch2Seeds: ImportedBuildingSeed[] = [
     scaleSummaryEn: '11 floors · 5,023 sqm GLA',
     seoTitlePt: 'Alameda Santos 2300 (Haddock Santos) — Alugar Salas | Octis',
     seoTitleEn: 'Haddock Santos (Paulista / Jardins) | Octis Real Estate',
-    seoDescriptionPt: 'Alugar escritório na Alameda Santos, 2300 (Ed. Haddock Santos — Paulista): conjuntos Classe A de 230 a 450 m² ao lado do metrô. Consulte disponibilidade e plantas.',
+    seoDescriptionPt: 'Alugar escritório na Al. Santos, 2300 (Haddock Santos, Paulista): conjuntos Classe A de 230 a 450 m² ao lado do metrô. Consulte plantas com a Octis.',
     seoDescriptionEn: 'Technical profile of Haddock Santos at Alameda Santos, 2300: 11 Class A floors from 230 to 450 sqm, 5,023 sqm GLA beside Paulista Ave.',
     overviewPt: [
       'Projetado pelo arquiteto Sérgio D’Ávila e localizado na Alameda Santos, 2300, esquina com a região da Rua Haddock Lobo, o Haddock Santos é um edifício boutique Classe A ideal para escritórios de advocacia, consultorias, family offices e empresas de tecnologia.',

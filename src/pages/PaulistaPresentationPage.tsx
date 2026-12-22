@@ -936,7 +936,7 @@ export function PaulistaPresentationPage() {
       <SEOHead
         titlePt="Apresentação Exclusiva · Região Paulista acima de 2.000 m² | Octis Real Estate"
         titleEn="Client Market Study · Paulista District > 2,000 sqm | Octis Real Estate"
-        descriptionPt="Pesquisa dedicada de 14 edifícios corporativos na região da Avenida Paulista acima de 2.000 m², com fotos, plantas baixas, mapas de implantação e quadro comparativo de custos."
+        descriptionPt="Pesquisa de 14 edifícios corporativos na Avenida Paulista acima de 2.000 m², com fotos, plantas baixas, mapas e quadro comparativo de custos."
         descriptionEn="Dedicated corporate market survey of 14 office buildings in the Paulista district above 2,000 sqm, featuring photography, floorplans, stacking plans, and comparative occupancy metrics."
         path={PAULISTA_STUDY_META.route}
         noindex={true}
