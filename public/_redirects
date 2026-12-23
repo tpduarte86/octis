@@ -46,5 +46,9 @@
 /construtora-que-compra-terreno    /vender-terreno-para-construtora 301
 /construtora-que-compra-casas      /vender-terreno-para-construtora 301
 
+# Building Aliases
+/edificios/auri-plaza-faria-lima   /edificios/auri-faria-lima 301
+/auri-plaza-faria-lima             /edificios/auri-faria-lima 301
+
 # Single Page App Routing (SPA fallback)
 /*                                 /index.html 200

@@ -34,6 +34,7 @@ const OFFICE_TITLE_OVERRIDES_PT: Record<string, string> = {
   'fujitsu': 'Edifício Fujitsu (Bela Vista): Alugar Escritório | Octis',
   'haddock-347': 'Haddock 347 (Cerqueira César): Alugar Escritório | Octis',
   'millenium-office-park': 'Millennium Office Park (Vila Olímpia): Alugar Lajes | Octis',
+  'auri-faria-lima': 'Auri Plaza Faria Lima (Vila Olímpia): Alugar Lajes | Octis',
 };
 
 const LOGISTICS_TITLE_OVERRIDES_PT: Record<string, string> = {

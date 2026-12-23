@@ -422,6 +422,7 @@ export const corridorsData: CorridorHub[] = [
     negotiationNoteEn:
       'Vila Olímpia offers strong liquidity for 300–3,000 sqm requirements. Running competitive LOIs across Chedid Jafet, Funchal, and Olimpíadas towers consistently unlocks better rent-free packages.',
     featuredSlugs: [
+      'auri-faria-lima',
       'millenium-office-park',
       'vila-olimpia-corporate',
       'dynamic-vila-olimpia',

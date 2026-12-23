@@ -338,6 +338,8 @@ export function AppRoutes() {
               <Route path="/simulador" element={<Navigate to="/simulador-escritorio" replace />} />
               <Route path="/calculadora-escritorio" element={<Navigate to="/simulador-escritorio" replace />} />
               <Route path="/edificios" element={<BuildingsDirectoryPage />} />
+              <Route path="/edificios/auri-plaza-faria-lima" element={<Navigate to="/edificios/auri-faria-lima" replace />} />
+              <Route path="/auri-plaza-faria-lima" element={<Navigate to="/edificios/auri-faria-lima" replace />} />
               <Route path="/edificios/:slug" element={<BuildingDetailPage />} />
 
               <Route path="/experiencia" element={<TrackRecordPage />} />
