@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import {
   ChevronRight,
@@ -22,7 +22,7 @@ import {
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { getBuildingBySlug, buildingsData } from '../data/buildingsData';
-import { getCorridorForBuilding } from '../data/corridorsData';
+import { getCorridorForBuilding, getNeighborBuildings } from '../data/corridorsData';
 import { trackLeadEvent } from '../lib/analytics';
 import { submitLead } from '../lib/leadSubmission';
 
@@ -46,6 +46,16 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMediaTab('all');
+    setSelectedImageIdx(0);
+    setImgErrorMap({});
+    setOpenFaqIdx(0);
+    setSubmitted(false);
+    setSubmitError(null);
+    setLastWhatsappUrl(null);
+  }, [activeSlug]);
 
   if (!building) {
     return <Navigate to="/edificios" replace />;
@@ -203,6 +213,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
 
   const otherBuildings = buildingsData.filter((b) => b.slug !== building.slug);
   const matchedCorridor = getCorridorForBuilding(building);
+  const neighborBuildings = getNeighborBuildings(building, buildingsData, 4);
 
   const schemaJson = isProfileOnly
     ? {
@@ -375,7 +386,7 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <Link
-              to={isLogistics ? '/alugar-galpao-logistico' : '/edificios'}
+              to={isLogistics ? '/alugar-galpao-logistico' : '/alugar-escritorio-sao-paulo'}
               className="hover:text-[#0a1d37] transition-colors"
             >
               {isLogistics
@@ -383,9 +394,26 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
                   ? 'Galpões Logísticos'
                   : 'Logistics Warehouses'
                 : isPt
-                  ? 'Edifícios'
-                  : 'Buildings'}
+                  ? 'Escritórios SP'
+                  : 'São Paulo Offices'}
             </Link>
+            {matchedCorridor && (
+              <>
+                <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
+                <Link
+                  to={`/${matchedCorridor.slug}`}
+                  className="hover:text-[#0a1d37] transition-colors"
+                >
+                  {isLogistics
+                    ? isPt
+                      ? `Galpões em ${matchedCorridor.namePt}`
+                      : `Warehouses in ${matchedCorridor.nameEn}`
+                    : isPt
+                      ? `Escritórios em ${matchedCorridor.namePt}`
+                      : `Offices in ${matchedCorridor.nameEn}`}
+                </Link>
+              </>
+            )}
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <span className="text-[#0a1d37] font-semibold">{building.name}</span>
           </nav>
@@ -406,6 +434,32 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-4 leading-tight font-normal max-w-2xl">
                   {building.name}
+                  <span className="block text-xl sm:text-2xl text-[#0a1d37] italic mt-1.5 font-normal">
+                    {isLogistics
+                      ? building.slug === 'patria-master-labs'
+                        ? isPt
+                          ? `Condomínio de Laboratórios para Alugar em ${building.city}/${building.state}`
+                          : `Laboratory & Logistics Park for Lease in ${building.city}/${building.state}`
+                        : isPt
+                          ? `Galpão Logístico para Alugar em ${building.city}/${building.state}`
+                          : `Logistics Warehouse for Lease in ${building.city}/${building.state}`
+                      : building.name
+                            .toLowerCase()
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .includes(
+                              building.neighborhood
+                                .toLowerCase()
+                                .normalize('NFD')
+                                .replace(/[\u0300-\u036f]/g, '')
+                            )
+                        ? isPt
+                          ? 'Alugar Escritório e Lajes Corporativas em São Paulo'
+                          : 'Office Space & Floorplates for Lease in São Paulo'
+                        : isPt
+                          ? `Alugar Escritório e Lajes em ${building.neighborhood}`
+                          : `Office Space & Floorplates for Lease in ${building.neighborhood}`}
+                  </span>
                 </h1>
 
                 <p className="text-sm sm:text-base text-gray-700 font-light leading-relaxed mb-5 max-w-xl">
@@ -1357,6 +1411,118 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
         </div>
       </section>
 
+      {/* Neighboring Buildings / Peer Interlinking */}
+      {neighborBuildings.length > 0 && (
+        <section className="py-14 bg-white border-t border-gray-200">
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-[#c59b27] font-semibold block mb-1.5">
+                  {isLogistics
+                    ? isPt
+                      ? 'Galpões Próximos'
+                      : 'Nearby Warehouses'
+                    : isPt
+                      ? 'Edifícios Vizinhos'
+                      : 'Neighboring Buildings'}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-serif text-gray-900 font-normal">
+                  {isLogistics
+                    ? isPt
+                      ? `Outros Galpões Logísticos ${matchedCorridor ? `em ${matchedCorridor.namePt}` : `em ${building.state}`}`
+                      : `Other Logistics Warehouses ${matchedCorridor ? `in ${matchedCorridor.nameEn}` : `in ${building.state}`}`
+                    : isPt
+                      ? `Outros Edifícios Corporativos ${matchedCorridor ? `em ${matchedCorridor.namePt}` : 'em São Paulo'}`
+                      : `Other Corporate Buildings ${matchedCorridor ? `in ${matchedCorridor.nameEn}` : 'in São Paulo'}`}
+                </h2>
+              </div>
+              <Link
+                to={
+                  matchedCorridor
+                    ? `/${matchedCorridor.slug}`
+                    : isLogistics
+                      ? '/alugar-galpao-logistico'
+                      : '/alugar-escritorio-sao-paulo'
+                }
+                className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5 shrink-0 transition-colors"
+              >
+                {matchedCorridor
+                  ? isLogistics
+                    ? isPt
+                      ? `Ver todos os galpões em ${matchedCorridor.namePt}`
+                      : `View all warehouses in ${matchedCorridor.nameEn}`
+                    : isPt
+                      ? `Ver todos os escritórios em ${matchedCorridor.namePt}`
+                      : `View all offices in ${matchedCorridor.nameEn}`
+                  : isLogistics
+                    ? isPt
+                      ? 'Ver todos os galpões logísticos'
+                      : 'View all logistics warehouses'
+                    : isPt
+                      ? 'Ver todos os escritórios em SP'
+                      : 'View all offices in SP'}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {neighborBuildings.map((nb) => {
+                const cover =
+                  nb.images.find((img) => img.category === 'photo') || nb.images[0];
+                return (
+                  <article
+                    key={nb.slug}
+                    className="bg-white border border-gray-200 hover:border-[#0a1d37] transition-colors flex flex-col justify-between group"
+                  >
+                    <div>
+                      <Link
+                        to={`/edificios/${nb.slug}`}
+                        className="block aspect-[16/10] bg-slate-100 overflow-hidden"
+                      >
+                        {cover && (
+                          <img
+                            src={cover.src}
+                            alt={isPt ? cover.altPt : cover.altEn}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                          />
+                        )}
+                      </Link>
+                      <div className="p-4">
+                        <span className="text-[11px] uppercase tracking-wider text-gray-500 font-medium block mb-1">
+                          {isLogistics ? `${nb.city}/${nb.state}` : nb.neighborhood}
+                        </span>
+                        <h3 className="text-base font-serif text-gray-900 group-hover:text-[#0a1d37] font-normal mb-1.5 leading-snug">
+                          <Link
+                            to={`/edificios/${nb.slug}`}
+                            className="hover:text-[#c59b27] transition-colors"
+                          >
+                            {nb.name}
+                          </Link>
+                        </h3>
+                        <p className="text-xs text-gray-600 font-light tabular-nums">
+                          {isPt ? nb.areaRangeSummaryPt : nb.areaRangeSummaryEn}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-4 py-3 bg-[#f8fafc] border-t border-gray-100">
+                      <Link
+                        to={`/edificios/${nb.slug}`}
+                        className="text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] inline-flex items-center gap-1.5 transition-colors"
+                      >
+                        {isPt ? 'Ver ficha técnica' : 'View profile'}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Footer Strip: Corridor Hub Reverse-Interlinking & Directory */}
       <section className="py-12 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -1404,11 +1570,11 @@ export function BuildingDetailPage({ slug: propSlug }: BuildingDetailPageProps) 
               >
                 {isLogistics
                   ? isPt
-                    ? `Alugar Galpão — ${matchedCorridor.namePt}`
-                    : `Warehouses in ${matchedCorridor.nameEn}`
+                    ? `Outros galpões para alugar em ${matchedCorridor.namePt}`
+                    : `More warehouses for lease in ${matchedCorridor.nameEn}`
                   : isPt
-                    ? `Alugar Escritório — ${matchedCorridor.namePt}`
-                    : `Offices in ${matchedCorridor.nameEn}`}
+                    ? `Outros escritórios para alugar em ${matchedCorridor.namePt}`
+                    : `More offices for lease in ${matchedCorridor.nameEn}`}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}

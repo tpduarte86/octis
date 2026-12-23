@@ -175,6 +175,54 @@ export function Footer() {
           </div>
 
         </div>
+
+        {/* Regional Corridors Strip (Money Hub Internal Linking) */}
+        <div className="border-t border-slate-800/80 pt-8 pb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <p className="text-white font-serif text-sm mb-3">
+                {language === 'en'
+                  ? 'Corporate Office Corridors (São Paulo)'
+                  : 'Escritórios para Alugar por Região (SP)'}
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                <Link to="/alugar-escritorio-faria-lima" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Offices on Faria Lima' : 'Alugar Escritório na Faria Lima'}
+                </Link>
+                <Link to="/alugar-escritorio-itaim-bibi" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Offices in Itaim Bibi' : 'Alugar Escritório no Itaim Bibi'}
+                </Link>
+                <Link to="/alugar-escritorio-vila-olimpia" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Offices in Vila Olímpia' : 'Alugar Escritório na Vila Olímpia'}
+                </Link>
+                <Link to="/alugar-escritorio-paulista-jardins" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Offices on Paulista Avenue' : 'Alugar Escritório na Av. Paulista'}
+                </Link>
+                <Link to="/alugar-escritorio-berrini-chucri-zaidan" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Offices in Berrini & Chucri Zaidan' : 'Alugar Escritório na Berrini'}
+                </Link>
+              </div>
+            </div>
+            <div>
+              <p className="text-white font-serif text-sm mb-3">
+                {language === 'en'
+                  ? 'Logistics Warehouse Corridors'
+                  : 'Galpões Logísticos para Alugar por Polo'}
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                <Link to="/alugar-galpao-guarulhos" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Warehouses for Lease in Guarulhos' : 'Galpão para Alugar em Guarulhos'}
+                </Link>
+                <Link to="/alugar-galpao-cajamar" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Warehouses for Lease in Cajamar' : 'Galpão Logístico em Cajamar'}
+                </Link>
+                <Link to="/alugar-galpao-extrema-mg" className="text-gray-300 hover:text-[#c59b27] transition-colors font-light">
+                  {language === 'en' ? 'Warehouses for Lease in Extrema (MG)' : 'Galpão Logístico em Extrema (MG)'}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
         
         {/* Bottom bar */}
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-light">

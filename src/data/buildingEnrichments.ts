@@ -1,4 +1,5 @@
 import type { BuildingDetail, BuildingImage, BuildingSpec } from './buildingsData';
+import { optimizeBuildingSeoTitles } from './buildingSeoTitles';
 
 export interface BuildingEnrichment {
   extraImage: BuildingImage;
@@ -1485,48 +1486,6 @@ export const buildingEnrichments: Record<string, BuildingEnrichment> = {
   },
 };
 
-function normalizeBuildingSeoTitle(
-  raw: string,
-  b: BuildingDetail,
-  lang: 'pt' | 'en'
-): string {
-  const MAX_LEN = 60;
-  let title = raw.replace(/\s+/g, ' ').trim();
-  if (title.length <= MAX_LEN) return title;
-
-  // 1. Replace verbose brand suffix with compact "| Octis"
-  title = title.replace(/\s*\|\s*Octis Real Estate$/i, ' | Octis');
-  if (title.length <= MAX_LEN) return title;
-
-  // 2. Remove redundant developer/parenthetical tags if still over 60
-  title = title
-    .replace(/\s*\(Fulwood\)/gi, '')
-    .replace(/\s*—\s*Alugar Lajes e Plantas/i, ': Lajes')
-    .replace(/\s*—\s*Alugar Salas e Lajes/i, ': Lajes')
-    .replace(/\s*—\s*Alugar Lajes Triple A/i, ': Lajes AAA')
-    .replace(/\s*—\s*Alugar Lajes AAA/i, ': Lajes AAA')
-    .replace(/\s*—\s*Alugar Lajes/i, ': Lajes')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (title.length <= MAX_LEN) return title;
-
-  // 3. Clean front-loaded fallback built from building name + primary location + "| Octis"
-  const primaryArea =
-    b.assetType === 'logistics'
-      ? `${b.city}/${b.state}`
-      : (b.neighborhood || b.city).split('/')[0].trim();
-
-  const cleanName = b.name.replace(/\s*—\s*.*$/, '').trim();
-  const withLoc = `${cleanName} (${primaryArea}) | Octis`;
-  if (withLoc.length <= MAX_LEN) return withLoc;
-
-  const nameOnly = `${cleanName} | Octis`;
-  if (nameOnly.length <= MAX_LEN) return nameOnly;
-
-  const fallbackPrefix = lang === 'pt' ? ' | Octis' : ' | Octis';
-  return `${cleanName.slice(0, MAX_LEN - fallbackPrefix.length).trim()}${fallbackPrefix}`;
-}
-
 function normalizeBuildingSeoDescription(
   raw: string,
   b: BuildingDetail,
@@ -1608,15 +1567,12 @@ function normalizeBuildingSeoDescription(
 export function applyBuildingEnrichments(buildings: BuildingDetail[]): BuildingDetail[] {
   return buildings.map((b) => {
     const enrichment = buildingEnrichments[b.slug];
-
-    let nextImages = b.images;
-    let nextSpecs = b.specs;
-    let nextHighlightsPt = b.highlightsPt;
-    let nextHighlightsEn = b.highlightsEn;
+    let enriched = b;
 
     if (enrichment) {
       // Insert the new photo right before the first floorplan image (or at the end if all are photos)
       const alreadyHasImage = b.images.some((img) => img.src === enrichment.extraImage.src);
+      let nextImages = b.images;
       if (!alreadyHasImage) {
         const firstFloorplanIdx = b.images.findIndex((img) => img.category === 'floorplan');
         if (firstFloorplanIdx >= 0) {
@@ -1630,27 +1586,32 @@ export function applyBuildingEnrichments(buildings: BuildingDetail[]): BuildingD
         }
       }
 
-      if (enrichment.extraSpecs) {
-        nextSpecs = [...b.specs, ...enrichment.extraSpecs];
-      }
-      if (enrichment.extraHighlightsPt) {
-        nextHighlightsPt = [...b.highlightsPt, ...enrichment.extraHighlightsPt];
-      }
-      if (enrichment.extraHighlightsEn) {
-        nextHighlightsEn = [...b.highlightsEn, ...enrichment.extraHighlightsEn];
-      }
+      const nextSpecs = enrichment.extraSpecs
+        ? [...b.specs, ...enrichment.extraSpecs]
+        : b.specs;
+
+      const nextHighlightsPt = enrichment.extraHighlightsPt
+        ? [...b.highlightsPt, ...enrichment.extraHighlightsPt]
+        : b.highlightsPt;
+
+      const nextHighlightsEn = enrichment.extraHighlightsEn
+        ? [...b.highlightsEn, ...enrichment.extraHighlightsEn]
+        : b.highlightsEn;
+
+      enriched = {
+        ...b,
+        images: nextImages,
+        specs: nextSpecs,
+        highlightsPt: nextHighlightsPt,
+        highlightsEn: nextHighlightsEn,
+      };
     }
 
     return {
-      ...b,
-      seoTitlePt: normalizeBuildingSeoTitle(b.seoTitlePt, b, 'pt'),
-      seoTitleEn: normalizeBuildingSeoTitle(b.seoTitleEn, b, 'en'),
-      seoDescriptionPt: normalizeBuildingSeoDescription(b.seoDescriptionPt, b, 'pt'),
-      seoDescriptionEn: normalizeBuildingSeoDescription(b.seoDescriptionEn, b, 'en'),
-      images: nextImages,
-      specs: nextSpecs,
-      highlightsPt: nextHighlightsPt,
-      highlightsEn: nextHighlightsEn,
+      ...enriched,
+      seoDescriptionPt: normalizeBuildingSeoDescription(enriched.seoDescriptionPt, enriched, 'pt'),
+      seoDescriptionEn: normalizeBuildingSeoDescription(enriched.seoDescriptionEn, enriched, 'en'),
+      ...optimizeBuildingSeoTitles(enriched),
     };
   });
 }

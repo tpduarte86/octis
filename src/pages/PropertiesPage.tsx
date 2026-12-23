@@ -11,8 +11,8 @@ export function PropertiesPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Imóveis Corporativos e Galpões | Octis Real Estate"
-        titleEn="Corporate Offices & Warehouses | Octis Real Estate"
+        titlePt="Imóveis Comerciais e Corporativos para Alugar em SP | Octis"
+        titleEn="Commercial Properties & Warehouses for Lease in SP | Octis"
         descriptionPt="Atendemos todas as classes de imóveis no Brasil: residenciais, galpões logísticos, lajes corporativas, prédios comerciais e loteamentos."
         descriptionEn="Octis Real Estate covers all property types across Brazil: residential communities, logistics warehouses, corporate offices, and land."
         path="/imoveis"
@@ -39,11 +39,13 @@ export function PropertiesPage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 mb-6 leading-tight max-w-4xl font-normal">
             {language === 'en' ? (
               <>
-                All Real Estate Asset Classes: <span className="text-[#0a1d37] italic">From Entry-Level to Class AAA</span>
+                Commercial &amp; Corporate Properties:{' '}
+                <span className="text-[#0a1d37] italic">Offices, Warehouses &amp; Class AAA</span>
               </>
             ) : (
               <>
-                Todas as Classes de Imóveis: <span className="text-[#0a1d37] italic">Do Mais Simples ao Padrão AAA</span>
+                Imóveis Comerciais e Corporativos:{' '}
+                <span className="text-[#0a1d37] italic">Escritórios, Galpões e Ativos AAA</span>
               </>
             )}
           </h1>

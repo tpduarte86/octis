@@ -112,6 +112,7 @@ export const corridorsData: CorridorHub[] = [
       'birmann-32',
       'torre-faria-lima',
       'faria-lima-4440',
+      'veracruz-ii',
       'faria-lima-square',
       'fl-office',
       'vista-faria-lima',
@@ -524,7 +525,6 @@ export const corridorsData: CorridorHub[] = [
       'berrini-500',
       'o-parque-torre-orvalho',
       'birmann-12',
-      'veracruz-ii',
       'viva-torre-corporativa',
       'cenesp',
     ],
@@ -892,24 +892,146 @@ export function getCorridorForBuilding(building: {
   const bySlug = sameCategory.find((c) => c.featuredSlugs.includes(building.slug));
   if (bySlug) return bySlug;
 
-  // 2. Direct matchNeighborhoods / matchCities match
+  // 2. Direct matchNeighborhoods / matchCities match (supports compound names like "Consolação / Cerqueira César")
   const nbLower = building.neighborhood.trim().toLowerCase();
+  const nbParts = nbLower
+    .split(/[\/,]/)
+    .map((part) => part.trim())
+    .filter(Boolean);
   const cityLower = building.city.trim().toLowerCase();
 
   const byAttr = sameCategory.find(
     (c) =>
-      c.matchNeighborhoods?.some((n) => n.toLowerCase() === nbLower) ||
-      c.matchCities?.some((ct) => ct.toLowerCase() === cityLower)
+      c.matchNeighborhoods?.some((n) => {
+        const target = n.toLowerCase();
+        return target === nbLower || nbParts.includes(target);
+      }) || c.matchCities?.some((ct) => ct.toLowerCase() === cityLower)
   );
   if (byAttr) return byAttr;
 
   // 3. Secondary neighborhood-to-corridor mapping for SP office towers
   if (category === 'office') {
-    const mappedSlug = NEIGHBORHOOD_TO_CORRIDOR[nbLower];
+    const mappedSlug =
+      NEIGHBORHOOD_TO_CORRIDOR[nbLower] ||
+      nbParts.map((part) => NEIGHBORHOOD_TO_CORRIDOR[part]).find(Boolean);
     if (mappedSlug) {
       return sameCategory.find((c) => c.slug === mappedSlug);
     }
   }
 
   return undefined;
+}
+
+export interface CorridorBuildingRef {
+  slug: string;
+  name: string;
+  assetType?: 'office' | 'logistics';
+  neighborhood: string;
+  city: string;
+  state: string;
+}
+
+export function getBuildingsForCorridor<T extends CorridorBuildingRef>(
+  hub: CorridorHub,
+  allBuildings: T[]
+): T[] {
+  const isLogistics = hub.category === 'logistics';
+  const featuredSet = new Set(hub.featuredSlugs);
+
+  const featured = hub.featuredSlugs
+    .map((s) => allBuildings.find((b) => b.slug === s))
+    .filter((b): b is T => Boolean(b));
+
+  const extras = allBuildings.filter((b) => {
+    if (featuredSet.has(b.slug)) return false;
+    if ((b.assetType === 'logistics') !== isLogistics) return false;
+    const nbLower = b.neighborhood.trim().toLowerCase();
+    const nbParts = nbLower
+      .split(/[\/,]/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const cityLower = b.city.trim().toLowerCase();
+
+    if (
+      hub.matchNeighborhoods?.some((n) => {
+        const target = n.toLowerCase();
+        return target === nbLower || nbParts.includes(target);
+      })
+    ) {
+      return true;
+    }
+    if (hub.matchCities?.some((c) => c.toLowerCase() === cityLower)) {
+      return true;
+    }
+    return getCorridorForBuilding(b)?.slug === hub.slug;
+  });
+
+  return [...featured, ...extras];
+}
+
+function getPeerClusterKey(b: CorridorBuildingRef): string {
+  const corridor = getCorridorForBuilding(b);
+
+  if (b.assetType === 'logistics') {
+    if (corridor) return `logistics:${corridor.slug}`;
+    if (b.state.toUpperCase() === 'SP') return 'logistics:sp-outros';
+    return 'logistics:brasil-outros';
+  }
+
+  if (
+    corridor?.slug === 'alugar-escritorio-itaim-bibi' ||
+    corridor?.slug === 'alugar-escritorio-vila-olimpia'
+  ) {
+    return 'office:itaim-vila-olimpia';
+  }
+  if (corridor) return `office:${corridor.slug}`;
+
+  if (b.neighborhood.trim().toLowerCase() === 'indianópolis') {
+    return 'office:itaim-vila-olimpia';
+  }
+  return 'office:alugar-escritorio-faria-lima';
+}
+
+export function getNeighborBuildings<T extends CorridorBuildingRef>(
+  building: T,
+  allBuildings: T[],
+  count = 4
+): T[] {
+  const clusterKey = getPeerClusterKey(building);
+  const cluster = allBuildings
+    .filter((b) => getPeerClusterKey(b) === clusterKey)
+    .sort(
+      (a, b) =>
+        a.state.localeCompare(b.state, 'pt-BR') ||
+        a.city.localeCompare(b.city, 'pt-BR') ||
+        a.neighborhood.localeCompare(b.neighborhood, 'pt-BR') ||
+        a.name.localeCompare(b.name, 'pt-BR') ||
+        a.slug.localeCompare(b.slug, 'pt-BR')
+    );
+
+  const n = cluster.length;
+  const idx = cluster.findIndex((b) => b.slug === building.slug);
+  if (idx === -1 || n <= 1) return [];
+
+  const targetCount = Math.min(count, n - 1);
+  const offsets: number[] =
+    targetCount === 4
+      ? [-2, -1, 1, 2]
+      : Array.from({ length: n - 1 }, (_, i) => {
+          const step = Math.floor(i / 2) + 1;
+          return i % 2 === 0 ? -step : step;
+        });
+
+  const neighbors: T[] = [];
+  const seen = new Set<string>([building.slug]);
+  for (const offset of offsets) {
+    if (neighbors.length >= targetCount) break;
+    const candidate = cluster[((idx + offset) % n + n) % n];
+    if (!seen.has(candidate.slug)) {
+      seen.add(candidate.slug);
+      neighbors.push(candidate);
+    }
+  }
+
+  return neighbors;
 }

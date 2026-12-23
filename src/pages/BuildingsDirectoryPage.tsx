@@ -281,8 +281,8 @@ export function BuildingsDirectoryPage() {
   return (
     <div className="pt-20 min-h-screen bg-white text-gray-900">
       <SEOHead
-        titlePt="Edifícios Corporativos e Galpões no Brasil | Octis"
-        titleEn="Corporate Buildings & Warehouses Directory | Octis"
+        titlePt="Edifícios Corporativos e Galpões para Alugar em SP | Octis"
+        titleEn="Corporate Buildings & Warehouses for Lease | Octis"
         descriptionPt="Consulte o índice de edifícios corporativos em São Paulo e galpões logísticos no Brasil por região, tipo de ativo e intenção de locação."
         descriptionEn="Browse corporate office buildings in São Paulo and logistics warehouses across Brazil by region, asset type, and leasing intent."
         path="/edificios"
@@ -312,8 +312,8 @@ export function BuildingsDirectoryPage() {
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-gray-900 mb-4 leading-tight max-w-4xl font-normal">
             {isPt
-              ? 'Índice de Edifícios Corporativos e Galpões'
-              : 'Corporate Buildings & Warehouses Directory'}
+              ? 'Edifícios Corporativos e Galpões para Alugar'
+              : 'Corporate Buildings & Warehouses for Lease'}
           </h1>
 
           <p className="text-sm sm:text-base text-gray-600 font-light max-w-3xl leading-relaxed">

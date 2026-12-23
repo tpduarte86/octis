@@ -13,8 +13,8 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
-import { buildingsData, type BuildingDetail } from '../data/buildingsData';
-import { corridorsData, getCorridorBySlug } from '../data/corridorsData';
+import { buildingsData } from '../data/buildingsData';
+import { corridorsData, getBuildingsForCorridor, getCorridorBySlug } from '../data/corridorsData';
 
 interface CorridorHubPageProps {
   slug: string;
@@ -32,26 +32,7 @@ export function CorridorHubPage({ slug }: CorridorHubPageProps) {
 
   const isLogistics = hub.category === 'logistics';
 
-  // Build ordered list of real buildings in this corridor: featuredSlugs first, then matching neighborhood/city
-  const featuredSet = new Set(hub.featuredSlugs);
-  const featuredBuildings: BuildingDetail[] = hub.featuredSlugs
-    .map((s) => buildingsData.find((b) => b.slug === s))
-    .filter((b): b is BuildingDetail => Boolean(b));
-
-  const matchedExtras: BuildingDetail[] = buildingsData.filter((b) => {
-    if (featuredSet.has(b.slug)) return false;
-    const bIsLog = b.assetType === 'logistics';
-    if (bIsLog !== isLogistics) return false;
-    if (hub.matchNeighborhoods?.some((n) => b.neighborhood.toLowerCase() === n.toLowerCase())) {
-      return true;
-    }
-    if (hub.matchCities?.some((c) => b.city.toLowerCase() === c.toLowerCase())) {
-      return true;
-    }
-    return false;
-  });
-
-  const corridorBuildings = [...featuredBuildings, ...matchedExtras];
+  const corridorBuildings = getBuildingsForCorridor(hub, buildingsData);
   const siblingCorridors = corridorsData.filter(
     (c) => c.category === hub.category && c.slug !== hub.slug
   );
@@ -82,7 +63,7 @@ export function CorridorHubPage({ slug }: CorridorHubPageProps) {
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: corridorBuildings.length,
-          itemListElement: corridorBuildings.slice(0, 12).map((b, idx) => ({
+          itemListElement: corridorBuildings.map((b, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
             name: b.name,

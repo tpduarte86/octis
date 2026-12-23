@@ -48,11 +48,13 @@ export function Hero() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-gray-900 font-normal leading-[1.15] tracking-tight">
               {language === 'en' ? (
                 <>
-                  Real Estate Transactions &amp; <span className="text-[#0a1d37] italic">Capital Funding</span>
+                  Office &amp; Logistics Warehouse Leasing{' '}
+                  <span className="text-[#0a1d37] italic">in São Paulo</span>
                 </>
               ) : (
                 <>
-                  Transações e <span className="text-[#0a1d37] italic">Funding Imobiliário</span>
+                  Aluguel de Escritórios e Galpões{' '}
+                  <span className="text-[#0a1d37] italic">em São Paulo</span>
                 </>
               )}
             </h1>
@@ -61,8 +63,8 @@ export function Hero() {
           <div className="lg:col-span-4">
             <p className="text-gray-600 text-sm md:text-base font-light leading-relaxed mb-6">
               {language === 'en'
-                ? 'Corporate offices in São Paulo, logistics warehouses, lease renegotiation, acquisitions, and CRI funding across Brazil.'
-                : 'Imóvel corporativo em São Paulo, locação de escritórios e galpões logísticos, renegociação de aluguel, compra, venda e CRI em todo o Brasil.'}
+                ? 'Tenant Representation, corporate office and logistics warehouse leasing, lease renegotiation, acquisitions, and CRI funding across Brazil.'
+                : 'Tenant Representation, locação de escritórios e galpões logísticos, renegociação de aluguel, compra, venda e CRI em São Paulo e todo o Brasil.'}
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -103,7 +105,7 @@ export function Hero() {
                 to="/edificios"
                 className="font-medium text-[#0a1d37] underline decoration-gray-300 hover:decoration-[#c59b27] underline-offset-4 transition-colors"
               >
-                {language === 'en' ? '50 SP Buildings' : 'Edifícios em SP'}
+                {language === 'en' ? 'SP Buildings' : 'Edifícios em SP'}
               </Link>
             </div>
           </div>

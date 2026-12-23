@@ -193,21 +193,39 @@ export function TenantRepresentationPage() {
           region: 'São Paulo: Eixos Corporativos',
           locations: 'Faria Lima, Itaim Bibi, Avenida Paulista, Berrini, Vila Olímpia, Chucri Zaidan e Pinheiros.',
           focus: 'Lajes corporativas, edifícios monousuários e sedes administrativas.',
+          links: [
+            { label: 'Alugar escritório na Faria Lima', to: '/alugar-escritorio-faria-lima' },
+            { label: 'Itaim Bibi', to: '/alugar-escritorio-itaim-bibi' },
+            { label: 'Vila Olímpia', to: '/alugar-escritorio-vila-olimpia' },
+            { label: 'Av. Paulista', to: '/alugar-escritorio-paulista-jardins' },
+            { label: 'Berrini e Chucri Zaidan', to: '/alugar-escritorio-berrini-chucri-zaidan' },
+          ],
         },
         {
           region: 'Grande São Paulo & Interior (Logística)',
           locations: 'Alphaville, Barueri, Guarulhos, Cajamar, Jundiaí, Campinas, Extrema-Fernão Dias e Castello Branco.',
           focus: 'Galpões logísticos, centros de distribuição, cross-docking e Built-to-Suit.',
+          links: [
+            { label: 'Galpão para alugar em Guarulhos', to: '/alugar-galpao-guarulhos' },
+            { label: 'Galpão logístico em Cajamar', to: '/alugar-galpao-cajamar' },
+            { label: 'Todos os galpões logísticos', to: '/alugar-galpao-logistico' },
+          ],
         },
         {
           region: 'Rio de Janeiro & Minas Gerais',
           locations: 'Centro RJ, Zona Sul, Barra da Tijuca, Belo Horizonte, Contagem e Polo Sul de Minas (Extrema).',
           focus: 'Escritórios regionais, operações industriais e centros de distribuição interestaduais.',
+          links: [
+            { label: 'Galpão logístico em Extrema (MG)', to: '/alugar-galpao-extrema-mg' },
+          ],
         },
         {
           region: 'Região Sul & Corredores Portuários',
           locations: 'Curitiba, São José dos Pinhais, Joinville, Itajaí, Navegantes, Florianópolis e Porto Alegre.',
           focus: 'Parques industriais, retroáreas portuárias de Santa Catarina e escritórios corporativos.',
+          links: [
+            { label: 'Ver portfólio de imóveis', to: '/edificios' },
+          ],
         },
       ]
     : [
@@ -215,21 +233,39 @@ export function TenantRepresentationPage() {
           region: 'São Paulo: Prime Office Corridors',
           locations: 'Faria Lima, Itaim Bibi, Paulista Avenue, Berrini, Vila Olímpia, Chucri Zaidan, and Pinheiros.',
           focus: 'Corporate floorplates, single-tenant headquarters, and office suites.',
+          links: [
+            { label: 'Offices on Faria Lima', to: '/alugar-escritorio-faria-lima' },
+            { label: 'Itaim Bibi', to: '/alugar-escritorio-itaim-bibi' },
+            { label: 'Vila Olímpia', to: '/alugar-escritorio-vila-olimpia' },
+            { label: 'Paulista Avenue', to: '/alugar-escritorio-paulista-jardins' },
+            { label: 'Berrini & Chucri Zaidan', to: '/alugar-escritorio-berrini-chucri-zaidan' },
+          ],
         },
         {
           region: 'Greater São Paulo & Industrial Belt',
           locations: 'Alphaville, Barueri, Guarulhos, Cajamar, Jundiaí, Campinas, and Castello Branco corridor.',
           focus: 'Logistics warehouses, e-commerce fulfillment parks, and Built-to-Suit hubs.',
+          links: [
+            { label: 'Warehouses in Guarulhos', to: '/alugar-galpao-guarulhos' },
+            { label: 'Warehouses in Cajamar', to: '/alugar-galpao-cajamar' },
+            { label: 'All logistics warehouses', to: '/alugar-galpao-logistico' },
+          ],
         },
         {
           region: 'Rio de Janeiro & Minas Gerais',
           locations: 'Rio CBD, Zona Sul, Barra da Tijuca, Belo Horizonte, Contagem, and Extrema logistics hub.',
           focus: 'Regional headquarters, industrial plants, and interstate distribution hubs.',
+          links: [
+            { label: 'Warehouses in Extrema (MG)', to: '/alugar-galpao-extrema-mg' },
+          ],
         },
         {
           region: 'Southern Brazil & Port Corridors',
           locations: 'Curitiba, Joinville, Itajaí, Navegantes (Santa Catarina port axis), Florianópolis, and Porto Alegre.',
           focus: 'Port-adjacent logistics parks, industrial plants, and corporate offices.',
+          links: [
+            { label: 'Browse property directory', to: '/edificios' },
+          ],
         },
       ];
 
@@ -701,15 +737,30 @@ export function TenantRepresentationPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {geoHubs.map((hub, idx) => (
-              <div key={idx} className="p-7 bg-white border border-gray-200">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <MapPin className="w-4 h-4 text-[#c59b27] shrink-0" />
-                  <h3 className="text-lg font-serif text-gray-900 font-normal">{hub.region}</h3>
+              <div key={idx} className="p-7 bg-white border border-gray-200 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <MapPin className="w-4 h-4 text-[#c59b27] shrink-0" />
+                    <h3 className="text-lg font-serif text-gray-900 font-normal">{hub.region}</h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-800 font-normal mb-2 leading-relaxed">
+                    {hub.locations}
+                  </p>
+                  <p className="text-xs text-gray-500 font-light">{hub.focus}</p>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-800 font-normal mb-2 leading-relaxed">
-                  {hub.locations}
-                </p>
-                <p className="text-xs text-gray-500 font-light">{hub.focus}</p>
+                {hub.links && hub.links.length > 0 && (
+                  <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap gap-x-3 gap-y-1.5">
+                    {hub.links.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="text-xs font-medium text-[#0a1d37] hover:text-[#c59b27] underline decoration-gray-300 underline-offset-2 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

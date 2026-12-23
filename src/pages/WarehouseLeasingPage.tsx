@@ -487,6 +487,49 @@ export function WarehouseLeasingPage() {
                   </button>
                 </div>
               )}
+
+              {!showAllWarehouses &&
+                selectedState === 'ALL' &&
+                warehouseQuery.trim().length === 0 && (
+                  <div className="mt-12 pt-8 border-t border-gray-200">
+                    <h3 className="text-lg font-serif text-gray-900 font-normal mb-5">
+                      {isPt
+                        ? 'Índice Completo de Galpões por Estado'
+                        : 'Complete Logistics Warehouse Index by State'}
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {warehouseStates.map((uf) => {
+                        const stateWarehouses = allLogisticsWarehouses
+                          .filter((w) => w.state === uf)
+                          .sort(
+                            (a, b) =>
+                              a.city.localeCompare(b.city, 'pt-BR') ||
+                              a.name.localeCompare(b.name, 'pt-BR')
+                          );
+                        return (
+                          <div key={uf} className="bg-[#f8fafc] border border-gray-200 p-5">
+                            <p className="text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-3 border-b border-gray-200 pb-2">
+                              {uf} ({stateWarehouses.length})
+                            </p>
+                            <ul className="space-y-1.5 text-xs">
+                              {stateWarehouses.map((w) => (
+                                <li key={w.slug}>
+                                  <Link
+                                    to={`/edificios/${w.slug}`}
+                                    className="text-gray-800 hover:text-[#c59b27] underline decoration-gray-300 underline-offset-2 transition-colors"
+                                  >
+                                    {w.name}
+                                  </Link>{' '}
+                                  <span className="text-gray-500 font-light">({w.city})</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
             </>
           )}
         </div>

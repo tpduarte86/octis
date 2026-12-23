@@ -106,7 +106,7 @@ export function Development({
                   )}
 
                   {idx === 1 && (
-                    <div className="mt-4 pt-3 border-t border-gray-100">
+                    <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2">
                       <Link
                         to="/alugar-galpao-logistico"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors"
@@ -114,23 +114,51 @@ export function Development({
                         {language === 'en' ? 'Rent Logistics Warehouse' : 'Alugar Galpão Logístico'}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
+                      <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[11px] text-gray-500">
+                        <Link to="/alugar-galpao-guarulhos" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          {language === 'en' ? 'Guarulhos' : 'Galpão em Guarulhos'}
+                        </Link>
+                        <Link to="/alugar-galpao-cajamar" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Cajamar
+                        </Link>
+                        <Link to="/alugar-galpao-extrema-mg" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Extrema (MG)
+                        </Link>
+                      </div>
                     </div>
                   )}
 
                   {idx === 2 && (
-                    <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-1.5">
+                    <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2">
                       <Link
                         to="/alugar-escritorio-sao-paulo"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors"
                       >
-                        {language === 'en' ? 'Rent Office in SP' : 'Alugar Escritório SP'}
+                        {language === 'en' ? 'Rent Office in SP' : 'Alugar Escritório em São Paulo'}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
+                      <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[11px] text-gray-500">
+                        <Link to="/alugar-escritorio-faria-lima" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Faria Lima
+                        </Link>
+                        <Link to="/alugar-escritorio-itaim-bibi" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Itaim Bibi
+                        </Link>
+                        <Link to="/alugar-escritorio-vila-olimpia" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Vila Olímpia
+                        </Link>
+                        <Link to="/alugar-escritorio-paulista-jardins" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Av. Paulista
+                        </Link>
+                        <Link to="/alugar-escritorio-berrini-chucri-zaidan" className="hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors">
+                          Berrini
+                        </Link>
+                      </div>
                       <Link
                         to="/edificios"
                         className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#0a1d37] transition-colors"
                       >
-                        {language === 'en' ? 'Browse 50 SP corporate buildings' : 'Ver 50 edifícios corporativos em SP'}
+                        {language === 'en' ? 'Browse SP corporate buildings' : 'Ver edifícios corporativos em SP'}
                       </Link>
                     </div>
                   )}

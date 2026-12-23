@@ -12,6 +12,7 @@ import {
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { buildingsData } from '../data/buildingsData';
+import { corridorsData, getCorridorForBuilding } from '../data/corridorsData';
 
 const FEATURED_SLUGS = [
   'alto-das-nacoes',
@@ -30,6 +31,28 @@ export function OfficeLeasingPage() {
   const featuredBuildings = FEATURED_SLUGS.map((slug) =>
     buildingsData.find((b) => b.slug === slug)
   ).filter((b): b is (typeof buildingsData)[number] => Boolean(b));
+
+  const officeBuildings = buildingsData.filter((b) => b.assetType !== 'logistics');
+  const officeCorridors = corridorsData.filter((c) => c.category === 'office');
+  const officeCorridorGroups = officeCorridors
+    .map((corridor) => ({
+      corridor,
+      buildings: officeBuildings
+        .filter((b) => getCorridorForBuilding(b)?.slug === corridor.slug)
+        .sort(
+          (a, b) =>
+            a.neighborhood.localeCompare(b.neighborhood, 'pt-BR') ||
+            a.name.localeCompare(b.name, 'pt-BR')
+        ),
+    }))
+    .filter((g) => g.buildings.length > 0);
+  const unmatchedOffices = officeBuildings
+    .filter((b) => !getCorridorForBuilding(b))
+    .sort(
+      (a, b) =>
+        a.neighborhood.localeCompare(b.neighborhood, 'pt-BR') ||
+        a.name.localeCompare(b.name, 'pt-BR')
+    );
 
   const faqs = isPt
     ? [
@@ -518,6 +541,65 @@ export function OfficeLeasingPage() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <h3 className="text-lg font-serif text-gray-900 font-normal mb-5">
+              {isPt
+                ? 'Índice Completo de Edifícios Corporativos por Região (SP)'
+                : 'Complete Corporate Building Index by District (São Paulo)'}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {officeCorridorGroups.map(({ corridor, buildings }) => (
+                <div key={corridor.slug} className="bg-[#f8fafc] border border-gray-200 p-5">
+                  <p className="text-xs uppercase tracking-wider font-semibold mb-3 border-b border-gray-200 pb-2">
+                    <Link
+                      to={`/${corridor.slug}`}
+                      className="text-[#0a1d37] hover:text-[#c59b27] transition-colors inline-flex items-center gap-1"
+                    >
+                      {isPt ? corridor.namePt : corridor.nameEn} ({buildings.length})
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </p>
+                  <ul className="space-y-1.5 text-xs">
+                    {buildings.map((b) => (
+                      <li key={b.slug}>
+                        <Link
+                          to={`/edificios/${b.slug}`}
+                          className="text-gray-800 hover:text-[#c59b27] underline decoration-gray-300 underline-offset-2 transition-colors"
+                        >
+                          {b.name}
+                        </Link>{' '}
+                        <span className="text-gray-500 font-light">({b.neighborhood})</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              {unmatchedOffices.length > 0 && (
+                <div className="bg-[#f8fafc] border border-gray-200 p-5">
+                  <p className="text-xs uppercase tracking-wider text-[#0a1d37] font-semibold mb-3 border-b border-gray-200 pb-2">
+                    {isPt
+                      ? `Outros Bairros de São Paulo (${unmatchedOffices.length})`
+                      : `Other São Paulo Districts (${unmatchedOffices.length})`}
+                  </p>
+                  <ul className="space-y-1.5 text-xs">
+                    {unmatchedOffices.map((b) => (
+                      <li key={b.slug}>
+                        <Link
+                          to={`/edificios/${b.slug}`}
+                          className="text-gray-800 hover:text-[#c59b27] underline decoration-gray-300 underline-offset-2 transition-colors"
+                        >
+                          {b.name}
+                        </Link>{' '}
+                        <span className="text-gray-500 font-light">({b.neighborhood})</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>

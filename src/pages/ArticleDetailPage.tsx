@@ -32,10 +32,10 @@ const articleSeoMeta: Record<
     descEn: 'How to spot excessive landlord rent hikes in offices and warehouses, challenge IGP-M spikes, and use certified market appraisals in negotiations.',
   },
   'acao-revisional-de-aluguel-requisitos-e-prazos': {
-    titlePt: 'Aluguel em Mercado Aquecido: Ficar ou Mudar? | Octis',
-    titleEn: 'Heated Market Rent: Stay or Relocate? | Octis Real Estate',
-    descPt: 'Proprietário pediu aumento alto ou o dobro do aluguel? Veja como comparar o custo de ficar ou mudar e negociar com base em contratos reais.',
-    descEn: 'Landlord asking double the rent in a heated market? Compare stay vs. relocation costs and negotiate commercial leases with real closed comps.',
+    titlePt: 'Ação Revisional de Aluguel: Requisitos e Prazos | Octis',
+    titleEn: 'Commercial Rent Review Lawsuit in Brazil (Art. 19) | Octis',
+    descPt: 'Ação Revisional de Aluguel (Art. 19 da Lei do Inquilinato): requisitos, prazo de 3 anos, aluguel provisório e como negociar escritórios e galpões.',
+    descEn: 'Commercial rent review lawsuit in Brazil (Ação Revisional, Art. 19): 3-year rule, requirements, provisional rent, and market comp negotiation.',
   },
   'direitos-do-locatario-renovacao-contrato-aluguel-comercial': {
     titlePt: 'Renovação Comercial: Artigo 51 e Prazos | Octis Real Estate',
@@ -122,7 +122,9 @@ export function ArticleDetailPage() {
     dateModified:
       article.id === 'quanto-custa-implantar-escritorio-corporativo-2027'
         ? '2026-11-27'
-        : '2026-10-07',
+        : article.id === 'acao-revisional-de-aluguel-requisitos-e-prazos'
+          ? '2026-12-23'
+          : '2026-10-07',
     inLanguage: language === 'pt' ? 'pt-BR' : 'en-US',
     author: {
       '@type': 'Organization',
@@ -399,6 +401,67 @@ export function ArticleDetailPage() {
                     </Link>
                   </div>
                 )}
+                {/* Contextual Lease Renegotiation Banner between Section 1 and Section 2 */}
+                {article.id === 'acao-revisional-de-aluguel-requisitos-e-prazos' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                      <div className="max-w-2xl">
+                        <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                          {language === 'en'
+                            ? 'Commercial Lease Renegotiation • Offices & Warehouses'
+                            : 'Renegociação Comercial • Escritórios e Galpões'}
+                        </span>
+                        <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                          {language === 'en'
+                            ? 'Facing a Steep Rent Hike or Considering a Rent Review?'
+                            : 'Recebeu Pedido de Aumento ou Avalia Revisão do Aluguel?'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                          {language === 'en'
+                            ? 'Before heading into litigation, Octis benchmarks real closed lease comps in your submarket, models stay-vs-move costs, and leads direct commercial negotiations with the landlord.'
+                            : 'Antes de judicializar uma revisional, a Octis levanta contratos efetivamente fechados na região, compara o custo de ficar ou mudar e conduz a negociação direta com o proprietário.'}
+                        </p>
+                      </div>
+                      <Link
+                        to="/servicos/renegociacao-de-contratos-de-aluguel"
+                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {language === 'en'
+                          ? 'Lease Renegotiation Service'
+                          : 'Renegociação de Aluguel'}{' '}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
+                      <Link
+                        to="/reddit/direitos-do-locatario-renovacao-contrato-aluguel-comercial"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Compulsory Lease Renewal (Art. 51)'
+                          : 'Ação Renovatória (Art. 51 e Prazo Decadencial)'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/servicos/tenant-representation"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Tenant Representation (Relocation Options)'
+                          : 'Tenant Representation (Alternativas de Mudança)'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/simulador-escritorio"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'São Paulo Office Cost Simulator'
+                          : 'Simulador de Custo de Escritório SP'}
+                      </Link>
+                    </div>
+                  </div>
+                )}
               </React.Fragment>
             ))}
           </div>
@@ -506,6 +569,8 @@ export function ArticleDetailPage() {
                     ? { servico: 'sale-and-leaseback' }
                     : article.id === 'o-que-e-tenant-representation-guia-completo'
                     ? { servico: 'tenant-representation' }
+                    : article.id === 'acao-revisional-de-aluguel-requisitos-e-prazos'
+                    ? { servico: 'renegociacao-de-contratos-de-aluguel' }
                     : undefined
                 }
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider transition-colors"
@@ -530,6 +595,15 @@ export function ArticleDetailPage() {
                   {language === 'en'
                     ? 'Hire Tenant Representation Advisory'
                     : 'Consultoria de Tenant Representation'}
+                </Link>
+              ) : article.id === 'acao-revisional-de-aluguel-requisitos-e-prazos' ? (
+                <Link
+                  to="/servicos/renegociacao-de-contratos-de-aluguel"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {language === 'en'
+                    ? 'Commercial Lease Renegotiation Service'
+                    : 'Serviço de Renegociação de Aluguel'}
                 </Link>
               ) : (
                 <Link
