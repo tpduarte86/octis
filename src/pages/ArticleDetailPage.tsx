@@ -56,30 +56,109 @@ const articleSeoMeta: Record<
     descEn: 'How companies sell owned offices or warehouses and lease them back, typically for 5 to 20 years, with continuity and a buyback option.',
   },
   'desenvolvimento-imobiliario-residencial-comercial': {
-    titlePt: 'Desenvolvimento Imobiliário no Brasil | Octis Real Estate',
-    titleEn: 'Real Estate Development in Brazil | Octis Real Estate',
-    descPt: 'Como estruturar empreendimentos residenciais, condomínios de galpões e prédios comerciais com sócios investidores, permutas e recursos de CRI.',
-    descEn: 'How to structure residential projects, logistics parks, and office towers in Brazil through equity partners, land swaps, and CRI funding.',
+    titlePt: 'Desenvolvimento e Incorporação Imobiliária no Brasil | Octis',
+    titleEn: 'Real Estate Development & Land Swaps in Brazil | Octis',
+    descPt: 'Como funciona a incorporação imobiliária no Brasil: estudo de massa, SPE, permuta física ou financeira, sócios investidores e CRI para obras.',
+    descEn: 'How real estate development works in Brazil: zoning, massing studies, SPE ring-fencing, physical or financial land swaps, equity partners, and CRI debt.',
   },
   'venda-de-imoveis-comerciais-e-galpoes': {
-    titlePt: 'Venda de Imóveis Comerciais e Galpões | Octis Real Estate',
-    titleEn: 'Selling Commercial Assets & Warehouses | Octis Real Estate',
-    descPt: 'Como precificar galpões e prédios comerciais pelo retorno (Cap Rate), organizar a documentação e apresentar o ativo a investidores qualificados.',
-    descEn: 'Essential steps to value leased warehouses and offices by Cap Rate, prepare documentation, and connect directly with institutional buyers.',
+    titlePt: 'Venda de Imóveis Comerciais e Galpões: Cap Rate | Octis',
+    titleEn: 'Selling Commercial Assets & Warehouses: Cap Rate | Octis',
+    descPt: 'Como calcular o Cap Rate na venda de galpões e imóveis comerciais, preparar a documentação para auditoria e negociar com fundos sob sigilo.',
+    descEn: 'How to price leased warehouses and offices by Cap Rate, prepare legal due diligence documents, and negotiate directly with institutional buyers.',
   },
   'cri-versus-financiamento-bancario-tradicional': {
-    titlePt: 'CRI ou Financiamento Bancário? | Octis Real Estate',
-    titleEn: 'CRI Debt vs. Bank Construction Loans | Octis Real Estate',
-    descPt: 'Comparativo direto entre financiamento bancário tradicional e emissão de CRI para incorporadoras e loteadoras que buscam agilidade no canteiro.',
-    descEn: 'Direct comparison between traditional bank construction loans and CRI debt issuance for Brazilian real estate developers and subdivisions.',
+    titlePt: 'CRI Imobiliário vs. Financiamento Bancário | Octis',
+    titleEn: 'CRI Real Estate Debt vs. Bank Construction Loans | Octis',
+    descPt: 'Comparativo prático entre financiamento bancário à produção e emissão de CRI via securitizadora: custo efetivo, garantias, prazo e quando escolher cada um.',
+    descEn: 'Direct comparison between bank construction loans and CRI debt issuance for Brazilian developers and subdivisions: all-in cost, collateral, and speed.',
   },
   'classes-de-imoveis-do-simples-ao-aaa': {
-    titlePt: 'Classes de Imóveis: Do Simples ao AAA | Octis Real Estate',
-    titleEn: 'Real Estate Asset Classes: Entry to AAA | Octis Real Estate',
-    descPt: 'Guia prático sobre as categorias de galpões, lajes corporativas e imóveis residenciais no Brasil e o perfil de comprador para cada padrão.',
-    descEn: 'Practical guide to industrial, office, and residential property classes in Brazil—from everyday operational assets to Class AAA towers.',
+    titlePt: 'Classes de Imóveis: Edifício e Galpão Triple A (AAA) | Octis',
+    titleEn: 'Commercial Real Estate Classes: Entry to Class AAA | Octis',
+    descPt: 'Critérios técnicos que diferenciam edifícios corporativos e galpões Triple A (AAA), Classe A, Classe B e operacionais simples para ocupar ou investir.',
+    descEn: 'Technical standards separating Class AAA, Class A, Class B, and standard offices and warehouses in Brazil, and how to pick the right tier.',
   },
 };
+
+// Balanced 4-regular topical graph: every article links to 4 related articles
+// and receives 4 incoming links from sibling articles (zero orphan articles).
+const RELATED_ARTICLES_MAP: Record<string, string[]> = {
+  'quanto-custa-implantar-escritorio-corporativo-2027': [
+    'o-que-e-tenant-representation-guia-completo',
+    'classes-de-imoveis-do-simples-ao-aaa',
+    'acao-revisional-de-aluguel-requisitos-e-prazos',
+    'aumento-abusivo-aluguel-comercial-escritorios-galpoes',
+  ],
+  'o-que-e-tenant-representation-guia-completo': [
+    'quanto-custa-implantar-escritorio-corporativo-2027',
+    'acao-revisional-de-aluguel-requisitos-e-prazos',
+    'direitos-do-locatario-renovacao-contrato-aluguel-comercial',
+    'aumento-abusivo-aluguel-comercial-escritorios-galpoes',
+  ],
+  'aumento-abusivo-aluguel-comercial-escritorios-galpoes': [
+    'acao-revisional-de-aluguel-requisitos-e-prazos',
+    'direitos-do-locatario-renovacao-contrato-aluguel-comercial',
+    'o-que-e-tenant-representation-guia-completo',
+    'quanto-custa-implantar-escritorio-corporativo-2027',
+  ],
+  'acao-revisional-de-aluguel-requisitos-e-prazos': [
+    'direitos-do-locatario-renovacao-contrato-aluguel-comercial',
+    'aumento-abusivo-aluguel-comercial-escritorios-galpoes',
+    'o-que-e-tenant-representation-guia-completo',
+    'quanto-custa-implantar-escritorio-corporativo-2027',
+  ],
+  'direitos-do-locatario-renovacao-contrato-aluguel-comercial': [
+    'acao-revisional-de-aluguel-requisitos-e-prazos',
+    'aumento-abusivo-aluguel-comercial-escritorios-galpoes',
+    'o-que-e-tenant-representation-guia-completo',
+    'classes-de-imoveis-do-simples-ao-aaa',
+  ],
+  'cri-para-incorporadoras-e-loteamentos': [
+    'cri-versus-financiamento-bancario-tradicional',
+    'desenvolvimento-imobiliario-residencial-comercial',
+    'como-funciona-sale-and-leaseback',
+    'venda-de-imoveis-comerciais-e-galpoes',
+  ],
+  'cri-versus-financiamento-bancario-tradicional': [
+    'cri-para-incorporadoras-e-loteamentos',
+    'desenvolvimento-imobiliario-residencial-comercial',
+    'como-funciona-sale-and-leaseback',
+    'venda-de-imoveis-comerciais-e-galpoes',
+  ],
+  'como-funciona-sale-and-leaseback': [
+    'venda-de-imoveis-comerciais-e-galpoes',
+    'cri-para-incorporadoras-e-loteamentos',
+    'cri-versus-financiamento-bancario-tradicional',
+    'desenvolvimento-imobiliario-residencial-comercial',
+  ],
+  'desenvolvimento-imobiliario-residencial-comercial': [
+    'cri-para-incorporadoras-e-loteamentos',
+    'cri-versus-financiamento-bancario-tradicional',
+    'classes-de-imoveis-do-simples-ao-aaa',
+    'como-funciona-sale-and-leaseback',
+  ],
+  'venda-de-imoveis-comerciais-e-galpoes': [
+    'como-funciona-sale-and-leaseback',
+    'classes-de-imoveis-do-simples-ao-aaa',
+    'desenvolvimento-imobiliario-residencial-comercial',
+    'cri-para-incorporadoras-e-loteamentos',
+  ],
+  'classes-de-imoveis-do-simples-ao-aaa': [
+    'quanto-custa-implantar-escritorio-corporativo-2027',
+    'direitos-do-locatario-renovacao-contrato-aluguel-comercial',
+    'cri-versus-financiamento-bancario-tradicional',
+    'venda-de-imoveis-comerciais-e-galpoes',
+  ],
+};
+
+const RECENTLY_UPDATED_ARTICLES = new Set([
+  'acao-revisional-de-aluguel-requisitos-e-prazos',
+  'desenvolvimento-imobiliario-residencial-comercial',
+  'venda-de-imoveis-comerciais-e-galpoes',
+  'cri-versus-financiamento-bancario-tradicional',
+  'classes-de-imoveis-do-simples-ao-aaa',
+]);
 
 export function ArticleDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -94,7 +173,19 @@ export function ArticleDetailPage() {
     return <Navigate to="/reddit" replace />;
   }
 
-  const otherArticles = t.articles.filter((a) => a.id !== article.id);
+  const mappedIds = RELATED_ARTICLES_MAP[article.id] ?? [];
+  const mappedArticles = mappedIds
+    .map((relId) => t.articles.find((a) => a.id === relId))
+    .filter((a): a is (typeof t.articles)[number] => Boolean(a && a.id !== article.id));
+  const relatedArticles =
+    mappedArticles.length >= 4
+      ? mappedArticles.slice(0, 4)
+      : [
+          ...mappedArticles,
+          ...t.articles.filter(
+            (a) => a.id !== article.id && !mappedArticles.some((m) => m.id === a.id)
+          ),
+        ].slice(0, 4);
   const seoMeta = articleSeoMeta[article.id];
   const fallbackTitle = `${article.title.slice(0, 42).trim()} | Octis Real Estate`;
   const fallbackDesc =
@@ -122,7 +213,7 @@ export function ArticleDetailPage() {
     dateModified:
       article.id === 'quanto-custa-implantar-escritorio-corporativo-2027'
         ? '2026-11-27'
-        : article.id === 'acao-revisional-de-aluguel-requisitos-e-prazos'
+        : RECENTLY_UPDATED_ARTICLES.has(article.id)
           ? '2026-12-23'
           : '2026-10-07',
     inLanguage: language === 'pt' ? 'pt-BR' : 'en-US',
@@ -462,6 +553,256 @@ export function ArticleDetailPage() {
                     </div>
                   </div>
                 )}
+                {/* Contextual Development, Land Swaps & Funding Banner */}
+                {article.id === 'desenvolvimento-imobiliario-residencial-comercial' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                      <div className="max-w-2xl">
+                        <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                          {language === 'en'
+                            ? 'Equity Partners, Swaps & Land Origination'
+                            : 'Sócios Investidores, Permutas e Terrenos'}
+                        </span>
+                        <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                          {language === 'en'
+                            ? 'Structuring a Development Project or Land Swap?'
+                            : 'Estruturando uma Incorporação ou Permuta de Terreno?'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                          {language === 'en'
+                            ? 'Octis connects landowners and developers with equity partners, construction CRI funding, and Built to Suit investors.'
+                            : 'A Octis conecta donos de terrenos e incorporadoras a sócios investidores, captação via CRI para obra e investidores de Built to Suit.'}
+                        </p>
+                      </div>
+                      <Link
+                        to="/servicos/socios-investidores-e-parcerias"
+                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {language === 'en'
+                          ? 'Equity & Land Swaps'
+                          : 'Sócios e Permutas'}{' '}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
+                      <Link
+                        to="/vender-terreno-para-construtora"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Sell Land to Developers'
+                          : 'Vender Terreno para Construtora'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'CRI Real Estate Funding'
+                          : 'Emissão de CRI para Obras'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/servicos/built-to-suit"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        Built to Suit (BTS)
+                      </Link>
+                    </div>
+                  </div>
+                )}
+                {/* Contextual Commercial Property & Warehouse Sales Banner */}
+                {article.id === 'venda-de-imoveis-comerciais-e-galpoes' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                      <div className="max-w-2xl">
+                        <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                          {language === 'en'
+                            ? 'Confidential Asset Dispositions • Brazil'
+                            : 'Compra e Venda Institucional • Sigilo'}
+                        </span>
+                        <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                          {language === 'en'
+                            ? 'Want to Price and Sell a Commercial Building or Warehouse?'
+                            : 'Quer Avaliar e Vender um Galpão ou Imóvel Comercial?'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                          {language === 'en'
+                            ? 'We benchmark Cap Rates from real closed transactions and present your asset under NDA directly to funds and family offices.'
+                            : 'Calculamos o preço com base em Cap Rates de transações reais e apresentamos o imóvel sob sigilo direto a fundos e family offices.'}
+                        </p>
+                      </div>
+                      <Link
+                        to="/servicos/compra-e-venda-de-imoveis"
+                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {language === 'en'
+                          ? 'Commercial Sales Advisory'
+                          : 'Compra e Venda de Imóveis'}{' '}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
+                      <Link
+                        to="/servicos/sale-and-leaseback"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Corporate Sale & Leaseback'
+                          : 'Sale & Leaseback Imobiliário'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/alugar-galpao-logistico"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Logistics Warehouses in Brazil'
+                          : 'Galpões Logísticos no Brasil'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/edificios"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Corporate Buildings & Parks Directory'
+                          : 'Diretório de Edifícios e Galpões'}
+                      </Link>
+                    </div>
+                  </div>
+                )}
+                {/* Contextual CRI Funding Banner */}
+                {(article.id === 'cri-versus-financiamento-bancario-tradicional' ||
+                  article.id === 'cri-para-incorporadoras-e-loteamentos') &&
+                  sIdx === 0 && (
+                    <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                        <div className="max-w-2xl">
+                          <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                            {language === 'en'
+                              ? 'Real Estate Capital Markets • CRI'
+                              : 'Mercado de Capitais Imobiliário • CRI'}
+                          </span>
+                          <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                            {language === 'en'
+                              ? 'Comparing CRI Issuance Against Bank Debt?'
+                              : 'Avaliando Emissão de CRI para Obra ou Recebíveis?'}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                            {language === 'en'
+                              ? 'Octis quotes multiple securitization firms and real estate credit funds to structure construction funding or rent receivables advances.'
+                              : 'A Octis cota diferentes securitizadoras e fundos de crédito para estruturar CRI de obra, loteamento ou antecipação de aluguéis.'}
+                          </p>
+                        </div>
+                        <Link
+                          to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
+                          className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                        >
+                          {language === 'en' ? 'CRI Funding Advisory' : 'Funding via CRI'}{' '}
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </div>
+                      <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
+                        <Link
+                          to={
+                            article.id === 'cri-versus-financiamento-bancario-tradicional'
+                              ? '/reddit/cri-para-incorporadoras-e-loteamentos'
+                              : '/reddit/cri-versus-financiamento-bancario-tradicional'
+                          }
+                          className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                        >
+                          {article.id === 'cri-versus-financiamento-bancario-tradicional'
+                            ? language === 'en'
+                              ? 'Guide: What Is Real Estate CRI Debt'
+                              : 'Guia: O que é CRI Imobiliário'
+                            : language === 'en'
+                              ? 'CRI Debt vs. Bank Construction Loans'
+                              : 'CRI vs. Financiamento Bancário'}
+                        </Link>
+                        <span aria-hidden="true">·</span>
+                        <Link
+                          to="/servicos/socios-investidores-e-parcerias"
+                          className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                        >
+                          {language === 'en'
+                            ? 'Equity Partners & Land Swaps'
+                            : 'Sócios Investidores e Permutas'}
+                        </Link>
+                        <span aria-hidden="true">·</span>
+                        <Link
+                          to="/servicos/sale-and-leaseback"
+                          className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                        >
+                          {language === 'en'
+                            ? 'Corporate Sale & Leaseback'
+                            : 'Sale & Leaseback Imobiliário'}
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                {/* Contextual Asset Classes & Directory Banner */}
+                {article.id === 'classes-de-imoveis-do-simples-ao-aaa' && sIdx === 0 && (
+                  <div className="bg-[#f8fafc] border border-gray-200 border-l-4 border-l-[#0a1d37] p-6 md:p-7 flex flex-col gap-5">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                      <div className="max-w-2xl">
+                        <span className="text-[11px] uppercase tracking-widest font-semibold text-[#c59b27] block mb-1.5">
+                          {language === 'en'
+                            ? 'Mapped Offices & Logistics Parks • Brazil'
+                            : 'Portfólio Mapeado • Escritórios e Galpões'}
+                        </span>
+                        <h3 className="text-lg font-serif text-gray-900 font-normal mb-1.5">
+                          {language === 'en'
+                            ? 'Compare Real Class AAA, A, and B Buildings Side by Side'
+                            : 'Compare Fichas Técnicas de Prédios e Galpões AAA, A e B'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                          {language === 'en'
+                            ? 'Browse floorplate areas, ceiling heights, floor loads, LEED ratings, and corridor benchmarks across São Paulo and Brazil.'
+                            : 'Consulte metragens de laje, pé-direito, piso industrial, certificação LEED e valores de referência nos principais polos corporativos e logísticos.'}
+                        </p>
+                      </div>
+                      <Link
+                        to="/edificios"
+                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {language === 'en'
+                          ? 'Browse Buildings Directory'
+                          : 'Ver Diretório de Imóveis'}{' '}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
+                      <Link
+                        to="/alugar-escritorio-sao-paulo"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Rent Corporate Office in São Paulo'
+                          : 'Alugar Escritório em São Paulo'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/alugar-galpao-logistico"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Rent Logistics Warehouse'
+                          : 'Alugar Galpão Logístico'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/imoveis"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Commercial Properties Overview'
+                          : 'Imóveis Comerciais e Corporativos'}
+                      </Link>
+                    </div>
+                  </div>
+                )}
               </React.Fragment>
             ))}
           </div>
@@ -571,14 +912,20 @@ export function ArticleDetailPage() {
                     ? { servico: 'tenant-representation' }
                     : article.id === 'acao-revisional-de-aluguel-requisitos-e-prazos'
                     ? { servico: 'renegociacao-de-contratos-de-aluguel' }
+                    : article.id === 'desenvolvimento-imobiliario-residencial-comercial'
+                    ? { servico: 'socios-investidores-e-parcerias' }
+                    : article.id === 'venda-de-imoveis-comerciais-e-galpoes'
+                    ? { servico: 'compra-e-venda-de-imoveis' }
+                    : article.id === 'cri-versus-financiamento-bancario-tradicional' ||
+                      article.id === 'cri-para-incorporadoras-e-loteamentos'
+                    ? { servico: 'funding-imobiliario-antecipacao-recebiveis-cri' }
                     : undefined
                 }
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0a1d37] hover:bg-gray-100 font-semibold text-xs uppercase tracking-wider transition-colors"
               >
                 {t.ctaBoxBtn} <ArrowRight className="w-4 h-4" />
               </Link>
-              {article.id === 'como-funciona-sale-and-leaseback' ||
-              article.id === 'venda-de-imoveis-comerciais-e-galpoes' ? (
+              {article.id === 'como-funciona-sale-and-leaseback' ? (
                 <Link
                   to="/servicos/sale-and-leaseback"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
@@ -586,6 +933,43 @@ export function ArticleDetailPage() {
                   {language === 'en'
                     ? 'Sale & Leaseback Checklist & Terms'
                     : 'Ver Requisitos de Sale & Leaseback'}
+                </Link>
+              ) : article.id === 'venda-de-imoveis-comerciais-e-galpoes' ? (
+                <Link
+                  to="/servicos/compra-e-venda-de-imoveis"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {language === 'en'
+                    ? 'Commercial Property Sales Service'
+                    : 'Serviço de Compra e Venda'}
+                </Link>
+              ) : article.id === 'desenvolvimento-imobiliario-residencial-comercial' ? (
+                <Link
+                  to="/servicos/socios-investidores-e-parcerias"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {language === 'en'
+                    ? 'Equity Partners & Land Swaps'
+                    : 'Sócios Investidores e Permutas'}
+                </Link>
+              ) : article.id === 'cri-versus-financiamento-bancario-tradicional' ||
+                article.id === 'cri-para-incorporadoras-e-loteamentos' ? (
+                <Link
+                  to="/servicos/funding-imobiliario-antecipacao-recebiveis-cri"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {language === 'en'
+                    ? 'CRI Funding & Receivables Service'
+                    : 'Emissão de CRI e Recebíveis'}
+                </Link>
+              ) : article.id === 'classes-de-imoveis-do-simples-ao-aaa' ? (
+                <Link
+                  to="/edificios"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {language === 'en'
+                    ? 'Browse Corporate & Logistics Directory'
+                    : 'Ver Diretório de Edifícios e Galpões'}
                 </Link>
               ) : article.id === 'o-que-e-tenant-representation-guia-completo' ? (
                 <Link
@@ -622,7 +1006,7 @@ export function ArticleDetailPage() {
               {language === 'en' ? 'More Articles & Insights:' : 'Outros Artigos & Análises:'}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {otherArticles.slice(0, 4).map((rel) => (
+              {relatedArticles.map((rel) => (
                 <Link
                   key={rel.id}
                   to={`/reddit/${rel.id}`}

@@ -753,106 +753,222 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
         },
         {
           id: 'desenvolvimento-imobiliario-residencial-comercial',
-          title: 'Desenvolvimento Imobiliário: Do Econômico ao Padrão AAA',
+          title: 'Desenvolvimento e Incorporação Imobiliária: Terreno, Permuta e Funding',
           category: 'Desenvolvimento Imobiliário',
-          readTime: '4 min',
-          date: '10 de Fevereiro de 2026',
-          summary: 'Como viabilizar empreendimentos residenciais de todas as faixas, condomínios de galpões e prédios comerciais através de parcerias e recursos do mercado de capitais.',
+          readTime: '6 min',
+          date: '23 de Dezembro de 2026',
+          summary: 'Como funciona o desenvolvimento imobiliário no Brasil: estudo de vocação do terreno, etapas da incorporação, permuta física ou financeira e estruturação de capital via sócios ou CRI.',
           takeaways: [
-            'Projetos imobiliários bem-sucedidos nascem do alinhamento entre terreno com vocação, produto correto e financiamento adequado.',
-            'O mercado econômico e popular tem demanda contínua e forte absorção de vendas.',
-            'Empreendimentos comerciais e galpões exigem projetos focados em eficiência operacional para locação.',
-            'Permutas bem modeladas valorizam a terra muito mais do que uma venda à vista com desconto.',
+            'O primeiro filtro de qualquer projeto é o estudo de massa e o zoneamento: coeficiente de aproveitamento, recuos e outorga onerosa definem o VGV possível.',
+            'Na incorporação imobiliária, abrir uma SPE dedicada e registrar o patrimônio de afetação separa os riscos da obra do restante da empresa.',
+            'Para o dono do terreno, uma permuta física ou financeira bem estruturada costuma render mais do que a venda à vista com desconto.',
+            'Combinar sócios investidores no capital próprio com financiamento bancário ou CRI na obra reduz a exposição de caixa da incorporadora.',
           ],
           content: {
-            intro: 'Desenvolver um projeto imobiliário no Brasil envolve transformar uma gleba ou terreno urbano em um empreendimento pronto para morar, trabalhar ou estocar mercadorias. Da habitação popular aos complexos corporativos de luxo, as etapas de viabilidade exigem atenção.',
+            intro: 'Desenvolver um empreendimento imobiliário significa transformar uma gleba ou um terreno urbano em apartamentos, lotes, lajes corporativas ou galpões prontos para uso. Cada segmento tem curva de caixa, prazo de aprovação e perfil de comprador próprios, e um erro na compra do terreno ou na escolha do produto compromete a margem antes mesmo da fundação.',
             sections: [
               {
-                heading: '1. A vocação correta do terreno',
+                heading: '1. Vocação do terreno, zoneamento e estudo de massa',
                 paragraphs: [
-                  'Nem todo terreno deve receber o mesmo produto. Uma área periférica pode ter enorme vocação para loteamento residencial ou condomínio logístico, enquanto terrenos centrais podem comportar prédios de uso misto com comércio no térreo.',
+                  'Antes de discutir arquitetura ou campanha de vendas, a incorporadora precisa verificar o que a legislação municipal permite construir no lote. Em São Paulo e nas principais capitais, o Plano Diretor define o coeficiente de aproveitamento básico e máximo, a taxa de ocupação, o gabarito de altura e o custo de outorga onerosa.',
+                  'O estudo de massa cruza esses limites urbanísticos com a demanda real da vizinhança. Uma gleba próxima a rodovias como Anhanguera, Bandeirantes ou Fernão Dias tende a render mais como condomínio logístico ou loteamento fechado. Já um terreno urbano perto de estações de metrô costuma comportar torres residenciais ou edifícios corporativos com fachada ativa no térreo.',
+                ],
+              },
+              {
+                heading: '2. Etapas da incorporação imobiliária e proteção jurídica',
+                paragraphs: [
+                  'Na incorporação imobiliária residencial ou comercial voltada para venda na planta, a Lei nº 4.591/1964 exige o registro do memorial de incorporação na matrícula do imóvel antes da comercialização das unidades. Esse dossiê reúne o projeto aprovado na prefeitura, o quadro de áreas da ABNT NBR 12.721, as certidões da incorporadora e o orçamento da obra.',
+                  'A prática padrão do mercado é constituir uma Sociedade de Propósito Específico (SPE) para cada empreendimento e averbar o patrimônio de afetação. Essa estrutura mantém o terreno, os recebíveis dos compradores e as contas do canteiro segregados, facilita a entrada de investidores e reduz a alíquota tributária pelo Regime Especial de Tributação (RET).',
+                ],
+              },
+              {
+                heading: '3. Permuta física, permuta financeira e venda para construtora',
+                paragraphs: [
+                  'O terreno representa de 15% a 30% do Valor Geral de Vendas (VGV) na maioria dos projetos urbanos. Para preservar o caixa no início da incorporação, muitas construtoras propõem permuta imobiliária em vez de pagamento integral em dinheiro.',
+                  'Na permuta física, o proprietário recebe unidades prontas no próprio empreendimento (apartamentos, salas ou lotes). Na permuta financeira, ele recebe um percentual sobre cada parcela paga pelos compradores ao longo das vendas. Quem precisa de liquidez imediata ou prefere não correr risco de obra e velocidade de vendas pode optar pela venda direta do terreno para uma construtora, desde que o preço reflita o potencial construtivo real do lote.',
+                ],
+              },
+              {
+                heading: '4. Funding do projeto: sócios investidores, bancos e CRI',
+                paragraphs: [
+                  'Todo desenvolvimento imobiliário combina duas camadas de capital: o capital próprio (equity) para comprar o terreno, aprovar projetos e bancar o pré-lançamento, e a dívida para financiar a curva de obra até a entrega das chaves.',
+                  'Quando a incorporadora quer ampliar sua capacidade de lançamentos sem imobilizar todo o caixa próprio, busca sócios investidores (family offices, fundos ou investidores pessoa física) entrando na SPE. Para a etapa de construção, o financiamento bancário à produção e a emissão de Certificado de Recebíveis Imobiliários (CRI) cobrem as medições mensais da obra conforme as vendas avançam.',
+                ],
+              },
+              {
+                heading: '5. Desenvolvimento comercial, logístico e Built to Suit',
+                paragraphs: [
+                  'Diferente da incorporação residencial pulverizada, projetos de galpões logísticos e sedes corporativas muitas vezes são desenvolvidos para geração de renda. O retorno é medido pelo custo total de desenvolvimento (terreno mais obra) frente ao aluguel estimado na região.',
+                  'Quando já existe uma empresa ocupante definida antes da construção, o modelo Built to Suit (Artigo 54-A da Lei do Inquilinato) permite construir o galpão, fábrica ou escritório sob medida com contrato atípico de 10 a 20 anos. Esse contrato longo facilita a captação via investidores ou CRI e elimina o risco de vacância na entrega.',
                 ],
               },
             ],
-            conclusion: 'A Octis Real Estate conecta donos de terrenos e incorporadoras para desenvolver projetos sólidos em qualquer categoria de ativo.',
+            conclusion: 'A Octis Real Estate estrutura vendas de terrenos, permutas imobiliárias, entrada de sócios investidores e captação via CRI para incorporadoras, loteadoras e proprietários em todo o Brasil.',
           },
         },
         {
           id: 'venda-de-imoveis-comerciais-e-galpoes',
-          title: 'Venda de Imóveis Comerciais e Galpões: Precificação e Liquidez de Mercado',
+          title: 'Venda de Imóveis Comerciais e Galpões: Cap Rate, Avaliação e Liquidez',
           category: 'Compra e Venda',
-          readTime: '3 min',
-          date: '22 de Janeiro de 2026',
-          summary: 'Práticas essenciais para avaliar o valor real de mercado, organizar a documentação e apresentar o imóvel diretamente a compradores qualificados.',
+          readTime: '6 min',
+          date: '23 de Dezembro de 2026',
+          summary: 'Como calcular o preço de venda de galpões e imóveis comerciais pelo Cap Rate, organizar a documentação para auditoria e negociar com fundos e investidores com sigilo.',
           takeaways: [
-            'Imóveis comerciais locados são avaliados principalmente pela taxa de retorno do aluguel (Cap Rate).',
-            'Galpões desocupados necessitam de foco em pé-direito, piso industrial e localização logística.',
-            'Documentação 100% regularizada reduz o tempo de conclusão da venda pela metade.',
-            'Apresentar diretamente a fundos e grandes investidores evita curiosos e perda de tempo.',
+            'Imóveis comerciais alugados são precificados pelo Cap Rate: o aluguel anual líquido dividido pelo valor do ativo.',
+            'Galpões e prédios vagos dependem do valor do m² na microrregião, do custo de reposição e de especificações como pé-direito, piso e docas.',
+            'Matrícula atualizada, área construída averbada, Habite-se e AVCB em dia evitam descontos na reta final da auditoria jurídica.',
+            'Abordar fundos e investidores diretamente sob sigilo preserva o inquilino atual e evita que o ativo fique queimado em portais.',
           ],
           content: {
-            intro: 'A venda de um imóvel comercial ou galpão industrial exige uma dinâmica muito diferente da venda de apartamentos residenciais comuns. O comprador desse mercado analisa números, retorno financeiro e segurança jurídica.',
+            intro: 'Vender um galpão industrial, uma laje corporativa ou um prédio comercial segue uma lógica diferente do mercado residencial. Quem compra esse tipo de ativo avalia retorno anual sobre o capital investido, solidez do contrato de locação, risco de vacância e regularidade documental.',
             sections: [
               {
-                heading: '1. A importância da precificação técnica',
+                heading: '1. Como funciona o Cap Rate na venda de imóveis alugados',
                 paragraphs: [
-                  'Colocar um preço acima da realidade afasta investidores sérios e faz o imóvel ficar encalhado por anos, gerando custos de IPTU, manutenção e vigilância.',
+                  'Quando o imóvel está locado, o principal indicador de preço é o Cap Rate (taxa de capitalização), calculado pela fórmula: receita anual líquida de aluguel dividida pelo preço de venda do imóvel.',
+                  'Na prática, um galpão ou conjunto comercial que gera R$ 100 mil por mês de aluguel (R$ 1,2 milhão por ano) vale R$ 12 milhões se negociado a um Cap Rate de 10% ao ano, ou R$ 13,33 milhões se o comprador aceitar 9% ao ano. Quanto melhor a localização, mais longa a vigência do contrato e mais forte o crédito do inquilino, menor tende a ser o Cap Rate exigido e maior o valor de venda.',
+                ],
+              },
+              {
+                heading: '2. Imóvel locado versus imóvel vago: o que muda na precificação',
+                paragraphs: [
+                  'Um imóvel com contrato atípico longo e inquilino consolidado atrai fundos imobiliários e investidores de renda interessados em previsibilidade de fluxo de caixa. Mesmo que o prédio tenha idade construtiva maior, a renda contratada sustenta o preço.',
+                  'Já um galpão ou prédio desocupado é avaliado pelo valor do terreno somado ao custo de reposição da construção (descontada a depreciação) e comparado a transações fechadas no entorno. Nesses casos, características físicas como pé-direito livre, capacidade do piso industrial em toneladas por metro quadrado, número de docas, pátio de manobra e acesso a rodovias definem a velocidade de liquidez.',
+                ],
+              },
+              {
+                heading: '3. Documentação e auditoria que destravam o fechamento',
+                paragraphs: [
+                  'Muitas negociações travam ou sofrem renegociação de preço na etapa de due diligence por pendências documentais que poderiam ter sido resolvidas antes de ir a mercado. Compradores institucionais auditam a matrícula atualizada, a averbação integral da área construída, o Habite-se e o Auto de Vistoria do Corpo de Bombeiros (AVCB).',
+                  'Também entram na checagem as certidões negativas fiscais e trabalhistas dos vendedores, a regularidade ambiental (especialmente em terrenos industriais) e a cópia integral do contrato de locação com aditivos e garantias. Entregar esse dossiê organizado encurta o prazo entre a proposta vinculante e a escritura.',
+                ],
+              },
+              {
+                heading: '4. Sigilo comercial e acesso direto a compradores qualificados',
+                paragraphs: [
+                  'Anunciar um imóvel comercial alugado em dezenas de portais com preços divergentes gera dois problemas imediatos: desgasta a percepção de valor entre investidores e deixa o inquilino inseguro sobre a continuidade da operação.',
+                  'O caminho mais eficiente é preparar um memorando técnico com plantas, números reais de aluguel, condomínio, IPTU e histórico de ocupação, e apresentá-lo sob acordo de confidencialidade (NDA) diretamente a gestores de fundos imobiliários, family offices e empresas em expansão naquela região.',
+                ],
+              },
+              {
+                heading: '5. Venda comum ou Sale & Leaseback quando a empresa ocupa o imóvel',
+                paragraphs: [
+                  'Quando o proprietário é a própria empresa que opera no galpão, fábrica ou sede corporativa, existem duas rotas possíveis. Se o plano for mudar de endereço ou encerrar a unidade, a venda tradicional com entrega livre atende o objetivo.',
+                  'Se a empresa quer liberar caixa para investir na operação, quitar dívidas bancárias caras ou financiar expansão sem sair do endereço, o Sale & Leaseback costuma ser mais vantajoso: o imóvel é vendido a um investidor e alugado de volta na mesma escritura, geralmente por 5 a 20 anos.',
                 ],
               },
             ],
-            conclusion: 'Nossa equipe atua com avaliação precisa e acesso direto a compradores com capital disponível.',
+            conclusion: 'A Octis Real Estate avalia imóveis comerciais, lajes e galpões com base em transações reais e conduz a venda sob sigilo direto com fundos, family offices e investidores.',
           },
         },
         {
           id: 'cri-versus-financiamento-bancario-tradicional',
-          title: 'CRI ou Financiamento Bancário: Qual a Melhor Opção para sua Obra?',
+          title: 'CRI Imobiliário ou Financiamento Bancário: Qual Usar na Obra?',
           category: 'CRI & Financiamento',
-          readTime: '4 min',
-          date: '12 de Janeiro de 2026',
-          summary: 'Comparativo direto entre o crédito bancário tradicional e a emissão de CRI no mercado financeiro para incorporação e loteamentos.',
+          readTime: '6 min',
+          date: '23 de Dezembro de 2026',
+          summary: 'Comparativo prático entre financiamento bancário à produção e emissão de CRI via securitizadora: custos, garantias, prazo de liberação e quando cada modelo compensa.',
           takeaways: [
-            'Bancos exigem reciprocidades em investimentos, folha de pagamento e seguros.',
-            'O CRI tem liberação atrelada ao cronograma real do canteiro de obras.',
-            'No CRI, a carteira de vendas parceladas é valorizada como garantia líquida.',
-            'Incorporadoras de médio porte conseguem taxas competitivas via mercado de capitais.',
+            'O financiamento bancário costuma oferecer taxa nominal mais baixa no SFH, mas exige percentual mínimo de vendas, reciprocidades e comitês mais demorados.',
+            'O CRI transforma recebíveis de vendas ou contratos de aluguel em títulos no mercado de capitais, com cronograma moldado ao fluxo do projeto.',
+            'Na comparação de custo real, some juros, custos de estruturação do CRI (securitizadora, agente fiduciário e jurídico) e reciprocidades exigidas pelo banco.',
+            'Loteamentos, obras comerciais fora do SFH e incorporadoras em expansão costumam ganhar velocidade e fôlego de caixa com o CRI.',
           ],
           content: {
-            intro: 'Ao planejar o início de um empreendimento imobiliário, a incorporadora precisa decidir a fonte dos recursos para cobrir a obra. As duas principais alternativas são os bancos comerciais tradicionais e os Certificados de Recebíveis Imobiliários (CRI).',
+            intro: 'Ao tirar um empreendimento do papel, a incorporadora ou loteadora precisa escolher como financiar a curva de obra. No Brasil, as duas principais fontes de dívida são o financiamento bancário tradicional (como o Plano Empresário) e o Certificado de Recebíveis Imobiliários (CRI), estruturado via securitizadora no mercado de capitais.',
             sections: [
               {
-                heading: '1. As travas do crédito bancário',
+                heading: '1. Como funciona o financiamento bancário para obras',
                 paragraphs: [
-                  'Os bancos tradicionais operam com sistemas de aprovação lentos e demandam relacionamento prévio intenso para conceder crédito imobiliário.',
+                  'Nos grandes bancos comerciais, o crédito à produção para incorporadoras residenciais utiliza recursos da poupança (SBPE) ou do FGTS, com taxas reguladas no âmbito do SFH. Para liberar o dinheiro, o banco avalia o balanço da empresa, o histórico de entregas e a viabilidade da obra.',
+                  'O principal gargalo aparece nas travas operacionais. Em geral, o banco exige um percentual mínimo de unidades comercializadas antes do primeiro desembolso, limita o valor financiado ao custo de obra (excluindo despesas comerciais e de terreno) e costuma cobrar reciprocidades como seguros, domicílio bancário, folha de pagamento e aplicações financeiras.',
+                ],
+              },
+              {
+                heading: '2. Como funciona a emissão de CRI via securitizadora',
+                paragraphs: [
+                  'O CRI é um título de renda fixa lastreado em créditos imobiliários, como contratos de compra e venda de unidades, carteiras de loteamentos ou aluguéis futuros de galpões e escritórios. Uma securitizadora adquire ou vincula esses direitos creditórios e emite os papéis para fundos de investimento e investidores qualificados.',
+                  'Como os juros de CRI são isentos de Imposto de Renda para investidores pessoa física e fundos imobiliários, existe demanda recorrente por boas operações. A estrutura permite desenhar carência de principal durante a construção, amortização atrelada ao repasse das vendas e liberação por medição física de obra.',
+                ],
+              },
+              {
+                heading: '3. Comparativo direto: custo efetivo, garantias e prazo',
+                paragraphs: [
+                  'Olhar apenas a taxa de juros anual (como IPCA + spread ou CDI + spread) leva a distorções. O CRI tem custos iniciais fixos de estruturação, que incluem securitizadora, escritório jurídico, agente fiduciário, registro na B3 e auditoria de lastro. Em operações pequenas, esses custos fixos pesam mais na taxa efetiva.',
+                  'Por outro lado, o financiamento bancário carrega custos indiretos nas reciprocidades e trava o limite de crédito da incorporadora junto à instituição. Em termos de garantia, ambos os modelos normalmente pedem alienação fiduciária do imóvel ou das frações, cessão fiduciária dos recebíveis e aval dos sócios, mas o CRI costuma aceitar melhor carteiras pulverizadas de loteamentos e contratos atípicos de locação.',
+                ],
+              },
+              {
+                heading: '4. Quando o CRI faz mais sentido do que o banco',
+                paragraphs: [
+                  'O CRI costuma superar o financiamento bancário em quatro situações frequentes: loteamentos com carteira própria de vendas parceladas, empreendimentos comerciais ou galpões logísticos fora das regras da poupança, incorporadoras de médio porte com projetos simultâneos que já atingiram o teto de crédito bancário, e proprietários de imóveis alugados que desejam antecipar recebíveis de aluguel.',
+                  'Já em projetos residenciais padrão enquadrados no Minha Casa Minha Vida ou no SFH, com bom volume de vendas no lançamento e relacionamento bancário consolidado, o crédito tradicional do banco tende a entregar um custo total menor.',
+                ],
+              },
+              {
+                heading: '5. Como preparar a empresa para captar via CRI',
+                paragraphs: [
+                  'Para diluir os custos fixos de emissão, o mercado de capitais costuma trabalhar com operações a partir de R$ 15 milhões a R$ 20 milhões, embora existam estruturas menores em fundos dedicados ou operações pulverizadas. O primeiro passo é organizar a contabilidade por SPE, manter controle atualizado de inadimplência e distratos da carteira e estruturar o orçamento da obra com cronograma físico-financeiro claro.',
+                  'Cotar mais de uma securitizadora e comparar o apetite de diferentes fundos evita aceitar taxas ou garantias excessivas na primeira proposta.',
                 ],
               },
             ],
-            conclusion: 'A Octis Real Estate auxilia a sua incorporadora a escolher o formato ideal para acelerar as obras.',
+            conclusion: 'A Octis Real Estate estrutura a tese financeira e conecta incorporadoras, loteadoras e proprietários de imóveis locados diretamente a securitizadoras e fundos de crédito imobiliário.',
           },
         },
         {
           id: 'classes-de-imoveis-do-simples-ao-aaa',
-          title: 'Classes de Imóveis: O que Define Ativos do Simples ao Padrão AAA',
+          title: 'Classes de Imóveis Comerciais: Do Padrão Simples ao Triple A (AAA)',
           category: 'Mercado Imobiliário',
-          readTime: '3 min',
-          date: '05 de Janeiro de 2026',
-          summary: 'Um guia prático sobre as diferentes categorias de imóveis comerciais, logísticos e residenciais no Brasil e como cada uma se comporta no mercado.',
+          readTime: '6 min',
+          date: '23 de Dezembro de 2026',
+          summary: 'Entenda os critérios técnicos que diferenciam edifícios corporativos e galpões padrão AAA, Classe A, Classe B e operacionais simples no Brasil, e qual perfil faz sentido para ocupar ou investir.',
           takeaways: [
-            'A classificação AAA envolve localização nobre, certificações técnicas e inquilinos de primeira linha.',
-            'Galpões e imóveis de padrão simples têm forte demanda operacional e custos de manutenção mais baixos.',
-            'O mercado residencial abrange desde programas econômicos até mansões e coberturas exclusivas.',
-            'Todas as classes oferecem oportunidades rentáveis quando bem operadas.',
+            'A classificação AAA em escritórios exige localização consolidada, lajes eficientes, ar-condicionado central, gerador 100%, elevadores modernos e certificações como LEED.',
+            'Em galpões logísticos, o padrão Triple A envolve pé-direito livre a partir de 12 metros, piso de 6 t/m², sprinklers J4, docas niveladoras e acesso direto a rodovias.',
+            'Imóveis Classe B, C e galpões simples atendem operações sensíveis a custo de condomínio e oferecem liquidez constante quando bem localizados.',
+            'A escolha da classe certa depende do custo total de ocupação (TCO) para inquilinos ou do equilíbrio entre risco de vacância e Cap Rate para investidores.',
           ],
           content: {
-            intro: 'No mercado imobiliário brasileiro, é comum ouvir termos como "padrão AAA", "classe A" ou "imóveis econômicos". Compreender essas distinções é fundamental para investidores e donos de imóveis avaliarem o potencial de seus ativos.',
+            intro: 'No mercado imobiliário comercial brasileiro, termos como edifício Triple A, galpão AAA, Classe A e padrão simples aparecem em quase todas as fichas técnicas e relatórios de consultorias. Essas categorias existem para comparar ativos com critérios objetivos de engenharia, localização e custo operacional.',
             sections: [
               {
-                heading: '1. O que é o padrão AAA',
+                heading: '1. Como funciona a classificação de imóveis comerciais no Brasil',
                 paragraphs: [
-                  'O padrão AAA representa o topo da pirâmide em engenharia, localização e acabamento.',
+                  'A classificação divide prédios corporativos e parques logísticos conforme sua idade construtiva (ou data de retrofit), especificações técnicas, tamanho de planta, infraestrutura de segurança e endereço. Um prédio antigo em uma avenida nobre não recebe selo Triple A apenas pela localização, assim como um galpão novo isolado de rodovias principais perde pontuação na classificação logística.',
+                  'De forma geral, o mercado trabalha com quatro faixas: AAA (Triple A), A, B e C (ou operacional simples). Cada faixa atende um perfil distinto de empresa ocupante e de investidor.',
+                ],
+              },
+              {
+                heading: '2. Escritórios corporativos: o que define um edifício Triple A',
+                paragraphs: [
+                  'Em São Paulo, torres Triple A em eixos como Faria Lima, Itaim Bibi, Vila Olímpia, Berrini e Avenida Paulista reúnem lajes grandes e regulares com poucos pilares internos (facilitando o aproveitamento de área BOMA), pé-direito livre a partir de 2,80 m, piso elevado, forro modular acústico e fachada de pele de vidro com controle térmico.',
+                  'Na infraestrutura predial, entram ar-condicionado central com controle por zona, gerador para 100% das áreas comuns e privativas, elevadores de alta velocidade com chamada antecipada, bicicletário, vestiário e certificações ambientais como LEED Gold ou Platinum. Edifícios Classe A entregam padrão corporativo alto com lajes menores ou idade mais avançada, enquanto prédios Classe B oferecem aluguel e condomínio mais acessíveis em troca de sistemas prediais mais simples.',
+                ],
+              },
+              {
+                heading: '3. Galpões logísticos: critérios técnicos do padrão AAA',
+                paragraphs: [
+                  'No segmento industrial e logístico, um condomínio Triple A é projetado para alta produtividade de armazenagem e movimentação de carretas. Os requisitos técnicos incluem pé-direito livre mínimo de 12 metros, piso de concreto nivelado a laser com resistência de 6 toneladas por metro quadrado e cobertura com isolamento termoacústico.',
+                  'O condomínio também precisa oferecer boa proporção de docas elevadas com plataformas niveladoras, sistema de combate a incêndio com sprinklers categoria J4, pátio amplo de manobra, bolsão de caminhões, portaria blindada 24 horas e acesso fácil a eixos como Anhanguera, Bandeirantes, Castello Branco, Dutra e Fernão Dias (polos como Cajamar, Guarulhos, Barueri e Extrema).',
+                ],
+              },
+              {
+                heading: '4. Imóveis Classe B, C e operacionais simples: onde está a demanda',
+                paragraphs: [
+                  'Padrão simples não significa ativo ruim. Operações urbanas de última milha (last-mile), oficinas técnicas, distribuidoras regionais, clínicas e prestadores de serviço frequentemente preferem imóveis Classe B ou galpões monousuários mais antigos.',
+                  'O motivo é financeiro: o aluguel por metro quadrado é mais baixo, o condomínio pesa menos no orçamento mensal e há maior flexibilidade para adaptar o imóvel sem as restrições arquitetônicas de um condomínio de alto padrão. Quando o imóvel está regularizado e em bairro bem servido de transporte, a vacância tende a ser baixa.',
+                ],
+              },
+              {
+                heading: '5. Como escolher a classe certa para ocupar ou investir',
+                paragraphs: [
+                  'Para empresas que vão alugar, a decisão deve partir do Custo Total de Ocupação (TCO) em 5 anos, somando aluguel, condomínio, IPTU, reforma (fit-out) e eficiência de planta. Muitas vezes, uma laje AAA mais eficiente permite ocupar menos metros quadrados para o mesmo número de estações de trabalho, compensando parte da diferença no valor nominal do aluguel.',
+                  'Para investidores, imóveis Triple A entregam inquilinos com risco de crédito menor e maior liquidez na revenda, porém com Cap Rate mais comprimido. Ativos Classe A e B bem comprados exigem gestão mais próxima, mas podem oferecer retorno mensal mais alto sobre o capital investido.',
                 ],
               },
             ],
-            conclusion: 'Independentemente da classe do seu imóvel — seja um galpão simples ou uma laje de alto padrão —, a Octis Real Estate tem a solução comercial certa para o seu negócio.',
+            conclusion: 'A Octis Real Estate assessora empresas na locação de escritórios e galpões de diferentes padrões em São Paulo e no Brasil, além de estruturar compras e vendas para investidores.',
           },
         },
       ],
@@ -1726,106 +1842,222 @@ export const translations: Record<'pt' | 'en', TranslationData> = {
         },
         {
           id: 'desenvolvimento-imobiliario-residencial-comercial',
-          title: 'Real Estate Development: From Affordable Housing to Class AAA',
+          title: 'Real Estate Development in Brazil: Land Vocation, Swaps & Funding',
           category: 'Real Estate Development',
-          readTime: '4 min',
-          date: 'February 10, 2026',
-          summary: 'How to successfully execute residential developments across all segments, logistics parks, and commercial towers through joint ventures and capital markets funding.',
+          readTime: '6 min',
+          date: 'December 23, 2026',
+          summary: 'How real estate development works in Brazil: zoning and massing studies, incorporation rules, physical or financial land swaps, and capital structuring through equity partners or CRI debt.',
           takeaways: [
-            'Great projects emerge from aligning site vocation, target market demand, and capital structure.',
-            'Affordable residential segments feature resilient demand and high sales velocity.',
-            'Logistics and commercial developments demand high operational efficiency.',
-            'Structured developer-landowner swaps consistently outperform discounted outright cash sales.',
+            'Every project starts with zoning and a massing study: floor area ratio, setbacks, and paid development rights determine maximum sellable volume.',
+            'Setting up a dedicated SPE and registering ring-fenced assets (patrimônio de afetação) isolates construction risk from the rest of the developer.',
+            'For landowners, a structured physical or financial land swap often yields more than a discounted outright cash sale.',
+            'Combining equity partners for land and pre-launch costs with bank debt or CRI financing for construction limits cash exposure.',
           ],
           content: {
-            intro: 'Developing real estate in Brazil requires transforming raw urban land into living communities, employment hubs, or logistics centers. Across every category, success hinges on disciplined execution.',
+            intro: 'Developing a real estate project means turning raw land or an urban parcel into apartments, subdivisions, corporate floorplates, or logistics warehouses ready for occupancy. Each asset class has its own cash curve, permitting timeline, and buyer profile, and buying the wrong site or picking the wrong product erodes margins before excavation even starts.',
             sections: [
               {
-                heading: '1. Site Vocation and Positioning',
+                heading: '1. Land vocation, zoning, and massing study',
                 paragraphs: [
-                  'Not every site fits the same mold. Infill suburban tracts often hold massive potential for master-planned communities or light industrial parks, whereas central urban parcels support mixed-use residential towers.',
+                  'Before hiring an architect or planning sales campaigns, the developer needs to check what municipal zoning allows on the site. In São Paulo and major Brazilian capitals, the Master Plan sets basic and maximum floor area ratios, lot coverage limits, height caps, and paid air-rights fees (outorga onerosa).',
+                  'A massing study pairs those legal limits with local demand. A parcel near highways such as Anhanguera, Bandeirantes, or Fernão Dias usually performs better as a logistics park or gated subdivision. An urban lot near subway stations fits residential towers or mixed-use office buildings with active ground-floor retail.',
+                ],
+              },
+              {
+                heading: '2. Incorporation milestones and legal ring-fencing',
+                paragraphs: [
+                  'For off-plan residential or commercial sales, Brazilian Law 4,591/1964 requires registering the incorporation deed (memorial de incorporação) on the property title before marketing units. That filing includes municipal permit approvals, ABNT NBR 12.721 area schedules, developer clearances, and the construction budget.',
+                  'Standard market practice is to create a Special Purpose Entity (SPE) for each project and register patrimônio de afetação. Ring-fencing separates the land, buyer receivables, and construction accounts from the parent company, makes equity onboarding cleaner, and qualifies the project for the reduced RET tax regime.',
+                ],
+              },
+              {
+                heading: '3. Physical swap, financial swap, and outright land sale',
+                paragraphs: [
+                  'Land accounts for 15% to 30% of Gross Development Value (GDV) in most urban projects. To avoid draining cash upfront, developers frequently propose a land swap (permuta imobiliária) instead of paying 100% in cash.',
+                  'In a physical swap, the landowner receives completed units inside the finished project (apartments, office suites, or lots). In a financial swap, the owner receives an agreed percentage of buyer payments as units sell. Owners who need immediate liquidity or prefer to avoid construction and sales-pace risk can sell the parcel outright to a developer, provided the price reflects true buildable potential.',
+                ],
+              },
+              {
+                heading: '4. Project funding: equity partners, banks, and CRI debt',
+                paragraphs: [
+                  'Every development blends two layers of capital: equity to secure the site, fund approvals, and cover pre-launch costs, plus debt to finance construction until handover.',
+                  'When a developer wants to launch multiple projects without tying up its entire balance sheet, it brings equity partners (family offices, funds, or private investors) into the SPE. During construction, commercial bank production loans or Real Estate Receivables Certificates (CRI) cover monthly construction draws as sales progress.',
+                ],
+              },
+              {
+                heading: '5. Commercial, logistics, and Built to Suit development',
+                paragraphs: [
+                  'Unlike residential developments built for unit-by-unit sales, logistics parks and corporate buildings are often developed for rental income. Feasibility compares total development cost (land plus construction) against prevailing rents in the submarket.',
+                  'When an occupier is secured ahead of construction, a Built to Suit structure (Article 54-A of Brazilian Tenancy Law) allows building a custom warehouse, plant, or headquarters under an atypical 10 to 20 year lease. That long-term contract supports investor equity or CRI debt and removes lease-up risk at delivery.',
                 ],
               },
             ],
-            conclusion: 'Octis Real Estate unites landowners and established developers to deliver solid developments across Brazil.',
+            conclusion: 'Octis Real Estate structures land sales, real estate swaps, equity partnerships, and CRI capital raises for developers, subdividers, and landowners across Brazil.',
           },
         },
         {
           id: 'venda-de-imoveis-comerciais-e-galpoes',
-          title: 'Commercial Properties & Logistics: Precision Valuation & Fast Closing',
+          title: 'Selling Commercial Properties & Warehouses: Cap Rate & Liquidity',
           category: 'Acquisitions & Dispositions',
-          readTime: '3 min',
-          date: 'January 22, 2026',
-          summary: 'Essential guidelines to benchmark true market pricing, organize legal due diligence, and present assets directly to qualified institutional buyers.',
+          readTime: '6 min',
+          date: 'December 23, 2026',
+          summary: 'How to price commercial buildings and warehouses by Cap Rate, prepare a clean legal dossier for due diligence, and reach institutional buyers confidentially.',
           takeaways: [
-            'Income-producing commercial assets are priced primarily by Capitalization Rate (Cap Rate).',
-            'Vacant industrial warehouses hinge on ceiling clear height, floor load capacity, and highway logistics.',
-            'Clean due diligence dossiers cut sales closing time by half.',
-            'Direct outreach to institutional buyers eliminates tire-kickers and leaks.',
+            'Leased commercial properties are valued by Cap Rate: annual net rental income divided by purchase price.',
+            'Vacant warehouses and offices depend on local per-sqm pricing, replacement cost, and physical specs such as clear height, floor load, and docks.',
+            'Updated title deeds, registered built area, Habite-se occupancy permits, and valid fire certificates (AVCB) prevent price chips during legal due diligence.',
+            'Direct outreach to funds and family offices under NDA protects the sitting tenant and keeps the asset from going stale on public portals.',
           ],
           content: {
-            intro: 'Selling a commercial property or industrial facility requires an institutional framework. Commercial buyers analyze cash flows, tenant covenant strength, and legal cleanliness.',
+            intro: 'Selling an industrial warehouse, corporate floorplate, or commercial building follows different rules from selling residential apartments. Institutional buyers focus on annual yield on invested capital, lease strength, vacancy risk, and clean legal documentation.',
             sections: [
               {
-                heading: '1. Why Realistic Pricing Matters',
+                heading: '1. How Cap Rate works when selling leased properties',
                 paragraphs: [
-                  'Overpricing drives away serious institutional buyers and leaves properties sitting idle for years, accumulating municipal taxes, security, and maintenance overhead.',
+                  'For an income-producing asset, the primary pricing benchmark is the Cap Rate (capitalization rate), calculated by dividing annual net rental income by the sale price.',
+                  'As an example, a warehouse or office suite generating R$ 100,000 per month (R$ 1.2 million per year) trades at R$ 12 million at a 10% Cap Rate, or R$ 13.33 million if a buyer accepts 9%. Stronger locations, longer remaining lease terms, and higher-credit tenants compress the required Cap Rate and raise the sale price.',
+                ],
+              },
+              {
+                heading: '2. Leased versus vacant property: what changes in valuation',
+                paragraphs: [
+                  'An asset backed by a long atypical lease and a solid corporate tenant attracts real estate investment trusts (FIIs) and income investors seeking predictable cash flow. Even an older building holds value when contracted rent is secure.',
+                  'A vacant warehouse or office building is priced from land value plus depreciated replacement cost, checked against closed deals nearby. Physical specifications such as clear ceiling height, floor load capacity in tons per square meter, dock count, truck court depth, and highway access dictate how fast the asset sells.',
+                ],
+              },
+              {
+                heading: '3. Documentation and due diligence that keep deals moving',
+                paragraphs: [
+                  'Many commercial sales stall or face price reductions during due diligence because of paperwork gaps that could have been fixed upfront. Institutional buyers audit the current title deed (matrícula), full registration of built area, occupancy permit (Habite-se), and Fire Department clearance (AVCB).',
+                  'Buyers also review seller tax and labor clearances, environmental compliance (especially on industrial sites), and the full lease contract with all amendments and guarantees. Putting that dossier together before going to market shortens the gap between binding offer and closing.',
+                ],
+              },
+              {
+                heading: '4. Confidentiality and direct access to qualified buyers',
+                paragraphs: [
+                  'Listing a leased commercial building across dozens of portals with conflicting prices creates two immediate problems: it weakens perceived value among institutional investors and makes the current tenant nervous about the future of the site.',
+                  'A cleaner route is assembling a technical memo with floorplans, actual rent figures, condominium fees, property taxes, and occupancy history, then presenting it under a non-disclosure agreement (NDA) directly to fund managers, family offices, and expanding companies in that submarket.',
+                ],
+              },
+              {
+                heading: '5. Outright sale or Sale & Leaseback for owner-occupiers',
+                paragraphs: [
+                  'When the owner is the operating company occupying the warehouse, factory, or headquarters, two paths are open. If management plans to relocate or close the site, a standard vacant-possession sale fits.',
+                  'If the company wants to release cash for operations, pay down expensive bank debt, or fund growth without moving out, a Sale & Leaseback is usually stronger: the property is sold to an investor and leased back at closing, typically for 5 to 20 years.',
                 ],
               },
             ],
-            conclusion: 'Our team delivers accurate valuations and brings direct access to buyers with liquid capital ready to deploy.',
+            conclusion: 'Octis Real Estate values commercial buildings, floorplates, and warehouses using closed comps and runs confidential sale processes directly with funds, family offices, and investors.',
           },
         },
         {
           id: 'cri-versus-financiamento-bancario-tradicional',
-          title: 'CRI vs. Traditional Bank Debt: Which is Best for Your Development?',
+          title: 'CRI Real Estate Debt vs. Bank Construction Loans in Brazil',
           category: 'CRI & Debt Financing',
-          readTime: '4 min',
-          date: 'January 12, 2026',
-          summary: 'A direct comparison between commercial bank lending and capital markets CRI issuance for builders, developers, and horizontal subdivisions.',
+          readTime: '6 min',
+          date: 'December 23, 2026',
+          summary: 'A practical comparison between traditional bank construction loans and CRI debt issuance via securitization firms: all-in cost, collateral, disbursement speed, and best use cases.',
           takeaways: [
-            'Traditional banks impose costly reciprocal investment accounts, payroll locks, and insurance requirements.',
-            'CRIs disburse according to physical construction milestones.',
-            'Installment sales contracts are recognized as liquid collateral.',
-            'Mid-market developers access institutional capital markets with competitive spreads.',
+            'Bank construction loans often post lower nominal rates under SFH rules, but demand minimum presales, banking reciprocities, and slower credit committees.',
+            'CRI structures convert unit sales receivables or lease cash flows into capital markets bonds matched to the project schedule.',
+            'Compare true all-in cost by adding interest, upfront CRI structuring fees (securitizer, fiduciary agent, legal), and bank reciprocity costs.',
+            'Subdivisions, commercial builds outside SFH rules, and growing developers often gain speed and cash-flow flexibility through CRI debt.',
           ],
           content: {
-            intro: 'When budgeting construction for a new real estate project, developers must choose how to fund the construction schedule. The primary routes are retail commercial banks and Real Estate Receivables Certificates (CRI).',
+            intro: 'When taking a new real estate project off the drawing board, developers and subdividers must choose how to fund construction. In Brazil, the two primary debt sources are traditional commercial bank production loans (Plano Empresário) and Real Estate Receivables Certificates (CRI), issued through a securitization firm in the capital markets.',
             sections: [
               {
-                heading: '1. The Bottlenecks of Retail Bank Loans',
+                heading: '1. How traditional bank construction loans work',
                 paragraphs: [
-                  'Retail commercial banks run lengthy approval chains and mandate extensive banking relationships before granting construction financing.',
+                  'Major retail banks fund residential developers using savings deposits (SBPE) or FGTS lines under regulated SFH rates. Approval depends on the company balance sheet, past delivery track record, and project feasibility.',
+                  'Operational friction is where most developers feel the pinch. Banks typically require a minimum percentage of presold units before the first draw, cap funding strictly at hard construction costs (excluding land and marketing), and require reciprocities such as insurance policies, payroll accounts, and cash deposits.',
+                ],
+              },
+              {
+                heading: '2. How CRI issuance works via a securitization firm',
+                paragraphs: [
+                  'A CRI is a fixed-income security backed by real estate receivables, including off-plan sales contracts, subdivision installment portfolios, or future office and warehouse rents. A securitization firm links those receivables and issues bonds bought by investment funds and qualified investors.',
+                  'Because CRI interest is income-tax exempt for individual investors and real estate investment trusts (FIIs), investor appetite stays steady for well-structured deals. Issuances can include principal grace periods during construction, amortization tied to sales collections, and draws linked to physical construction milestones.',
+                ],
+              },
+              {
+                heading: '3. Direct comparison: all-in cost, collateral, and timing',
+                paragraphs: [
+                  'Comparing only headline rates (such as IPCA plus spread or CDI plus spread) gives an incomplete picture. A CRI carries upfront fixed structuring fees covering the securitizer, legal counsel, fiduciary agent, B3 registration, and receivables audit. On smaller deals, those fixed fees lift the effective cost.',
+                  'Bank loans, meanwhile, add hidden costs through reciprocities and consume credit lines at the lender. Both routes normally require fiduciary transfer of the real estate (alienação fiduciária), assignment of receivables, and sponsor guarantees, though CRIs handle granular subdivision portfolios and atypical commercial leases more flexibly.',
+                ],
+              },
+              {
+                heading: '4. When a CRI beats a bank loan',
+                paragraphs: [
+                  'CRI financing usually wins in four common cases: horizontal subdivisions carrying their own installment portfolios, commercial towers or logistics warehouses outside SFH residential rules, mid-sized developers running parallel projects that hit bank exposure caps, and owners of leased assets advancing future rent.',
+                  'For standard residential projects eligible for Minha Casa Minha Vida or SFH funding, with strong launch presales and an established bank relationship, a bank production loan tends to deliver lower all-in cost.',
+                ],
+              },
+              {
+                heading: '5. How to prepare a developer for a CRI raise',
+                paragraphs: [
+                  'To dilute fixed issuance expenses, capital markets transactions typically start around R$ 15 million to R$ 20 million, though dedicated credit funds sometimes fund smaller deals. Start by keeping clean SPE-level accounting, tracking portfolio delinquencies and cancellations accurately, and building a clear physical-financial construction schedule.',
+                  'Quoting multiple securitizers and comparing credit fund mandates avoids locking into steep spreads or excessive collateral on the first term sheet.',
                 ],
               },
             ],
-            conclusion: 'Octis Real Estate guides your development team toward the optimal financing structure to accelerate construction.',
+            conclusion: 'Octis Real Estate prepares the financial case and connects developers, subdividers, and owners of leased properties directly with securitization firms and real estate credit funds.',
           },
         },
         {
           id: 'classes-de-imoveis-do-simples-ao-aaa',
-          title: 'Asset Classes Demystified: From Standard to Class AAA Properties',
+          title: 'Commercial Real Estate Classes in Brazil: Entry to Class AAA',
           category: 'Market Insights',
-          readTime: '3 min',
-          date: 'January 05, 2026',
-          summary: 'A practical guide to the varying commercial, industrial, and residential real estate tiers in Brazil and how each behaves across market cycles.',
+          readTime: '6 min',
+          date: 'December 23, 2026',
+          summary: 'Understand the technical standards separating Class AAA, Class A, Class B, and standard operational offices and warehouses in Brazil, and how to pick the right tier for occupancy or investment.',
           takeaways: [
-            'Class AAA properties feature prime trophy locations, international certifications, and blue-chip tenants.',
-            'Standard operational assets enjoy steady occupier demand and lean maintenance overhead.',
-            'The residential sector covers everything from subsidized housing to trophy penthouses.',
-            'Every tier presents strong risk-adjusted returns when managed with market discipline.',
+            'Class AAA office towers require established business districts, efficient floorplates, central HVAC, 100% backup power, modern elevators, and certifications such as LEED.',
+            'Class AAA logistics parks require at least 12 m clear ceiling height, 6 ton/sqm laser-leveled floors, J4 sprinklers, dock levelers, and direct highway access.',
+            'Class B, Class C, and standard warehouses serve cost-sensitive operations and hold steady demand when well located.',
+            'Choosing the right tier comes down to 5-year Total Cost of Occupancy (TCO) for tenants, or balancing vacancy risk against Cap Rate for investors.',
           ],
           content: {
-            intro: 'In Brazilian real estate, labels like "Class AAA", "Class A", and "Affordable/Entry-level" are commonplace. Understanding these distinctions is critical for owners and investors evaluating asset potential.',
+            intro: 'In Brazilian commercial real estate, labels such as Triple A tower, Class AAA warehouse, Class A, and standard operational property appear across almost every brochure and market report. These tiers exist so occupiers and investors can compare assets using concrete engineering, location, and operating cost standards.',
             sections: [
               {
-                heading: '1. Defining Class AAA Assets',
+                heading: '1. How commercial property classification works in Brazil',
                 paragraphs: [
-                  'Class AAA signifies the highest standard of engineering specifications, prime central locations, and premium finishes.',
+                  'Classification groups office buildings and logistics parks by building age (or major retrofit date), engineering specs, floorplate size, security systems, and location. An aging tower on a prime avenue does not earn a Triple A rating on address alone, and a new warehouse far from major highways loses points in logistics rankings.',
+                  'In practice, the market uses four main bands: AAA (Triple A), A, B, and C (standard operational). Each band serves a distinct occupier profile and investment thesis.',
+                ],
+              },
+              {
+                heading: '2. Corporate offices: what defines a Triple A building',
+                paragraphs: [
+                  'In São Paulo, Triple A towers across Faria Lima, Itaim Bibi, Vila Olímpia, Berrini, and Avenida Paulista combine large, regular floorplates with minimal interior columns (improving BOMA space efficiency), clear ceiling heights starting at 2.80 m, raised floors, acoustic modular ceilings, and thermal-control glass facades.',
+                  'Building infrastructure includes zoned central air conditioning, 100% generator coverage for common and tenant areas, destination-dispatch high-speed elevators, bike rooms, locker facilities, and environmental certifications like LEED Gold or Platinum. Class A buildings deliver strong corporate quality with smaller plates or older vintage, while Class B towers trade simpler systems for lower rent and service charges.',
+                ],
+              },
+              {
+                heading: '3. Logistics warehouses: technical criteria for Class AAA',
+                paragraphs: [
+                  'In industrial real estate, a Triple A logistics park is built for high pallet density and heavy truck throughput. Core specs include a minimum 12-meter clear ceiling height, laser-leveled concrete floors rated at 6 tons per square meter, and thermo-acoustic roof insulation.',
+                  'Parks also provide a strong dock-to-area ratio with hydraulic levelers, J4-category fire sprinklers, deep truck maneuvering courts, staging yards, 24/7 armored gatehouses, and direct access to corridors such as Anhanguera, Bandeirantes, Castello Branco, Dutra, and Fernão Dias (hubs like Cajamar, Guarulhos, Barueri, and Extrema).',
+                ],
+              },
+              {
+                heading: '4. Class B, Class C, and standard operational assets: where demand sits',
+                paragraphs: [
+                  'Standard tier does not mean a weak property. Urban last-mile delivery hubs, service workshops, regional distributors, clinics, and support offices often prefer Class B spaces or older single-tenant warehouses.',
+                  'The reason is financial: base rent per square meter is lower, monthly condominium fees stay lean, and tenants have more freedom to adapt layouts without tight architectural rules. When documentation is clean and public transit or road access works well, vacancy tends to stay low.',
+                ],
+              },
+              {
+                heading: '5. How to pick the right tier to lease or buy',
+                paragraphs: [
+                  'Tenants should base the choice on 5-year Total Cost of Occupancy (TCO), combining rent, service charges, property tax, fit-out capital, and floorplate efficiency. An efficient Triple A plate sometimes fits the same headcount in fewer square meters, offsetting part of the higher headline rent.',
+                  'For investors, Triple A assets bring stronger tenant credit and deeper resale liquidity, paired with tighter Cap Rates. Well-bought Class A and B properties require closer asset management, yet can deliver higher cash yields on invested capital.',
                 ],
               },
             ],
-            conclusion: 'Regardless of your property class — from standard operational warehouses to trophy corporate towers —, Octis Real Estate provides the right advisory execution.',
+            conclusion: 'Octis Real Estate advises companies leasing offices and warehouses across every tier in São Paulo and Brazil, and executes acquisitions and sales for real estate investors.',
           },
         },
       ],

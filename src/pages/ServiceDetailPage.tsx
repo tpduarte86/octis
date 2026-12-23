@@ -325,6 +325,76 @@ export function ServiceDetailPage({ slug: propSlug }: ServiceDetailPageProps) {
               >
                 {isPt ? 'Como Funciona o SLB' : 'How SLB Works'}
               </Link>
+              {service.slug === 'funding-imobiliario-antecipacao-recebiveis-cri' ? (
+                <>
+                  <Link
+                    to="/reddit/cri-para-incorporadoras-e-loteamentos"
+                    className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    {isPt ? 'Guia: O que é CRI' : 'Guide: What Is CRI Debt'}
+                  </Link>
+                  <Link
+                    to="/reddit/cri-versus-financiamento-bancario-tradicional"
+                    className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    {isPt ? 'CRI vs. Banco' : 'CRI vs. Bank Debt'}
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/reddit/venda-de-imoveis-comerciais-e-galpoes"
+                    className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    {isPt ? 'Guia: Cap Rate e Venda' : 'Guide: Cap Rate & Sales'}
+                  </Link>
+                  <Link
+                    to="/reddit/classes-de-imoveis-do-simples-ao-aaa"
+                    className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    {isPt ? 'Classes de Imóveis (AAA)' : 'Asset Classes (AAA)'}
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Contextual Development & Land Cross-Links on Equity Partners & Swaps */}
+      {service.slug === 'socios-investidores-e-parcerias' && (
+        <section className="py-8 bg-[#f8fafc] border-b border-gray-200">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="max-w-3xl">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#0a1d37] block mb-1">
+                {isPt ? 'Guias de Incorporação e Funding' : 'Development & Funding Guides'}
+              </span>
+              <p className="text-sm text-gray-700 font-light leading-relaxed">
+                {isPt
+                  ? 'Veja como estruturar estudo de massa, permuta física ou financeira, SPE e captação via CRI para destravar novos projetos.'
+                  : 'Review how to structure site studies, physical or financial land swaps, SPEs, and CRI debt to fund new developments.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                to="/vender-terreno-para-construtora"
+                className="px-5 py-2.5 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Vender Terreno para Construtora' : 'Sell Land to Developers'}{' '}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/reddit/desenvolvimento-imobiliario-residencial-comercial"
+                className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'Guia: Desenvolvimento e Permutas' : 'Guide: Development & Swaps'}
+              </Link>
+              <Link
+                to="/reddit/cri-versus-financiamento-bancario-tradicional"
+                className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+              >
+                {isPt ? 'CRI vs. Banco' : 'CRI vs. Bank Debt'}
+              </Link>
             </div>
           </div>
         </section>
