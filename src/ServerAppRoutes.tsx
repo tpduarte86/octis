@@ -9,6 +9,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 // Eager imports for synchronous SSG prerendering
 import { HomePage } from './pages/HomePage';
@@ -164,6 +165,7 @@ export function ServerAppRoutes() {
           </Suspense>
         </main>
         {!isStandalonePresentation && <Footer />}
+        {!isStandalonePresentation && <FloatingWhatsApp />}
       </div>
     </LanguageProvider>
   );

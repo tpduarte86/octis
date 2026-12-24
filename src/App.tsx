@@ -10,6 +10,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { PostHogPageView } from './components/PostHogPageView';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 // Keep HomePage eager so initial landing on "/" needs zero extra route chunks
 import { HomePage } from './pages/HomePage';
@@ -379,6 +380,7 @@ export function AppRoutes() {
           </Suspense>
         </main>
         {!isStandalonePresentation && <Footer />}
+        {!isStandalonePresentation && <FloatingWhatsApp />}
       </div>
     </LanguageProvider>
   );

@@ -117,6 +117,7 @@ export const corridorsData: CorridorHub[] = [
       'fl-office',
       'vista-faria-lima',
       'auri-faria-lima',
+      'union-faria-lima',
       'jeronimo-faria-lima',
       'eldorado-business-tower',
       'birmann-21',
@@ -327,6 +328,7 @@ export const corridorsData: CorridorHub[] = [
       'For incumbent Itaim Bibi tenants facing steep renewal hikes, we benchmark credible competing options nearby and in Vila Olímpia to strengthen leverage at the negotiating table.',
     featuredSlugs: [
       'edificio-quantum',
+      'union-faria-lima',
       'infinity-tower',
       'sao-paulo-corporate-towers',
       'birmann-32',
