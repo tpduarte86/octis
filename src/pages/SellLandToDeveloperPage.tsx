@@ -49,6 +49,7 @@ export function SellLandToDeveloperPage() {
       ? 'Olá, quero avaliar a venda do meu terreno ou casa para construtora / incorporadora com a Octis Real Estate.'
       : 'Hello, I want to evaluate selling my land or house to a real estate developer with Octis Real Estate.'
   );
+  const defaultWhatsappUrl = `https://wa.me/5511995418189?text=${defaultWhatsappText}`;
 
   const handleQuickSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -686,9 +687,17 @@ export function SellLandToDeveloperPage() {
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href={`https://wa.me/5511995418189?text=${defaultWhatsappText}`}
+                  href={defaultWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackLeadEvent({
+                      method: 'whatsapp',
+                      pagePath: '/vender-terreno-para-construtora',
+                      mandateType: 'Venda para Construtora',
+                      linkUrl: defaultWhatsappUrl,
+                    })
+                  }
                   className="px-6 py-3.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   <PhoneCall className="w-4 h-4 text-[#c59b27]" />
@@ -1500,9 +1509,17 @@ export function SellLandToDeveloperPage() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href={`https://wa.me/5511995418189?text=${defaultWhatsappText}`}
+              href={defaultWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackLeadEvent({
+                  method: 'whatsapp',
+                  pagePath: '/vender-terreno-para-construtora',
+                  mandateType: 'Venda para Construtora',
+                  linkUrl: defaultWhatsappUrl,
+                })
+              }
               className="px-7 py-3.5 bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <PhoneCall className="w-4 h-4" />

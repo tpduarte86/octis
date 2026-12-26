@@ -354,6 +354,12 @@ export function ServiceDetailPage({ slug: propSlug }: ServiceDetailPageProps) {
                   >
                     {isPt ? 'Classes de Imóveis (AAA)' : 'Asset Classes (AAA)'}
                   </Link>
+                  <Link
+                    to="/vender-terreno-para-construtora"
+                    className="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    {isPt ? 'Vender Terreno para Construtora' : 'Sell Land to Developers'}
+                  </Link>
                 </>
               )}
             </div>

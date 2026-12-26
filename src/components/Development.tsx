@@ -164,13 +164,21 @@ export function Development({
                   )}
 
                   {idx === 3 && (
-                    <div className="mt-4 pt-3 border-t border-gray-100">
+                    <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2">
                       <Link
                         to="/servicos/socios-investidores-e-parcerias"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0a1d37] hover:text-[#c59b27] transition-colors"
                       >
                         {language === 'en' ? 'Land Swaps & Partners' : 'Sócios e Permutas'}
                         <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <Link
+                        to="/vender-terreno-para-construtora"
+                        className="inline-flex items-center gap-1 text-[11px] text-gray-600 hover:text-[#0a1d37] underline decoration-gray-300 underline-offset-2 transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Sell land or house to a developer'
+                          : 'Vender terreno ou casa para construtora'}
                       </Link>
                     </div>
                   )}

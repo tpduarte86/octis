@@ -1,9 +1,10 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ChevronRight, ArrowRight, Clock, Calendar, Share2, CheckCircle2, BookOpen } from 'lucide-react';
+import { ChevronRight, ArrowRight, Clock, Calendar, Share2, CheckCircle2, BookOpen, PhoneCall } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/content';
+import { trackLeadEvent } from '../lib/analytics';
 
 const articleSeoMeta: Record<
   string,
@@ -200,6 +201,12 @@ export function ArticleDetailPage() {
     }
   };
 
+  const tenantRepWhatsappUrl = `https://wa.me/5511995418189?text=${encodeURIComponent(
+    language === 'en'
+      ? 'Hello, I read the Tenant Representation guide on Octis and would like to discuss office or warehouse leasing advisory.'
+      : 'Olá, li o guia de Tenant Representation no site da Octis e quero conversar sobre assessoria para locação de escritório ou galpão.'
+  )}`;
+
   const schemaJson = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -289,6 +296,42 @@ export function ArticleDetailPage() {
           <p className="text-base sm:text-lg text-gray-700 font-light leading-relaxed mb-6">
             {article.summary}
           </p>
+
+          {article.id === 'o-que-e-tenant-representation-guia-completo' && (
+            <div className="bg-white border border-gray-200 border-l-4 border-l-[#0a1d37] p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-xs sm:text-sm text-gray-700 font-light leading-relaxed max-w-xl">
+                {language === 'en'
+                  ? 'Leasing or renegotiating an office or warehouse in Brazil? Speak with our exclusive occupier advisory desk.'
+                  : 'Vai alugar ou renegociar escritório ou galpão? Fale com nossa mesa exclusiva de representação ao ocupante.'}
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <Link
+                  to="/servicos/tenant-representation"
+                  className="px-4 py-2.5 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  {language === 'en' ? 'Hire Tenant Rep' : 'Contratar Tenant Rep'}{' '}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <a
+                  href={tenantRepWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackLeadEvent({
+                      method: 'whatsapp',
+                      pagePath: '/reddit/o-que-e-tenant-representation-guia-completo',
+                      mandateType: 'Tenant Representation',
+                      linkUrl: tenantRepWhatsappUrl,
+                    })
+                  }
+                  className="px-4 py-2.5 bg-white border border-gray-300 text-[#0a1d37] hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  <PhoneCall className="w-3.5 h-3.5 text-[#c59b27]" />
+                  {language === 'en' ? 'WhatsApp' : 'WhatsApp'}
+                </a>
+              </div>
+            </div>
+          )}
 
           {/* Share Action */}
           <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
@@ -429,14 +472,61 @@ export function ArticleDetailPage() {
                             : 'Conheça nossa consultoria de representação de ocupantes sem conflito de interesses para escritórios e galpões: test-fit gratuito, TCO em 5 anos e negociação via LOI.'}
                         </p>
                       </div>
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <Link
+                          to="/servicos/tenant-representation"
+                          className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                        >
+                          {language === 'en'
+                            ? 'Tenant Representation Service'
+                            : 'Consultoria de Tenant Representation'}{' '}
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                        <a
+                          href={tenantRepWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackLeadEvent({
+                              method: 'whatsapp',
+                              pagePath: '/reddit/o-que-e-tenant-representation-guia-completo',
+                              mandateType: 'Tenant Representation',
+                              linkUrl: tenantRepWhatsappUrl,
+                            })
+                          }
+                          className="px-4 py-3 bg-white border border-gray-300 text-[#0a1d37] hover:border-[#0a1d37] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                        >
+                          <PhoneCall className="w-3.5 h-3.5 text-[#c59b27]" />
+                          WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600 font-light">
                       <Link
-                        to="/servicos/tenant-representation"
-                        className="px-5 py-3 bg-[#0a1d37] text-white hover:bg-[#122b4f] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                        to="/alugar-escritorio-sao-paulo"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
                       >
                         {language === 'en'
-                          ? 'Tenant Representation Service'
-                          : 'Consultoria de Tenant Representation'}{' '}
-                        <ArrowRight className="w-4 h-4" />
+                          ? 'Rent Corporate Office in São Paulo'
+                          : 'Alugar Escritório em São Paulo'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/alugar-galpao-logistico"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Rent Logistics Warehouse'
+                          : 'Alugar Galpão Logístico'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/simulador-escritorio"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'São Paulo Office Cost Simulator'
+                          : 'Simulador de Custo de Escritório SP'}
                       </Link>
                     </div>
                   </div>
@@ -669,6 +759,15 @@ export function ArticleDetailPage() {
                         {language === 'en'
                           ? 'Corporate Buildings & Parks Directory'
                           : 'Diretório de Edifícios e Galpões'}
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        to="/vender-terreno-para-construtora"
+                        className="text-[#0a1d37] font-medium hover:text-[#c59b27] transition-colors"
+                      >
+                        {language === 'en'
+                          ? 'Sell Land or House to Developers'
+                          : 'Vender Terreno para Construtora'}
                       </Link>
                     </div>
                   </div>
